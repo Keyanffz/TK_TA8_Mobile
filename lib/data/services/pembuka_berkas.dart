@@ -15,8 +15,7 @@ class PembukaBerkas {
 
   /// Menyimpan di folder sementara app lalu membukanya dengan aplikasi lain. False kalau tidak ada yang bisa.
   Future<bool> bukaPdf(String nama, List<int> isi) async {
-    final folder = await (await _folder()).create(recursive: true);
-    final berkas = File('${folder.path}/$nama');
+    final berkas = await tempat(nama);
     await berkas.writeAsBytes(isi, flush: true);
     final hasil = await OpenFilex.open(berkas.path, type: 'application/pdf');
     return switch (hasil.type) {
@@ -24,6 +23,12 @@ class PembukaBerkas {
       ResultType.noAppToOpen => false,
       _ => throw FileSystemException(hasil.message, berkas.path),
     };
+  }
+
+  /// Berkas bernama [nama] di folder yang dihapus saat keluar. Belum tentu sudah ada.
+  Future<File> tempat(String nama) async {
+    final folder = await (await _folder()).create(recursive: true);
+    return File('${folder.path}/$nama');
   }
 
   /// Dipanggil saat keluar, supaya berkas satu keluarga tidak tertinggal untuk pemakai HP berikutnya.

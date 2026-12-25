@@ -16,6 +16,10 @@ class PembukaPalsu implements PembukaBerkas {
       () async => Directory.systemTemp;
 
   @override
+  Future<File> tempat(String nama) async =>
+      File('${Directory.systemTemp.path}/uji-$nama');
+
+  @override
   Future<bool> bukaPdf(String nama, List<int> isi) {
     dibuka.add(nama);
     return buka();
