@@ -21,18 +21,19 @@ Token di `lib/ui/core/tema/warna.dart`, nilainya mengikuti `globals.css` repo we
 - `hijau` #0D8905: warna utama dari logo, boleh untuk blok besar. Teks di atasnya putih (4,57:1).
 - `hijauTua` #0A6E04: teks hijau kecil di latar terang.
 - `garisIsian` #8F8875: tepi kolom isian, lebih gelap dari web supaya kontrasnya 3:1.
-- `bintang` #FFF001: aksen dari bintang logo, hanya di atas hijau, paling banyak satu tempat per layar, dan hanya untuk teks 20 tebal ke atas (kontras 3,85:1).
+- `bintang` #FFF001: aksen dari bintang logo, hanya di atas hijau, dan hanya untuk teks 20 tebal ke atas (kontras 3,85:1). Belum dipakai di halaman mana pun.
 - `latar` #FBF8F1 dan `teks` #1F2A24: dasar halaman.
 - `bahaya` #B42318: terlambat dan galat isian.
 
 ## Typography
 
-Baloo 2 untuk judul, Andika untuk isi. Andika dirancang untuk pembaca pemula: l, I, dan 1 mudah dibedakan, penting untuk NIS dan password. Enam ukuran di `tema.dart`: 12, 14, 16, 20, 28, 44. Jangan menulis `fontSize` di halaman.
+Baloo 2 untuk judul, Andika untuk isi. Andika dirancang untuk pembaca pemula: l, I, dan 1 mudah dibedakan, penting untuk NIS dan password. Empat ukuran di `tema.dart`: 14, 16, 20, 28, semuanya tanpa jarak antarhuruf tambahan. Jangan menulis `fontSize` di halaman.
 
 ## Layout
 
-- Jarak kelipatan 4, tepi layar 24.
-- Halaman sebelum beranda memakai `KerangkaLembar`: blok hijau setinggi judulnya di atas, lembar krem mengisi sisa layar. Form berada di tengah, jadi tombol tetap terlihat saat keyboard terbuka. Hanya layar pembuka yang hijaunya penuh (`blokPenuh`).
+- Jarak kelipatan 4: tepi layar 20, antar isian 16, sebelum tombol 20.
+- Halaman sebelum beranda memakai `KerangkaLembar`: blok hijau berisi judul di atas, lembar krem berisi isian di bawahnya. Semua isi menempel ke atas, jadi tidak ada yang bergeser saat keyboard muncul atau hilang.
+- Pembuka dan masuk memakai `denganMerek`: logo dan nama sekolah sebaris di tempat yang sama, tinggi blok 30% layar.
 - Identitas sekolah cukup dari logo, hijau, dan Baloo 2.
 - Galat form tampil tepat di atas tombol kirim, karena bagian atas form bisa di luar layar.
 - Halaman harus tetap bisa digulir saat huruf HP dibesarkan dua kali.
@@ -43,7 +44,7 @@ Sudut 12 untuk tombol, 16 untuk lembar.
 
 ## Motion
 
-Hanya bawaan Material. Belum ada animasi hias.
+Pindah halaman sebelum beranda tanpa animasi, supaya blok hijau dan logo tampak diam. Selain itu bawaan Material.
 
 ## Voice & Content
 

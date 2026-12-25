@@ -2,6 +2,12 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-25: Jarak lebih rapat dan letak tetap
+- Perubahan: huruf tidak direnggangkan, tepi 24 jadi 20, logo sebaris dengan nama sekolah di tempat yang sama di pembuka dan masuk, kartu anak satu baris, pindah halaman tanpa animasi
+- Alasan: Key menilai jaraknya terlalu jauh dan penempatannya tidak rapi saat keyboard muncul dan hilang
+- Dampak: semua halaman; `blokPenuh` dihapus
+- Status: aktif
+
 ## 2026-12-25: Polos, tanpa bintang dan sapaan Islami
 - Perubahan: motif sembilan bintang dan "Assalamu'alaikum" dihapus; blok hijau hanya setinggi judul, form naik ke tengah layar
 - Alasan: Key menilai bintangnya jelek dan tidak ingin app terasa terlalu Islami; ruang hijau kosong diisi dengan menggeser form, bukan dengan hiasan

@@ -2,6 +2,17 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Revisi jarak dan letak
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/tema/tema.dart` | ubah | empat ukuran huruf tanpa jarak antarhuruf tambahan |
+| `lib/ui/core/kerangka_lembar.dart` | ubah | isi menempel ke atas, `denganMerek` menggantikan `denganLogo` dan `blokPenuh` |
+| `lib/ui/core/form/periksa_form.dart` | ubah | keyboard ditutup saat form dikirim |
+| `lib/ui/beranda/pemilih_anak.dart` | ubah | tombol ganti anak sebaris dengan nama |
+| `lib/routing/router.dart` | ubah | pindah halaman tanpa animasi |
+| `test/ui/alur_masuk_test.dart` | ubah | letak halaman masuk tetap saat keyboard muncul dan hilang |
+
 ## 2026-12-25: Revisi tampilan Fase 1
 
 | File | Jenis | Ringkasan |
