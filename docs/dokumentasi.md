@@ -2,6 +2,15 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Isian kecil di bawah layar
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/kerangka_lembar.dart` | ubah | lembar setinggi isinya di bawah, naik bersama keyboard; `lembarPenuh` untuk beranda |
+| `lib/ui/masuk/masuk_screen.dart` | ubah | petunjuk lupa password pindah ke pesan galat |
+| `android/app/src/main/res/values*/styles.xml` | ubah | bingkai fokus bawaan Android dimatikan |
+| `test/ui/letak_masuk_test.dart`, `testing/muat_font.dart`, `testing/aplikasi_uji.dart` | baru | letak isian di dua ukuran HP, dengan font asli |
+
 ## 2026-12-25: Revisi jarak dan letak
 
 | File | Jenis | Ringkasan |

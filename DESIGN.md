@@ -32,8 +32,11 @@ Baloo 2 untuk judul, Andika untuk isi. Andika dirancang untuk pembaca pemula: l,
 ## Layout
 
 - Jarak kelipatan 4: tepi layar 20, antar isian 16, sebelum tombol 20.
-- Halaman sebelum beranda memakai `KerangkaLembar`: blok hijau berisi judul di atas, lembar krem berisi isian di bawahnya. Semua isi menempel ke atas, jadi tidak ada yang bergeser saat keyboard muncul atau hilang.
-- Pembuka dan masuk memakai `denganMerek`: logo dan nama sekolah sebaris di tempat yang sama, tinggi blok 30% layar.
+- Halaman sebelum beranda memakai `KerangkaLembar`: lembar krem setinggi isinya menempel di bawah layar, blok hijau mengisi sisanya. Jangan menyisakan ruang krem kosong di bawah tombol.
+- Saat keyboard muncul, lembar naik tepat di atasnya dan logo mengecil. Kalau layar tidak cukup, yang terpotong logonya, bukan isiannya.
+- Pembuka dan masuk memakai `denganMerek`: logo, nama sekolah, dan judul satu kelompok di tengah blok hijau. Halaman langkah berjudul rata kiri tepat di atas lembar.
+- Lembar di halaman masuk hanya berisi NIS, password, dan tombol. Petunjuk lupa password muncul bersama galatnya.
+- `lembarPenuh` untuk halaman isi (beranda), bukan form.
 - Identitas sekolah cukup dari logo, hijau, dan Baloo 2.
 - Galat form tampil tepat di atas tombol kirim, karena bagian atas form bisa di luar layar.
 - Halaman harus tetap bisa digulir saat huruf HP dibesarkan dua kali.
