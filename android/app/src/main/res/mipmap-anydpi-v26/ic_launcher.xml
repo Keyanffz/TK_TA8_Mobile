@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo utuh berada di dalam bentuk ikon apa pun: bulat, kotak, atau tetes air. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/hijau" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/logo_tk"
+            android:inset="18.75%" />
+    </foreground>
+</adaptive-icon>
