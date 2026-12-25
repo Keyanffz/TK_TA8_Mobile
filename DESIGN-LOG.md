@@ -2,18 +2,30 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-25: Kartu tidak menumpang, jarak lebih lega
+- Perubahan: kartu utama turun ke bawah blok hijau; jarak antarkotak 3 jadi 12 dan antarbagian 20 jadi 24; rincian dan menu jadi satu kotak bergaris; pengumuman diberi "Lihat Detail"
+- Alasan: Key menilai kartu yang menumpang tampak keluar dari area isi dan masuk ke navbar, dan kotak-kotaknya terlalu mepet
+- Dampak: semua halaman di dalam menu
+- Status: aktif, disetujui Key
+
+## 2026-12-25: Tab Kabar dan halaman Akun
+- Perubahan: menu bawah jadi empat tab; Kegiatan, Pengumuman, dan Agenda di satu tab Kabar dengan pil pilihan di blok hijau; lonceng di pojok kanan atas Kabar; pesan bawah melayang dan bulat
+- Alasan: pojok kanan atas Beranda milik tombol anak (permintaan Key), jadi notifikasi diberi baris sendiri di Beranda dan angka di menu bawah. Lima tab tidak muat di HP kecil saat hurufnya dibesarkan
+- Dampak: semua halaman Fase 3
+- Status: aktif, dinilai Key sudah bagus
+
 ## 2026-12-25: Satu tombol anak dan font sendiri
 - Perubahan: pilihan anak jadi satu tombol di pojok kanan atas dengan menu turun; Baloo 2 dan Andika diganti Gabarito, dengan Atkinson Hyperlegible Next untuk NIS, password, dan nomor tagihan
 - Alasan: Key ingin anak tidak berjejeran dan font yang tidak terkesan buatan AI. Atkinson sempat dicoba untuk semua teks isi, tetapi angka nolnya bergaris miring dan mengganggu di nominal
 - Dampak: semua halaman; font app sekarang berbeda dari web
-- Status: menunggu review Key
+- Status: aktif, disetujui Key
 
 ## 2026-12-25: Penyegaran halaman di dalam menu
 - Perubahan: kartu utama menumpang di tepi blok hijau dengan nominal 36, bilah cicilan, dan satu tombol; anak dipilih langsung dari blok hijau; daftar jadi `Grup` tanpa garis tepi; petak tanggal untuk agenda dan riwayat; sudut lebih bulat; MOTION 1 jadi 2; layar peluncuran hijau dengan logo
 - Alasan: Key menilai versi pertama bagus tetapi biasa saja, dan meminta lebih modern tanpa melenceng jauh. Riset Google (Material 3 Expressive) menunjukkan wadah dan ukuran mempercepat menemukan hal utama, dan mengingatkan agar layar soal uang memakai pola yang sudah dikenal dengan label teks
 - Tidak dipakai: kerangka abu-abu saat memuat, karena di uji Viget (136 orang) justru terasa paling lama
 - Dampak: semua halaman di dalam menu; halaman masuk hanya sudutnya yang ikut
-- Status: aktif, disetujui Key; pilihan anak yang berjejer digantikan entri di atas
+- Status: aktif, disetujui Key; pilihan anak yang berjejer, kartu yang menumpang, dan jarak kotaknya digantikan entri di atas
 
 ## 2026-12-25: Pola halaman di dalam menu
 - Perubahan: menu bawah tiga tab, `Halaman` dengan judul di blok hijau yang diam, kartu putih bertepi tipis, lencana status, satu angka besar untuk sisa tagihan

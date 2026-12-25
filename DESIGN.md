@@ -41,8 +41,12 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Saat keyboard muncul, lembar naik tepat di atasnya dan logo mengecil. Kalau layar tidak cukup, yang terpotong logonya, bukan isiannya.
 - Pembuka dan masuk memakai `denganMerek`: logo, nama sekolah, dan judul satu kelompok di tengah blok hijau. Halaman langkah berjudul rata kiri tepat di atas lembar.
 - Lembar di halaman masuk hanya berisi NIS, password, dan tombol. Petunjuk lupa password muncul bersama galatnya.
-- Halaman di dalam menu memakai `Halaman`: judul di blok hijau yang diam, isi bergulir di bawahnya. Kartu terpenting (`KartuUtama`) menumpang di tepi blok hijau, satu per halaman. Halaman utama tab berjudul 28, halaman turunan berjudul 20 dengan tombol kembali. Beranda memakai sapaan 16 di atas nama 20, karena berbagi baris dengan tombol anak.
+- Halaman di dalam menu memakai `Halaman`: judul di blok hijau yang diam, isi bergulir di bawahnya. Semua kartu berada di bawah blok hijau dan tidak menumpang di tepinya (permintaan Key 2026-12-25). Kartu terpenting (`KartuUtama`) paling atas, satu per halaman. Halaman utama tab berjudul 28, halaman turunan berjudul 20 dengan tombol kembali. Beranda memakai sapaan 16 di atas nama 20, karena berbagi baris dengan tombol anak.
 - Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir. Kalau huruf HP dibesarkan, tombolnya turun ke bawah judul.
+- Bagian yang sejajar (Kegiatan, Pengumuman, Agenda) dipilih lewat pil putih di blok hijau, di parameter `bawah`.
+- Halaman yang hanya berisi daftar tidak memakai kartu utama.
+- Jarak antarkotak 12, antarbagian 24, dari blok hijau ke isi 20. Jangan merapatkan kotak lebih dari 12; rincian dan menu yang barisnya pendek digabung jadi satu kotak bergaris.
+- Kotak yang isinya terpotong (pengumuman) diberi penanda "Lihat Detail", dan seluruh kotaknya bisa dipencet.
 - Tagihan tunggal lengkap di kartu utama dan tidak diulang di daftar. Di beranda, beberapa tagihan cukup jumlahnya, supaya info dari sekolah tidak terdorong ke luar layar.
 - Keadaan memuat dan galat menempati kartu utama, supaya halaman tidak melompat saat datanya datang.
 - Teks dan tombol yang sebaris memakai `Wrap`, supaya tombolnya turun saat huruf HP dibesarkan. Judul yang panjangnya berubah-ubah ditaruh di baris sendiri di atasnya.
@@ -52,11 +56,11 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 
 ## Shapes
 
-Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20 (6 di antara barisnya), tombol dan isian 16, petak tanggal 14, lencana 8. Hanya tombol anak yang bulat penuh; menunya 20.
+Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isian 16, petak tanggal 14, lencana 8. Hanya tombol anak yang bulat penuh; menunya 20.
 
 ## Elevation & Depth
 
-Hanya `KartuUtama` dan menu turun yang berbayangan, karena menumpang di atas isi lain. Kartu lain rata, dipisahkan warna latar.
+`KartuUtama` berbayangan tipis supaya terbaca lebih dulu, dan menu turun karena melayang di atas isi. Kartu lain rata, dipisahkan warna latar.
 
 ## Motion
 
@@ -82,10 +86,17 @@ Hanya `KartuUtama` dan menu turun yang berbayangan, karena menumpang di atas isi
 | `Halaman` | `lib/ui/core/halaman.dart` | semua halaman di dalam menu bawah | halaman sebelum beranda (pakai `KerangkaLembar`) |
 | `IsiDariBackend` | `lib/ui/core/halaman.dart` | isi `Halaman` dari provider: memuat, galat, tarik untuk memuat ulang | data yang tidak berasal dari backend |
 | `KartuUtama` | `lib/ui/core/kartu.dart` | hal terpenting di halaman, lewat `utama` | kartu kedua di halaman yang sama |
-| `Grup` | `lib/ui/core/kartu.dart` | baris-baris sejenis: tagihan, pembayaran, agenda, rincian | satu paragraf teks yang tidak bisa dipisah |
+| `Grup` | `lib/ui/core/kartu.dart` | kotak yang dibaca sendiri-sendiri: tagihan, pembayaran, pengumuman, notifikasi, agenda | rincian dan menu |
+| `Grup.menyatu` | `lib/ui/core/kartu.dart` | satu kotak bergaris: rincian, daftar anak, menu Akun | isi yang panjangnya berbeda-beda |
+| `BarisTautan`, `BarisRincian` | `lib/ui/core/baris.dart` | baris di dalam `Grup`: membuka halaman lain, atau label dan nilainya | di luar `Grup` |
+| `FotoSekolah` | `lib/ui/core/foto_sekolah.dart` | semua foto dari backend; wajib diberi nama untuk pembaca layar | gambar dari `assets/` |
+| `TombolBukaPdf` | `lib/ui/core/buka_pdf.dart` | kwitansi dan lampiran | tautan web |
+| `TombolMuatLagi` | `lib/ui/core/daftar_bertahap.dart` | akhir daftar yang dipaginasi | memuat ulang (cukup ditarik) |
 | `Bulatan` | `lib/ui/core/kartu.dart` | ikon atau huruf awal nama di kiri baris | hiasan di judul bagian |
 | `PetakTanggal` | `lib/ui/core/petak_tanggal.dart` | agenda dan riwayat, yang dicari berdasarkan tanggal | tanggal yang tahunnya tidak jelas dari sekitarnya |
 | `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan dan pembayaran dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
+| `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
+| `Lonceng`, `LencanaJumlah` | `lib/ui/notifikasi/lonceng.dart` | jumlah notifikasi yang belum dibaca | angka lain |
 | `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |
 | `PemilihAnak` | `lib/ui/beranda/pemilih_anak.dart` | halaman yang isinya per anak, lewat `aksi`; menunya hanya ada kalau anaknya lebih dari satu | halaman yang berisi semua anak (riwayat pembayaran) |
 | `TampilanGalat` | `lib/ui/core/tampilan_galat.dart` | data gagal dimuat, dengan tombol Coba Lagi | galat form |
