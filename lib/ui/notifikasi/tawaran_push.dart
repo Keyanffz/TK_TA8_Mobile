@@ -1,0 +1,72 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/services/push_hp.dart';
+import '../core/tema/warna.dart';
+import 'push_view_model.dart';
+
+/// Penjelasan sebelum pertanyaan izin dari Android, yang hanya boleh muncul dua kali.
+Future<void> tawarkanPush(BuildContext context, WidgetRef ref) async {
+  final aksi = ref.read(pushProvider.notifier);
+  final mau = await showDialog<bool>(
+    context: context,
+    builder: (konteks) => AlertDialog(
+      title: const Text('Nyalakan notifikasi?'),
+      content: const Text(
+        'Anda langsung tahu saat ada tagihan baru, pembayaran yang dicatat, atau pengumuman sekolah, tanpa membuka aplikasi.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(konteks, false),
+          child: const Text('Nanti'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(konteks, true),
+          child: const Text('Nyalakan'),
+        ),
+      ],
+    ),
+  );
+  await (mau == true ? aksi.nyalakan() : aksi.nanti());
+}
+
+/// Baris di atas daftar notifikasi, selama HP ini belum menerima pemberitahuan.
+class KotakPushMati extends ConsumerWidget {
+  const KotakPushMati({super.key});
+
+  Future<void> _nyalakan(BuildContext context, WidgetRef ref) async {
+    final papan = ScaffoldMessenger.of(context);
+    final izin = await ref.read(pushProvider.notifier).nyalakan();
+    if (izin == IzinPush.nyala) return;
+    papan.showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Izinkan lewat Pengaturan HP, di bagian notifikasi untuk aplikasi ini.',
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final huruf = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Notifikasi di HP ini belum menyala', style: huruf.labelLarge),
+          Text(
+            'Kabar baru hanya terlihat saat Anda membuka aplikasi.',
+            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+          ),
+          TextButton(
+            onPressed: () => _nyalakan(context, ref),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            child: const Text('Nyalakan'),
+          ),
+        ],
+      ),
+    );
+  }
+}

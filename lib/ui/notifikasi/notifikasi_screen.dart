@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/galat_api.dart';
+import '../../data/services/push_hp.dart';
 import '../../domain/models/notifikasi.dart';
 import '../../routing/rute.dart';
 import '../../utils/format.dart';
@@ -11,6 +12,8 @@ import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
 import 'notifikasi_view_model.dart';
+import 'push_view_model.dart';
+import 'tawaran_push.dart';
 
 class NotifikasiScreen extends ConsumerWidget {
   const NotifikasiScreen({super.key});
@@ -29,6 +32,10 @@ class NotifikasiScreen extends ConsumerWidget {
           return ref.refresh(daftarNotifikasiProvider.future);
         },
         lainnya: (data) => [
+          if (ref.watch(pushProvider).value == IzinPush.mati) ...const [
+            Grup([KotakPushMati()]),
+            SizedBox(height: 12),
+          ],
           if (data.isi.any((n) => !n.dibaca))
             Align(
               alignment: Alignment.centerRight,
