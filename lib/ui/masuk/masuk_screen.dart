@@ -47,7 +47,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
 
   static String? _pesan(GalatApi? galat) => switch (galat?.kode) {
     null => null,
-    KodeGalat.isianSalah => 'NIS anak atau password salah. Periksa kembali NIS di kartu akun dari sekolah.',
+    KodeGalat.isianSalah => 'NIS anak atau password salah. Lupa password? Minta Kepala Sekolah mengembalikannya ke password awal.',
     _ => galat!.pesan,
   };
 
@@ -85,7 +85,6 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                 label: 'Password',
                 pengendali: _password,
                 autofill: AutofillHints.password,
-                keterangan: 'Lupa password? Minta Kepala Sekolah mengembalikannya ke password awal.',
                 validator: (nilai) =>
                     (nilai ?? '').isEmpty ? 'Password wajib diisi.' : null,
                 saatBerubah: hapusGalat,

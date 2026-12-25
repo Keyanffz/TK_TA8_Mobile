@@ -17,6 +17,7 @@ class BerandaScreen extends ConsumerWidget {
 
     return KerangkaLembar(
       judul: 'Halo, ${sesi.pengguna.nama}',
+      lembarPenuh: true,
       isi: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
