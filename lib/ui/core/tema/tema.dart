@@ -28,29 +28,30 @@ final temaTk = ThemeData(
   ),
   scaffoldBackgroundColor: Warna.latar,
   fontFamily: 'Andika',
+  // Bawaan Material merenggangkan huruf sampai 0,5; Andika sudah lebar dari asalnya.
   textTheme: const TextTheme(
-    headlineLarge: TextStyle(
-      fontFamily: _hurufJudul,
-      fontSize: 44,
-      height: 1.1,
-      fontWeight: FontWeight.w800,
-    ),
     headlineMedium: TextStyle(
       fontFamily: _hurufJudul,
       fontSize: 28,
-      height: 1.25,
+      height: 1.2,
+      letterSpacing: 0,
       fontWeight: FontWeight.w800,
     ),
     titleLarge: TextStyle(
       fontFamily: _hurufJudul,
       fontSize: 20,
-      height: 1.4,
+      height: 1.2,
+      letterSpacing: 0,
       fontWeight: FontWeight.w700,
     ),
-    bodyLarge: TextStyle(fontSize: 16, height: 1.5),
-    bodyMedium: TextStyle(fontSize: 14, height: 1.45),
-    labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-    labelSmall: TextStyle(fontSize: 12, height: 1.35),
+    bodyLarge: TextStyle(fontSize: 16, height: 1.4, letterSpacing: 0),
+    bodyMedium: TextStyle(fontSize: 14, height: 1.4, letterSpacing: 0),
+    bodySmall: TextStyle(fontSize: 14, height: 1.3, letterSpacing: 0),
+    labelLarge: TextStyle(
+      fontSize: 16,
+      letterSpacing: 0,
+      fontWeight: FontWeight.w700,
+    ),
   ),
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
