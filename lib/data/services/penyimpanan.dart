@@ -6,7 +6,7 @@ final penyimpananProvider = Provider<Penyimpanan>(
   (ref) => const Penyimpanan(FlutterSecureStorage()),
 );
 
-enum KunciSimpan { token, anakTerpilih }
+enum KunciSimpan { token, anakTerpilih, pushDitawarkan }
 
 /// Terenkripsi dengan kunci dari Android Keystore.
 ///
