@@ -1,6 +1,7 @@
 import 'package:app/data/services/galat_api.dart';
 import 'package:app/data/services/klien_api.dart';
 import 'package:app/data/services/pembuka_berkas.dart';
+import 'package:app/data/services/pembuka_tautan.dart';
 import 'package:app/data/services/penyimpanan.dart';
 import 'package:app/main.dart';
 import 'package:dio/dio.dart';
@@ -16,6 +17,7 @@ Widget aplikasiUji(
   AdaptorPalsu adaptor,
   PenyimpananPalsu simpanan, {
   PembukaBerkas? pembuka,
+  PembukaTautan tautan = const PembukaTautan(),
 }) => ProviderScope(
   retry: jedaCobaUlang,
   overrides: [
@@ -26,6 +28,7 @@ Widget aplikasiUji(
     ),
     penyimpananProvider.overrideWithValue(simpanan),
     pembukaBerkasProvider.overrideWithValue(pembuka ?? PembukaPalsu()),
+    pembukaTautanProvider.overrideWithValue(tautan),
   ],
   child: const AplikasiTk(),
 );

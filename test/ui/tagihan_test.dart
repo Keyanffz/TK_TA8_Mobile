@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app/data/services/penyimpanan.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,6 +86,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  RequestOptions terakhir(String path) =>
+      adaptor.permintaan.lastWhere((p) => p.path == path);
+
   int jumlah(String path) =>
       adaptor.permintaan.where((p) => p.path == path).length;
 
@@ -105,7 +109,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(adaptor.permintaan.last.queryParameters, {'murid_id': 1});
+      expect(terakhir('/dashboard').queryParameters, {'murid_id': 1});
     });
 
     testWidgets('pembaca layar mendapat satu tombol per tagihan', (
@@ -160,7 +164,7 @@ void main() {
       await ketuk(tester, 'Emin');
 
       expect(find.text('Belum dibayar'), findsOneWidget);
-      expect(adaptor.permintaan.last.queryParameters, {'murid_id': 31});
+      expect(terakhir('/dashboard').queryParameters, {'murid_id': 31});
     });
 
     testWidgets('gagal memuat bisa dicoba lagi', (tester) async {
@@ -269,7 +273,7 @@ void main() {
       (
         'penyimpanan HP penuh',
         () async => throw const FileSystemException('penuh'),
-        'Kwitansi gagal dibuka',
+        'Berkas gagal dibuka',
       ),
     ]) {
       testWidgets('$nama mendapat petunjuk', (tester) async {
