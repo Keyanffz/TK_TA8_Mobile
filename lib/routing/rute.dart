@@ -8,6 +8,11 @@ abstract final class Rute {
   static const gantiPassword = '/ganti-password';
   static const lengkapiProfil = '/lengkapi-profil';
   static const beranda = '/';
+  static const tagihan = '/tagihan';
+  static const riwayatPembayaran = '/tagihan/riwayat';
+  static const akun = '/akun';
+
+  static String detailTagihan(int id) => '/tagihan/$id';
 
   static const _sebelumBeranda = {
     pembuka,
