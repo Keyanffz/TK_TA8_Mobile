@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/repositories/anak_repository.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/services/galat_api.dart';
 import '../../data/services/klien_api.dart';
 import '../../data/services/pembuka_berkas.dart';
 import '../../data/services/penyimpanan.dart';
+import '../../domain/models/data_anak.dart';
 import '../../domain/models/pengguna.dart';
 
 sealed class Sesi {
@@ -91,6 +93,19 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
       nik: nik,
     ),
   );
+
+  /// Menautkan anak lain ke akun ini, lalu menampilkan datanya.
+  Future<void> tambahAnak({
+    required String nis,
+    required DateTime tanggalLahir,
+    required HubunganAnak hubungan,
+  }) async {
+    final id = await ref
+        .read(anakRepositoryProvider)
+        .tambah(nis: nis, tanggalLahir: tanggalLahir, hubungan: hubungan);
+    _perbarui(await _auth.saya());
+    await pilihAnak(id);
+  }
 
   Future<void> pilihAnak(int id) async {
     final sesi = state.value;
