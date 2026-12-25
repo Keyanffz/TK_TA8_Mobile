@@ -1,0 +1,39 @@
+import 'package:app/utils/format.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('rupiah memakai titik tiap tiga angka', () {
+    expect(formatRupiah(0), 'Rp\u00A00');
+    expect(formatRupiah(500), 'Rp\u00A0500');
+    expect(formatRupiah(150000), 'Rp\u00A0150.000');
+    expect(formatRupiah(12500000), 'Rp\u00A012.500.000');
+    expect(formatRupiah(-25000), '-Rp\u00A025.000');
+  });
+
+  test('tanggal dan rentang', () {
+    final a = DateTime(2026, 12, 21);
+    expect(formatTanggal(a), '21 Desember 2026');
+    expect(formatRentang(a, a), '21 Desember 2026');
+    expect(
+      formatRentang(a, DateTime(2026, 12, 23)),
+      '21 sampai 23 Desember 2026',
+    );
+    expect(
+      formatRentang(a, DateTime(2027, 1, 2)),
+      '21 Desember 2026 sampai 2 Januari 2027',
+    );
+  });
+
+  test('waktu backend dibaca dalam WIB', () {
+    expect(waktuSekolah('2026-09-02T00:30:00+07:00').day, 2);
+    expect(waktuSekolah('2026-09-01T17:30:00Z').day, 2);
+  });
+
+  test('hari dan singkatan untuk petak tanggal', () {
+    final natal = DateTime(2026, 12, 25);
+    expect(formatHari(natal), 'Jumat');
+    expect(singkatHari(natal), 'Jum');
+    expect(singkatBulan(natal), 'Des');
+    expect(formatHari(DateTime(2026, 12, 27)), 'Minggu');
+  });
+}
