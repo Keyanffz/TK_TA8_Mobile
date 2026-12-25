@@ -1,20 +1,19 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/konfigurasi.dart';
 import 'tema/warna.dart';
 
 /// Blok hijau berisi judul, dan lembar krem berisi isi halaman di bawahnya.
 ///
-/// Biasanya lembar yang mengisi sisa layar, supaya form berada di tengah dan tidak tertutup keyboard.
-/// Dengan [blokPenuh] sebaliknya: hijau mengisi layar dan lembar setinggi isinya.
+/// Semua isi menempel ke atas, jadi letaknya tidak berubah saat keyboard muncul atau hilang.
 class KerangkaLembar extends StatelessWidget {
   const KerangkaLembar({
     required this.judul,
     required this.isi,
     this.keterangan,
     this.langkah,
-    this.denganLogo = false,
-    this.blokPenuh = false,
+    this.denganMerek = false,
     super.key,
   });
 
@@ -22,14 +21,12 @@ class KerangkaLembar extends StatelessWidget {
   final Widget isi;
   final String? keterangan;
   final String? langkah;
-  final bool denganLogo;
-  final bool blokPenuh;
+
+  /// Logo dan nama sekolah di atas judul, dengan tinggi blok yang sama di setiap halaman yang memakainya.
+  final bool denganMerek;
 
   @override
   Widget build(BuildContext context) {
-    final blok = _Blok(this);
-    final lembar = _Lembar(isi);
-
     return AnnotatedRegion(
       value: SystemUiOverlayStyle.light.copyWith(
         systemNavigationBarIconBrightness: Brightness.dark,
@@ -37,14 +34,32 @@ class KerangkaLembar extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Warna.hijau,
         body: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             SliverFillRemaining(
               hasScrollBody: false,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: blokPenuh
-                    ? [Expanded(child: blok), lembar]
-                    : [blok, Expanded(child: lembar)],
+                children: [
+                  _Blok(this),
+                  Expanded(
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        color: Warna.latar,
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(16),
+                        ),
+                      ),
+                      child: SafeArea(
+                        top: false,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: isi,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -62,68 +77,74 @@ class _Blok extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
-    final KerangkaLembar(:langkah, :keterangan, :blokPenuh) = kerangka;
-    final ukuranLogo = blokPenuh ? 112.0 : 72.0;
+    final KerangkaLembar(:langkah, :keterangan, :denganMerek) = kerangka;
 
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            if (kerangka.denganLogo) ...[
-              Image.asset(
-                'assets/gambar/logo-tk.png',
-                width: ukuranLogo,
-                height: ukuranLogo,
-                excludeFromSemantics: true,
-              ),
-              const SizedBox(height: 16),
-            ],
-            if (langkah != null)
-              Text(
-                langkah,
-                style: huruf.titleLarge?.copyWith(color: Warna.bintang),
-              ),
-            Semantics(
-              header: true,
-              child: Text(
-                kerangka.judul,
-                style: (blokPenuh ? huruf.headlineLarge : huruf.headlineMedium)
-                    ?.copyWith(color: Colors.white),
-              ),
-            ),
-            if (keterangan != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                keterangan,
-                style: huruf.bodyLarge?.copyWith(color: Colors.white),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Lembar extends StatelessWidget {
-  const _Lembar(this.isi);
-
-  final Widget isi;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Warna.latar,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        // sizeOf tidak ikut mengecil saat keyboard muncul.
+        minHeight: denganMerek ? MediaQuery.sizeOf(context).height * 0.3 : 0,
       ),
       child: SafeArea(
-        top: false,
-        child: Padding(padding: const EdgeInsets.all(24), child: isi),
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (denganMerek)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        'assets/gambar/logo-tk.png',
+                        width: 48,
+                        height: 48,
+                        excludeFromSemantics: true,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          namaSekolah,
+                          style: huruf.titleLarge?.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (langkah != null)
+                    Text(
+                      langkah,
+                      style: huruf.labelLarge?.copyWith(color: Colors.white),
+                    ),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      kerangka.judul,
+                      style: huruf.headlineMedium?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  if (keterangan != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        keterangan,
+                        style: huruf.bodyLarge?.copyWith(color: Colors.white),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

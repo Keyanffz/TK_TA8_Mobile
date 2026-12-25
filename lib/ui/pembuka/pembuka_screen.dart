@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../config/konfigurasi.dart';
 import '../core/kerangka_lembar.dart';
 import '../core/tampilan_galat.dart';
 import '../sesi/sesi_view_model.dart';
@@ -12,19 +11,21 @@ class PembukaScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return KerangkaLembar(
-      judul: namaSekolah,
-      blokPenuh: true,
-      denganLogo: true,
-      isi: ref
-          .watch(sesiProvider)
-          .maybeWhen(
-            error: (galat, _) => TampilanGalat(
-              galat: galat,
-              cobaLagi: () => ref.invalidate(sesiProvider),
-            ),
-            orElse: () => const _Memuat(),
-          ),
+    final sesi = ref.watch(sesiProvider);
+    if (sesi case AsyncError(:final error, isLoading: false)) {
+      return KerangkaLembar(
+        denganMerek: true,
+        judul: 'Belum terhubung',
+        isi: TampilanGalat(
+          galat: error,
+          cobaLagi: () => ref.invalidate(sesiProvider),
+        ),
+      );
+    }
+    return const KerangkaLembar(
+      denganMerek: true,
+      judul: 'Sebentar, ya',
+      isi: _Memuat(),
     );
   }
 }

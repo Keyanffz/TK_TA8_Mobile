@@ -58,9 +58,9 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
     final hapusGalat = ref.read(masukFormProvider.notifier).hapusGalat;
 
     return KerangkaLembar(
-      denganLogo: true,
+      denganMerek: true,
       judul: 'Masuk sebagai Wali Murid',
-      keterangan: 'Siapkan kartu akun dari sekolah. NIS anak dan password awal tertulis di sana.',
+      keterangan: 'NIS anak dan password awal ada di kartu akun dari sekolah.',
       isi: Form(
         key: _form,
         child: AutofillGroup(
@@ -91,7 +91,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                 saatBerubah: hapusGalat,
                 saatSelesai: _kirim,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               PesanGalat(_pesan(keadaan.galat)),
               TombolKirim(
                 label: 'Masuk',
