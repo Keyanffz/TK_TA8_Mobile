@@ -33,9 +33,12 @@ class Anak {
   final StatusMurid status;
   final String? kelas;
 
-  String get keterangan =>
-      status == StatusMurid.aktif ? kelas ?? 'Belum ada kelas' : status.label;
+  String get keterangan => keteranganMurid(status, kelas);
 }
+
+/// Kelas untuk murid aktif, statusnya untuk yang sudah tidak bersekolah.
+String keteranganMurid(StatusMurid status, String? kelas) =>
+    status == StatusMurid.aktif ? kelas ?? 'Belum ada kelas' : status.label;
 
 /// Wali murid yang sedang masuk, dari `user` di `/auth/wali/login` dan `/auth/me`.
 class Pengguna {
@@ -43,6 +46,9 @@ class Pengguna {
     required this.nama,
     required this.username,
     required this.noHp,
+    required this.alamat,
+    required this.pekerjaan,
+    required this.nik,
     required this.wajibGantiPassword,
     required this.profilLengkap,
     required this.anak,
@@ -54,6 +60,9 @@ class Pengguna {
       nama: json['name'] as String,
       username: json['username'] as String,
       noHp: json['no_hp'] as String?,
+      alamat: wali['alamat'] as String?,
+      pekerjaan: wali['pekerjaan'] as String?,
+      nik: wali['nik'] as String?,
       wajibGantiPassword: json['wajib_ganti_password'] as bool,
       profilLengkap: wali['profil_lengkap'] as bool,
       anak: [
@@ -66,6 +75,9 @@ class Pengguna {
   final String nama;
   final String username;
   final String? noHp;
+  final String? alamat;
+  final String? pekerjaan;
+  final String? nik;
   final bool wajibGantiPassword;
   final bool profilLengkap;
   final List<Anak> anak;
@@ -74,6 +86,9 @@ class Pengguna {
     nama: nama,
     username: username,
     noHp: noHp,
+    alamat: alamat,
+    pekerjaan: pekerjaan,
+    nik: nik,
     wajibGantiPassword: false,
     profilLengkap: profilLengkap,
     anak: anak,
