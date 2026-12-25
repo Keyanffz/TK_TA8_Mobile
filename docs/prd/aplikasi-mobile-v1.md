@@ -1,6 +1,6 @@
 # Rencana aplikasi mobile TK Tarbiyathul Athfal 8
 
-Status: disetujui Key 2026-12-25 (wali dulu). Fase 0 sampai 3 selesai 2026-12-25, menunggu konfirmasi Key untuk Fase 4.
+Status: disetujui Key 2026-12-25 (wali dulu). Fase 0 sampai 3 selesai 2026-12-25. Fase 4 berjalan: backend sudah di-deploy, bagian app sudah jadi, dan kiriman dari server Google sudah diuji di emulator. Tinggal kunci server dipasang di VPS.
 
 Alasan teknis dan sumbernya ada di Second Brain: `_Umum/Riset Arsitektur Mobile Flutter.md`. Temuan khusus TK: catatan Fitur proyek TK.
 
@@ -59,7 +59,7 @@ testing/               fake repository dan contoh JSON
 Dua hal ini mengubah auth, migration, paket, dan kontrak API, jadi menurut `AGENTS.md` BE harus disetujui Key dulu. Dikerjakan di repo `TK_TA8_BE` dengan branch dan PR sendiri.
 
 1. **Batas tidak dipakai untuk token mobile (dibutuhkan Fase 1).** Sekarang 1 hari untuk semua. Usul: token bernama `mobile` 30 hari, web tetap 1 hari. Batas 30 hari sejak login tidak berubah, jadi wali masuk ulang paling sering sebulan sekali.
-2. **Push (Fase 4).** Tabel token HP, endpoint daftar dan hapus token, saluran FCM di `NotifikasiDatabase`, paket `laravel-notification-channels/fcm`. Isi push dibuat umum ("Ada tagihan baru") tanpa nama anak dan nominal karena lewat server Google; rinciannya dibuka di app.
+2. **Push (Fase 4).** Kolom `fcm_token` di token login, endpoint `PUT /wali/perangkat`, dan saluran FCM di `NotifikasiDatabase`, tanpa paket baru. Token HP menempel di token login supaya push berhenti begitu wali keluar atau password-nya direset. Isi push dibuat umum ("Ada tagihan baru") tanpa nama anak dan nominal karena lewat server Google; rinciannya dibuka di app.
 
 ## Fase
 
@@ -91,11 +91,13 @@ Tiap fase berhenti di akhir dan menunggu konfirmasi Key.
 
 ### Fase 4: push
 
-- Perubahan backend nomor 2, proyek Firebase, ketukan notifikasi membuka halaman yang sesuai.
+- Perubahan backend nomor 2, proyek Firebase (`docs/firebase.md`), ketukan notifikasi membuka halaman yang sesuai.
+- App butuh paket `firebase_core` dan `firebase_messaging`, serta izin notifikasi Android 13 ke atas. Izinnya diminta setelah wali masuk, dengan penjelasan.
+- Sisa: kunci server dipasang di VPS, lalu `PushFcmService` di BE memakai field `fid` (`docs/decisions/0003-push-memakai-installation-id.md`).
 
 ### Fase 5: uji coba dan rilis
 
-- Skill `security-audit` dan audit antislop, tanda tangan APK, uji coba ke beberapa wali, lalu rilis.
+- Skill `security-audit` dan audit antislop, ikon app, tanda tangan APK, uji coba ke beberapa wali, lalu rilis.
 - Butuh akun wali di production. Per 2026-12-25 belum ada satu pun, jadi sekolah harus mengisi NIS dan membagikan kartu akun dulu.
 
 ### Fase 6: v2 guru
@@ -122,8 +124,8 @@ Tiap fase berhenti di akhir dan menunggu konfirmasi Key.
 | urutan pengguna | wali dulu, guru di v2 | Fase 0 | setuju, 2026-12-25 |
 | unduh Flutter SDK 3.50.4 (1,5 GB, situs resmi Google) dan Android command-line tools | ya | Fase 0 | setuju, 2026-12-25 |
 | ID paket, tidak bisa diganti setelah rilis | `cloud.tarbiyathulathfal8.app` | Fase 0 | dipakai, masih bisa diganti sebelum rilis |
-| batas token mobile 30 hari | ya | Fase 1 | setuju, 2026-12-25; branch BE `be/token-mobile-30-hari`, belum di-merge |
-| push lewat Firebase | ya | Fase 4 | |
+| batas token mobile 30 hari | ya | Fase 1 | setuju, 2026-12-25; PR 44, di-deploy 2026-12-25 |
+| push lewat Firebase | ya | Fase 4 | setuju, 2026-12-25 |
 | jalur rilis | uji coba lewat akun distribusi terbatas (gratis, maks 50 HP), lalu Play Store atas nama sekolah | Fase 5 | |
 
 Pertimbangan untuk urutan pengguna: guru sudah aktif di production dan absen tiap hari dari HP, jadi app guru lebih cepat terpakai. Wali tetap diusulkan dulu karena push paling berguna untuk wali, dan halamannya lebih sederhana (tanpa kamera dan lokasi) sehingga cocok sebagai app Flutter pertama.

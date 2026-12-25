@@ -2,6 +2,31 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Fase 4, push di sisi app
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/data/services/push_hp.dart` | baru | pembungkus Firebase Cloud Messaging |
+| `lib/ui/notifikasi/push_view_model.dart`, `tawaran_push.dart` | baru | izin, pendaftaran HP, dialog, dan kotak tawaran |
+| `lib/ui/menu/menu_utama.dart` | ubah | menerima ketukan push dan menawarkan izin |
+| `lib/ui/notifikasi/notifikasi_screen.dart` | ubah | kotak saat notifikasi HP belum menyala |
+| `lib/ui/sesi/sesi_view_model.dart` | ubah | keluar melepas HP dari Firebase |
+| `lib/data/repositories/notifikasi_repository.dart` | ubah | `PUT /wali/perangkat` |
+| `lib/data/services/penyimpanan.dart` | ubah | mengingat bahwa izin sudah ditawarkan |
+| `lib/ui/core/tema/tema.dart` | ubah | judul dialog memakai Gabarito |
+| `android/` | ubah | plugin google-services, saluran `kabar`, ikon notifikasi, pendaftaran lewat FID |
+| `pubspec.yaml`, `pubspec.lock` | ubah | `firebase_core`, `firebase_messaging` |
+| `test/ui/push_test.dart`, `test/data/services/push_hp_test.dart`, `testing/push_palsu.dart` | baru | 13 test |
+| `docs/decisions/0003-push-memakai-installation-id.md` | baru | alasan memakai FID |
+
+## 2026-12-25: Persiapan Fase 4
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `docs/firebase.md` | baru | langkah membuat proyek Firebase |
+| `.gitignore` | ubah | `google-services.json` tidak ikut repo |
+| `docs/prd/aplikasi-mobile-v1.md` | ubah | rancangan push dan status |
+
 ## 2026-12-25: Revisi letak dan jarak kotak
 
 | File | Jenis | Ringkasan |

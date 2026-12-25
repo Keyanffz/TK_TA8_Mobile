@@ -43,6 +43,15 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 - Tautan di pengumuman dibuka `PembukaTautan`, hanya untuk `https`, `http`, `mailto`, dan `tel`.
 - Isian lengkap data anak tetap di web. App membuka `WEB_URL/dashboard/anak/{id}` di browser, dan wali masuk lagi di sana.
 
+## Push
+
+- `PushHp` membungkus Firebase. `pushProvider` hidup selama menu utama terbuka: memeriksa izin, mendaftarkan HP, dan memperbarui jumlah notifikasi saat push datang ketika app terbuka (Android tidak menampilkannya sendiri).
+- Yang dikirim ke backend adalah Firebase Installation ID, di field `fcm_token`. Alasannya di `docs/decisions/0003-push-memakai-installation-id.md`.
+- Wali ditanya sekali setelah masuk. Kalau memilih nanti atau menolak, tawarannya pindah ke halaman Notifikasi.
+- Ketukan diterima `MenuUtama`, jadi menunggu wali masuk dan profilnya lengkap, lalu dibuka lewat `ruteDariWeb`.
+- Keluar melepas HP dari Firebase. Itu butuh internet, jadi diulang saat app dibuka dan belum ada yang masuk.
+- Saluran Android `kabar` dibuat di `MainActivity.kt`. Id-nya harus sama dengan `channel_id` di `PushFcmService` repo BE.
+
 ## Kwitansi dan lampiran
 
 `KlienApi.unduh` mengambil PDF dengan token, lalu `PembukaBerkas` menyimpannya di folder sementara app dan membukanya di aplikasi PDF milik HP. Folder itu dihapus saat keluar. Izin media bawaan `open_filex` dibuang di `AndroidManifest.xml` karena berkasnya milik app sendiri.
@@ -54,5 +63,6 @@ Alamat API dari `--dart-define=API_URL`, alamat web dari `WEB_URL`. Bawaannya `h
 ## Yang mudah terlewat
 
 - Saringan murid di `/tagihan` bernama `filter[murid_id]`, di `/dashboard` cukup `murid_id`. Nama yang salah tidak ditolak backend, hasilnya hanya tidak tersaring.
-- Token `mobile` 30 hari baru berlaku setelah branch BE `be/token-mobile-30-hari` di-deploy. Sebelum itu token mati setelah sehari tidak dipakai.
+- `getInitialMessage` dari Firebase bisa memberikan ketukan yang sama dua kali dalam satu proses. `PushHp` hanya mengambilnya sekali.
+- Build Android gagal tanpa `android/app/google-services.json`. Berkasnya tidak ada di git, cara mendapatkannya di `docs/firebase.md`.
 - `adb reverse` ke emulator bisa terlepas sendiri. Untuk emulator pakai `--dart-define=API_URL=http://10.0.2.2:8000/api/v1`.
