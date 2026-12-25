@@ -1,0 +1,35 @@
+/// Aturan yang sama dengan backend, supaya salah isi ketahuan sebelum dikirim.
+abstract final class AturanIsian {
+  static String rapikanNis(String nilai) =>
+      nilai.replaceAll(RegExp(r'\s+'), '').toUpperCase();
+
+  static String? Function(String?) wajib(String nama, {int? maksimal}) =>
+      (nilai) {
+        final isi = nilai?.trim() ?? '';
+        if (isi.isEmpty) return '$nama wajib diisi.';
+        if (maksimal != null && isi.length > maksimal) {
+          return '$nama maksimal $maksimal karakter.';
+        }
+        return null;
+      };
+
+  static String? passwordBaru(String? nilai) {
+    final isi = nilai ?? '';
+    if (isi.length < 8) return 'Password minimal 8 karakter.';
+    if (!isi.contains(RegExp('[A-Za-z]'))) {
+      return 'Password harus berisi huruf.';
+    }
+    if (!isi.contains(RegExp('[0-9]'))) return 'Password harus berisi angka.';
+    return null;
+  }
+
+  static String? nomorHp(String? nilai) =>
+      RegExp(r'^08\d{8,13}$').hasMatch(nilai?.trim() ?? '')
+      ? null
+      : 'Nomor HP diawali 08 dan berisi 10 sampai 15 angka.';
+
+  static String? nikOpsional(String? nilai) =>
+      RegExp(r'^(\d{16})?$').hasMatch(nilai?.trim() ?? '')
+      ? null
+      : 'NIK berisi 16 angka sesuai KTP. Boleh dikosongkan.';
+}
