@@ -1,0 +1,3 @@
+- Status accepted mengikat.
+- Status proposed hanya konteks, status superseded hanya sejarah.
+- Agen boleh mempertanyakan keputusan yang sudah tidak cocok, tapi tidak boleh melanggarnya diam-diam.
