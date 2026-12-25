@@ -2,6 +2,12 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-25: Meminta izin notifikasi
+- Perubahan: dialog penjelasan sekali setelah masuk sebelum pertanyaan Android, lalu kotak di halaman Notifikasi; judul dialog sekarang Gabarito
+- Alasan: Android hanya mau bertanya dua kali, jadi wali perlu tahu gunanya dulu; pengingat di Beranda akan mendorong tagihan ke bawah
+- Dampak: Beranda setelah masuk pertama kali, halaman Notifikasi, semua dialog
+- Status: aktif
+
 ## 2026-12-25: Kartu tidak menumpang, jarak lebih lega
 - Perubahan: kartu utama turun ke bawah blok hijau; jarak antarkotak 3 jadi 12 dan antarbagian 20 jadi 24; rincian dan menu jadi satu kotak bergaris; pengumuman diberi "Lihat Detail"
 - Alasan: Key menilai kartu yang menumpang tampak keluar dari area isi dan masuk ke navbar, dan kotak-kotaknya terlalu mepet

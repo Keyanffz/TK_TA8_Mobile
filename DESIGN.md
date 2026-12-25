@@ -74,6 +74,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 - Galat menyebut sebab dan langkahnya. Pesan dari backend ditampilkan apa adanya.
 - Info dari sekolah, alasan pembatalan, dan nama tagihan ditampilkan persis seperti ditulis sekolah.
 - Label tombol berupa tindakan dengan huruf besar tiap kata: "Coba Lagi".
+- Izin Android diminta setelah app menjelaskan gunanya, dan selalu bisa ditunda. Yang ditunda tidak ditanyakan lagi, cukup ditawarkan di halaman terkait.
 
 ## Components
 
@@ -97,6 +98,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan dan pembayaran dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
 | `Lonceng`, `LencanaJumlah` | `lib/ui/notifikasi/lonceng.dart` | jumlah notifikasi yang belum dibaca | angka lain |
+| `tawarkanPush`, `KotakPushMati` | `lib/ui/notifikasi/tawaran_push.dart` | menawarkan izin notifikasi: dialog sekali setelah masuk, lalu kotak di halaman Notifikasi | izin lain |
 | `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |
 | `PemilihAnak` | `lib/ui/beranda/pemilih_anak.dart` | halaman yang isinya per anak, lewat `aksi`; menunya hanya ada kalau anaknya lebih dari satu | halaman yang berisi semua anak (riwayat pembayaran) |
 | `TampilanGalat` | `lib/ui/core/tampilan_galat.dart` | data gagal dimuat, dengan tombol Coba Lagi | galat form |
