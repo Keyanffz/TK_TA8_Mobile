@@ -112,6 +112,7 @@ final temaTk = ThemeData(
   dialogTheme: const DialogThemeData(
     backgroundColor: Warna.kartu,
     titleTextStyle: TextStyle(
+      fontFamily: _huruf,
       fontSize: 20,
       height: 1.2,
       fontWeight: FontWeight.w700,
