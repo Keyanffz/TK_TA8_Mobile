@@ -1,0 +1,21 @@
+# DESIGN-LOG: TK_TA8_Mobile
+
+Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
+
+## 2026-12-25: Polos, tanpa bintang dan sapaan Islami
+- Perubahan: motif sembilan bintang dan "Assalamu'alaikum" dihapus; blok hijau hanya setinggi judul, form naik ke tengah layar
+- Alasan: Key menilai bintangnya jelek dan tidak ingin app terasa terlalu Islami; ruang hijau kosong diisi dengan menggeser form, bukan dengan hiasan
+- Dampak: semua halaman sebelum beranda, beranda sementara
+- Status: aktif
+
+## 2026-12-25: Pola form dan motif bintang
+- Perubahan: kerangka lembar jadi komponen bersama, galat form pindah ke atas tombol kirim, sembilan bintang logo di halaman pembuka dan masuk
+- Alasan: di HP kecil galat di atas form tidak terlihat saat tombol ditekan; ruang hijau kosong tidak menunjukkan identitas sekolah
+- Dampak: semua halaman sebelum beranda
+- Status: motif bintang digantikan entri di atas, pola form aktif
+
+## 2026-12-25: Baseline
+- Perubahan: warna, font, dan nada diambil dari web; layar pembuka memakai blok hijau dan lembar krem
+- Alasan: wali memakai web dan app bergantian, jadi keduanya harus terasa satu sekolah
+- Dampak: seluruh UI
+- Status: aktif
