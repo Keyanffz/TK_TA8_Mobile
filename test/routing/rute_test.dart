@@ -46,4 +46,20 @@ void main() {
     final galat = AsyncError<Sesi>('putus', StackTrace.empty);
     expect(arahkan(galat, Rute.pembuka), isNull);
   });
+
+  for (final (web, app) in [
+    ('/dashboard/tagihan/12', '/tagihan/12'),
+    ('/dashboard/pembayaran', '/tagihan/riwayat'),
+    ('/dashboard/pengumuman/7', '/kabar/pengumuman/7'),
+    ('/dashboard/kegiatan/5', '/kabar/kegiatan/5'),
+    ('/dashboard/agenda?bulan=2026-12', '/kabar?bagian=agenda'),
+    ('/dashboard/anak', '/akun'),
+    ('/dashboard/profil', '/akun'),
+    ('/dashboard/ppdb/3', null),
+    ('/dashboard', null),
+    ('/mudarris/tagihan/12', null),
+    ('https://jahat.test/dashboard/tagihan/1', null),
+  ]) {
+    test('notifikasi $web membuka $app', () => expect(ruteDariWeb(web), app));
+  }
 }

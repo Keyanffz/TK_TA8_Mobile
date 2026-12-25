@@ -3,11 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../ui/akun/akun_screen.dart';
+import '../ui/akun/data_anak_screen.dart';
+import '../ui/akun/profil_screen.dart';
+import '../ui/akun/tambah_anak_screen.dart';
 import '../ui/beranda/beranda_screen.dart';
 import '../ui/ganti_password/ganti_password_screen.dart';
+import '../ui/kabar/detail_kegiatan_screen.dart';
+import '../ui/kabar/detail_pengumuman_screen.dart';
+import '../ui/kabar/kabar_screen.dart';
 import '../ui/lengkapi_profil/lengkapi_profil_screen.dart';
 import '../ui/masuk/masuk_screen.dart';
 import '../ui/menu/menu_utama.dart';
+import '../ui/notifikasi/notifikasi_screen.dart';
 import '../ui/pembuka/pembuka_screen.dart';
 import '../ui/sesi/sesi_view_model.dart';
 import '../ui/tagihan/detail_tagihan_screen.dart';
@@ -47,18 +54,60 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'riwayat',
                     builder: (_, _) => const RiwayatPembayaranScreen(),
                   ),
+                  _detail('', Rute.tagihan, DetailTagihanScreen.new),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Rute.kabar,
+                builder: (_, keadaan) => KabarScreen(
+                  bagian: BagianKabar.values
+                      .asNameMap()[keadaan.uri.queryParameters['bagian']],
+                ),
+                routes: [
                   GoRoute(
-                    path: ':id',
-                    redirect: (_, keadaan) =>
-                        _id(keadaan) == null ? Rute.tagihan : null,
-                    builder: (_, keadaan) => DetailTagihanScreen(_id(keadaan)!),
+                    path: 'notifikasi',
+                    builder: (_, _) => const NotifikasiScreen(),
+                  ),
+                  _detail(
+                    'kegiatan',
+                    Rute.semuaKegiatan,
+                    DetailKegiatanScreen.new,
+                  ),
+                  _detail(
+                    'pengumuman',
+                    Rute.semuaPengumuman,
+                    DetailPengumumanScreen.new,
                   ),
                 ],
               ),
             ],
           ),
           StatefulShellBranch(
-            routes: [_halaman(Rute.akun, const AkunScreen())],
+            routes: [
+              GoRoute(
+                path: Rute.akun,
+                builder: (_, _) => const AkunScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'profil',
+                    builder: (_, _) => const ProfilScreen(),
+                  ),
+                  GoRoute(
+                    path: 'password',
+                    builder: (_, _) => const PasswordScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tambah-anak',
+                    builder: (_, _) => const TambahAnakScreen(),
+                  ),
+                  _detail('anak', Rute.akun, DataAnakScreen.new),
+                ],
+              ),
+            ],
           ),
         ],
       ),
@@ -73,6 +122,14 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 int? _id(GoRouterState keadaan) =>
     int.tryParse(keadaan.pathParameters['id'] ?? '');
+
+/// Halaman satu benda. Alamat yang bukan angka dibawa ke [daftar].
+GoRoute _detail(String awalan, String daftar, Widget Function(int id) layar) =>
+    GoRoute(
+      path: awalan.isEmpty ? ':id' : '$awalan/:id',
+      redirect: (_, keadaan) => _id(keadaan) == null ? daftar : null,
+      builder: (_, keadaan) => layar(_id(keadaan)!),
+    );
 
 /// Tanpa animasi pindah, supaya blok hijau dan logonya tampak diam di tempat.
 GoRoute _halaman(String path, Widget layar) => GoRoute(
