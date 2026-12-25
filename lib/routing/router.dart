@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,17 +22,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (_, keadaan) =>
         arahkan(ref.read(sesiProvider), keadaan.matchedLocation),
     routes: [
-      GoRoute(path: Rute.pembuka, builder: (_, _) => const PembukaScreen()),
-      GoRoute(path: Rute.masuk, builder: (_, _) => const MasukScreen()),
-      GoRoute(
-        path: Rute.gantiPassword,
-        builder: (_, _) => const GantiPasswordScreen(),
-      ),
-      GoRoute(
-        path: Rute.lengkapiProfil,
-        builder: (_, _) => const LengkapiProfilScreen(),
-      ),
-      GoRoute(path: Rute.beranda, builder: (_, _) => const BerandaScreen()),
+      _halaman(Rute.pembuka, const PembukaScreen()),
+      _halaman(Rute.masuk, const MasukScreen()),
+      _halaman(Rute.gantiPassword, const GantiPasswordScreen()),
+      _halaman(Rute.lengkapiProfil, const LengkapiProfilScreen()),
+      _halaman(Rute.beranda, const BerandaScreen()),
     ],
   );
   ref.onDispose(() {
@@ -41,3 +35,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+/// Tanpa animasi pindah, supaya blok hijau dan logonya tampak diam di tempat.
+GoRoute _halaman(String path, Widget layar) => GoRoute(
+  path: path,
+  pageBuilder: (_, keadaan) =>
+      NoTransitionPage(key: keadaan.pageKey, child: layar),
+);
