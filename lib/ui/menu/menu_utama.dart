@@ -1,10 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/services/push_hp.dart';
+import '../../routing/rute.dart';
 import '../beranda/beranda_view_model.dart';
 import '../notifikasi/lonceng.dart';
 import '../notifikasi/notifikasi_view_model.dart';
+import '../notifikasi/push_view_model.dart';
+import '../notifikasi/tawaran_push.dart';
 import '../tagihan/tagihan_view_model.dart';
 
 /// Menu bawah. Tiap tab menyimpan halamannya sendiri.
@@ -19,24 +25,43 @@ class MenuUtama extends ConsumerStatefulWidget {
 
 class _MenuUtamaState extends ConsumerState<MenuUtama> {
   late final AppLifecycleListener _siklus;
+  late final StreamSubscription<KetukanPush> _ketukan;
 
   @override
   void initState() {
     super.initState();
     // Sekolah bisa mencatat pembayaran selama app ditinggal.
     _siklus = AppLifecycleListener(
-      onResume: () => ref
-        ..invalidate(berandaProvider)
-        ..invalidate(jumlahBelumDibacaProvider)
-        ..invalidate(daftarTagihanProvider)
-        ..invalidate(detailTagihanProvider)
-        ..invalidate(riwayatPembayaranProvider),
+      onResume: () {
+        ref
+          ..invalidate(berandaProvider)
+          ..invalidate(jumlahBelumDibacaProvider)
+          ..invalidate(daftarTagihanProvider)
+          ..invalidate(detailTagihanProvider)
+          ..invalidate(riwayatPembayaranProvider);
+        ref.read(pushProvider.notifier).periksaLagi();
+      },
     );
+    _ketukan = ref.read(pushHpProvider).ketukan.listen(_bukaDariPush);
+    ref.listenManual(pushProvider, (sebelum, sesudah) {
+      if (sesudah.value != IzinPush.belumDitanya ||
+          sebelum?.value == IzinPush.belumDitanya) {
+        return;
+      }
+      tawarkanPush(context, ref);
+    });
+  }
+
+  void _bukaDariPush(KetukanPush ketukan) {
+    final id = ketukan.id;
+    if (id != null) ref.read(pushProvider.notifier).tandaiDibaca(id);
+    context.go(ruteDariWeb(ketukan.url) ?? Rute.notifikasi);
   }
 
   @override
   void dispose() {
     _siklus.dispose();
+    _ketukan.cancel();
     super.dispose();
   }
 
