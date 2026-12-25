@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 /// Jangan dipakai di test kontras, karena `textContrastGuideline` salah membaca warna huruf yang tipis.
 Future<void> muatFontSekolah() async {
   for (final (nama, berkas) in [
-    ('Andika', ['Andika-Regular', 'Andika-Bold']),
-    ('Baloo2', ['Baloo2']),
+    ('AtkinsonNext', ['AtkinsonNext']),
+    ('Gabarito', ['Gabarito']),
   ]) {
     final pemuat = FontLoader(nama);
     for (final b in berkas) {

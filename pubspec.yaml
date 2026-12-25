@@ -29,11 +29,9 @@ flutter:
   assets:
     - assets/gambar/
   fonts:
-    - family: Andika
+    - family: AtkinsonNext
       fonts:
-        - asset: assets/font/Andika-Regular.ttf
-        - asset: assets/font/Andika-Bold.ttf
-          weight: 700
-    - family: Baloo2
+        - asset: assets/font/AtkinsonNext.ttf
+    - family: Gabarito
       fonts:
-        - asset: assets/font/Baloo2.ttf
+        - asset: assets/font/Gabarito.ttf

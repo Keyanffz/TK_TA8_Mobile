@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'warna.dart';
 
-const _hurufJudul = 'Baloo2';
+const _huruf = 'Gabarito';
+
+/// Untuk NIS, password, dan nomor tagihan: 0 dan O, juga l, I, dan 1, tidak bisa tertukar.
+const hurufKode = TextStyle(fontFamily: 'AtkinsonNext');
 
 OutlineInputBorder _garisIsian(Color warna, [double tebal = 1]) =>
     OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       borderSide: BorderSide(color: warna, width: tebal),
     );
 
@@ -27,18 +30,22 @@ final temaTk = ThemeData(
     onError: Colors.white,
   ),
   scaffoldBackgroundColor: Warna.latar,
-  fontFamily: 'Andika',
-  // Bawaan Material merenggangkan huruf sampai 0,5; Andika sudah lebar dari asalnya.
+  fontFamily: _huruf,
+  // Bawaan Material merenggangkan huruf sampai 0,5 dan membuat baris pendek terlihat renggang.
   textTheme: const TextTheme(
+    displaySmall: TextStyle(
+      fontSize: 36,
+      height: 1.2,
+      letterSpacing: 0,
+      fontWeight: FontWeight.w800,
+    ),
     headlineMedium: TextStyle(
-      fontFamily: _hurufJudul,
       fontSize: 28,
       height: 1.2,
       letterSpacing: 0,
       fontWeight: FontWeight.w800,
     ),
     titleLarge: TextStyle(
-      fontFamily: _hurufJudul,
       fontSize: 20,
       height: 1.2,
       letterSpacing: 0,
@@ -66,6 +73,51 @@ final temaTk = ThemeData(
     errorBorder: _garisIsian(Warna.bahaya),
     focusedErrorBorder: _garisIsian(Warna.bahaya, 2),
   ),
+  navigationBarTheme: NavigationBarThemeData(
+    backgroundColor: Warna.kartu,
+    indicatorColor: Warna.hijau,
+    iconTheme: WidgetStateProperty.resolveWith(
+      (keadaan) => IconThemeData(
+        color: keadaan.contains(WidgetState.selected)
+            ? Colors.white
+            : Warna.teksRedup,
+      ),
+    ),
+    labelTextStyle: WidgetStateProperty.resolveWith(
+      (keadaan) => TextStyle(
+        fontFamily: _huruf,
+        fontSize: 14,
+        letterSpacing: 0,
+        color: keadaan.contains(WidgetState.selected)
+            ? Warna.hijauTua
+            : Warna.teksRedup,
+        fontWeight: keadaan.contains(WidgetState.selected)
+            ? FontWeight.w700
+            : FontWeight.w400,
+      ),
+    ),
+  ),
+  popupMenuTheme: PopupMenuThemeData(
+    color: Warna.kartu,
+    surfaceTintColor: Colors.transparent,
+    elevation: 6,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+  ),
+  dialogTheme: const DialogThemeData(
+    backgroundColor: Warna.kartu,
+    titleTextStyle: TextStyle(
+      fontSize: 20,
+      height: 1.2,
+      fontWeight: FontWeight.w700,
+      color: Warna.teks,
+    ),
+    contentTextStyle: TextStyle(
+      fontFamily: _huruf,
+      fontSize: 16,
+      height: 1.4,
+      color: Warna.teks,
+    ),
+  ),
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(
       foregroundColor: Warna.hijauTua,
@@ -75,7 +127,7 @@ final temaTk = ThemeData(
   filledButtonTheme: FilledButtonThemeData(
     style: FilledButton.styleFrom(
       minimumSize: const Size(64, 48),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   ),
 );
