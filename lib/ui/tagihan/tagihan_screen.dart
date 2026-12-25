@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/tagihan.dart';
 import '../../routing/rute.dart';
 import '../beranda/pemilih_anak.dart';
+import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../sesi/sesi_view_model.dart';
@@ -55,7 +56,7 @@ class TagihanScreen extends ConsumerWidget {
                     for (final t in data.belumLunas)
                       BarisTagihan(t, saatDiketuk: () => buka(t)),
                   ]),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                 ],
                 Grup([
                   BarisTautan(
@@ -64,7 +65,7 @@ class TagihanScreen extends ConsumerWidget {
                   ),
                 ]),
                 if (data.selesai.isNotEmpty) ...[
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   Text(
                     'Sudah selesai',
                     style: Theme.of(context).textTheme.titleLarge,

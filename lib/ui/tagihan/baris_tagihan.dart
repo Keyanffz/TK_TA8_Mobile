@@ -74,39 +74,3 @@ class BarisTagihan extends StatelessWidget {
     );
   }
 }
-
-/// Baris di dalam `Grup` yang membuka halaman lain.
-class BarisTautan extends StatelessWidget {
-  const BarisTautan({
-    required this.judul,
-    required this.saatDiketuk,
-    super.key,
-  });
-
-  final String judul;
-  final VoidCallback saatDiketuk;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    button: true,
-    child: InkWell(
-      onTap: saatDiketuk,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                judul,
-                style: Theme.of(context).textTheme.labelLarge
-                    ?.copyWith(color: Warna.hijauTua),
-              ),
-            ),
-            const Icon(Icons.chevron_right_rounded, color: Warna.hijauTua),
-          ],
-        ),
-      ),
-    ),
-  );
-}

@@ -47,7 +47,7 @@ class RiwayatPembayaranScreen extends ConsumerWidget {
         Text(bulan, style: huruf.titleLarge),
         const SizedBox(height: 8),
         Grup([for (final p in isi) BarisPembayaran(p)]),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
       ],
     ];
   }
