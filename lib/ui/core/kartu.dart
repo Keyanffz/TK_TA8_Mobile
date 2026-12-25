@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tema/warna.dart';
 
-/// Hal terpenting di halaman. Satu-satunya yang berbayangan, karena menumpang di tepi blok hijau.
+/// Hal terpenting di halaman. Satu-satunya yang berbayangan, supaya terbaca lebih dulu.
 class KartuUtama extends StatelessWidget {
   const KartuUtama({required this.child, super.key});
 
@@ -25,30 +25,39 @@ class KartuUtama extends StatelessWidget {
   );
 }
 
-/// Baris-baris sejenis: sudut luar besar, sudut antarbaris kecil.
+/// Kotak-kotak yang dibaca sendiri-sendiri: tagihan, pembayaran, pengumuman, notifikasi, agenda.
 class Grup extends StatelessWidget {
-  const Grup(this.baris, {super.key});
+  const Grup(this.baris, {super.key}) : _menyatu = false;
+
+  /// Satu kotak dengan garis tipis antarbaris, untuk rincian dan menu.
+  const Grup.menyatu(this.baris, {super.key}) : _menyatu = true;
 
   final List<Widget> baris;
+  final bool _menyatu;
+
+  static Widget _kotak(Widget isi) => Material(
+    color: Warna.kartu,
+    clipBehavior: Clip.antiAlias,
+    borderRadius: BorderRadius.circular(20),
+    child: isi,
+  );
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final (i, isi) in baris.indexed) ...[
-        if (i > 0) const SizedBox(height: 3),
-        Material(
-          color: Warna.kartu,
-          clipBehavior: Clip.antiAlias,
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(i == 0 ? 20 : 6),
-            bottom: Radius.circular(i == baris.length - 1 ? 20 : 6),
-          ),
-          child: isi,
-        ),
+  Widget build(BuildContext context) {
+    final isi = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, b) in baris.indexed) ...[
+          if (i > 0)
+            _menyatu
+                ? const Divider(height: 1, indent: 16, endIndent: 16)
+                : const SizedBox(height: 12),
+          _menyatu ? b : _kotak(b),
+        ],
       ],
-    ],
-  );
+    );
+    return _menyatu ? _kotak(isi) : isi;
+  }
 }
 
 /// Lingkaran 40 di kiri baris atau kartu: ikon status, atau huruf awal nama.

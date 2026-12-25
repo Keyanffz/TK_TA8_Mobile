@@ -26,6 +26,7 @@ final temaTk = ThemeData(
     onSurface: Warna.teks,
     onSurfaceVariant: Warna.teksRedup,
     outline: Warna.garis,
+    outlineVariant: Warna.garis,
     error: Warna.bahaya,
     onError: Colors.white,
   ),
@@ -96,6 +97,11 @@ final temaTk = ThemeData(
             : FontWeight.w400,
       ),
     ),
+  ),
+  dividerTheme: const DividerThemeData(color: Warna.garis),
+  snackBarTheme: SnackBarThemeData(
+    behavior: SnackBarBehavior.floating,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
   ),
   popupMenuTheme: PopupMenuThemeData(
     color: Warna.kartu,

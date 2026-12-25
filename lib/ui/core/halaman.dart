@@ -14,6 +14,7 @@ class Halaman extends StatelessWidget {
     required this.isi,
     this.sapaan,
     this.aksi,
+    this.bawah,
     this.bisaKembali = false,
     super.key,
   });
@@ -26,6 +27,9 @@ class Halaman extends StatelessWidget {
 
   /// Di pojok kanan atas, atau di bawah judul kalau huruf HP dibesarkan.
   final Widget? aksi;
+
+  /// Pilihan bagian di bawah judul, masih di blok hijau.
+  final Widget? bawah;
   final bool bisaKembali;
 
   @override
@@ -105,6 +109,17 @@ class Halaman extends StatelessWidget {
                 ),
               ),
             ),
+            if (bawah != null)
+              ColoredBox(
+                color: Warna.hijau,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: bawah,
+                  ),
+                ),
+              ),
             Expanded(
               child: MediaQuery.removePadding(
                 context: context,
@@ -119,44 +134,26 @@ class Halaman extends StatelessWidget {
   }
 }
 
-/// Isi halaman yang bergulir. [utama] menumpang di tepi bawah blok hijau.
+/// Isi halaman yang bergulir di bawah blok hijau: kartu [utama] dulu, lalu [lainnya].
 class GulirHalaman extends StatelessWidget {
-  const GulirHalaman({this.utama, this.lainnya = const [], super.key});
+  const GulirHalaman({
+    this.utama,
+    this.lainnya = const [],
+    this.jarakAtas = 20,
+    super.key,
+  });
 
   final Widget? utama;
   final List<Widget> lainnya;
-
-  static const _tumpang = 56.0;
+  final double jarakAtas;
 
   @override
   Widget build(BuildContext context) => ListView(
     physics: const AlwaysScrollableScrollPhysics(),
-    padding: const EdgeInsets.only(bottom: 24),
+    padding: EdgeInsets.fromLTRB(20, jarakAtas, 20, 24),
     children: [
-      if (utama != null)
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            // Naik 1 supaya tidak ada celah tipis di sambungan blok hijau.
-            const Positioned(
-              top: -1,
-              left: 0,
-              right: 0,
-              height: _tumpang + 1,
-              child: ColoredBox(color: Warna.hijau),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: SizedBox(width: double.infinity, child: utama),
-            ),
-          ],
-        ),
-      const SizedBox(height: 20),
-      for (final isi in lainnya)
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: isi,
-        ),
+      if (utama != null) ...[utama!, const SizedBox(height: 24)],
+      ...lainnya,
     ],
   );
 }
@@ -169,12 +166,14 @@ class IsiDariBackend<T> extends StatelessWidget {
     required this.muatUlang,
     required this.lainnya,
     this.utama,
+    this.jarakAtas = 20,
     super.key,
   });
 
   final AsyncValue<T> nilai;
   final Future<void> Function() muatUlang;
   final Widget Function(T data)? utama;
+  final double jarakAtas;
   final List<Widget> Function(T data) lainnya;
 
   @override
@@ -183,7 +182,11 @@ class IsiDariBackend<T> extends StatelessWidget {
       final data = nilai.requireValue;
       return RefreshIndicator(
         onRefresh: () => _tarik(context),
-        child: GulirHalaman(utama: utama?.call(data), lainnya: lainnya(data)),
+        child: GulirHalaman(
+          utama: utama?.call(data),
+          lainnya: lainnya(data),
+          jarakAtas: jarakAtas,
+        ),
       );
     }
     final pengganti = KartuUtama(
@@ -200,7 +203,7 @@ class IsiDariBackend<T> extends StatelessWidget {
         ),
       },
     );
-    return GulirHalaman(utama: pengganti);
+    return GulirHalaman(utama: pengganti, jarakAtas: jarakAtas);
   }
 
   Future<void> _tarik(BuildContext context) async {
