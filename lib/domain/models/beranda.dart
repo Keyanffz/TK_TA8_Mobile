@@ -1,3 +1,6 @@
+import 'agenda.dart';
+import 'kegiatan.dart';
+import 'pengumuman.dart';
 import 'tagihan.dart';
 
 enum NadaInfo {
@@ -37,29 +40,13 @@ class InfoSekolah {
   final DateTime? berlakuSampai;
 }
 
-class Agenda {
-  const Agenda({
-    required this.judul,
-    required this.mulai,
-    required this.selesai,
-  });
-
-  factory Agenda.fromJson(Map<String, dynamic> json) => Agenda(
-    judul: json['judul'] as String,
-    mulai: DateTime.parse(json['tanggal_mulai'] as String),
-    selesai: DateTime.parse(json['tanggal_selesai'] as String),
-  );
-
-  final String judul;
-  final DateTime mulai;
-  final DateTime selesai;
-}
-
 /// Balasan `GET /dashboard` untuk wali.
 class Beranda {
   const Beranda({
     required this.tagihan,
     required this.totalBelumBayar,
+    required this.kegiatan,
+    required this.pengumuman,
     required this.agenda,
     required this.info,
   });
@@ -72,6 +59,14 @@ class Beranda {
           Tagihan.fromJson(t as Map<String, dynamic>),
       ],
       totalBelumBayar: json['total_belum_bayar'] as int,
+      kegiatan: [
+        for (final k in json['kegiatan_terbaru'] as List)
+          Kegiatan.fromJson(k as Map<String, dynamic>),
+      ],
+      pengumuman: [
+        for (final p in json['pengumuman_terbaru'] as List)
+          Pengumuman.fromJson(p as Map<String, dynamic>),
+      ],
       agenda: [
         for (final a in json['agenda_mendatang'] as List)
           Agenda.fromJson(a as Map<String, dynamic>),
@@ -82,6 +77,8 @@ class Beranda {
 
   final List<Tagihan> tagihan;
   final int totalBelumBayar;
+  final List<Kegiatan> kegiatan;
+  final List<Pengumuman> pengumuman;
   final List<Agenda> agenda;
   final InfoSekolah? info;
 }
