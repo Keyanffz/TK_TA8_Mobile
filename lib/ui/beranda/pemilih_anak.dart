@@ -27,19 +27,14 @@ class PemilihAnak extends ConsumerWidget {
         side: const BorderSide(color: Warna.garis),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _BarisAnak(aktif),
-          if (sesi.pengguna.anak.length > 1)
-            Padding(
-              padding: const EdgeInsets.only(left: 12, bottom: 8),
-              child: TextButton(
+      child: _BarisAnak(
+        aktif,
+        diKanan: sesi.pengguna.anak.length > 1
+            ? TextButton(
                 onPressed: () => _pilih(context, ref, aktif),
-                child: const Text('Ganti anak'),
-              ),
-            ),
-        ],
+                child: const Text('Ganti', semanticsLabel: 'Ganti anak'),
+              )
+            : null,
       ),
     );
   }
@@ -56,7 +51,7 @@ class PemilihAnak extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
                   'Tampilkan data anak',
                   style: Theme.of(konteks).textTheme.titleLarge,
@@ -79,10 +74,16 @@ class PemilihAnak extends ConsumerWidget {
 }
 
 class _BarisAnak extends StatelessWidget {
-  const _BarisAnak(this.anak, {this.terpilih = false, this.saatDiketuk});
+  const _BarisAnak(
+    this.anak, {
+    this.terpilih = false,
+    this.diKanan,
+    this.saatDiketuk,
+  });
 
   final Anak anak;
   final bool terpilih;
+  final Widget? diKanan;
   final VoidCallback? saatDiketuk;
 
   @override
@@ -94,7 +95,7 @@ class _BarisAnak extends StatelessWidget {
       child: InkWell(
         onTap: saatDiketuk,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: Row(
             children: [
               ExcludeSemantics(
@@ -107,7 +108,7 @@ class _BarisAnak extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,6 +118,7 @@ class _BarisAnak extends StatelessWidget {
                   ],
                 ),
               ),
+              ?diKanan,
               if (terpilih) const Icon(Icons.check, color: Warna.hijauTua),
             ],
           ),

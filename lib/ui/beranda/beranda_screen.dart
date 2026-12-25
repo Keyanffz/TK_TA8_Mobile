@@ -21,7 +21,7 @@ class BerandaScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PemilihAnak(sesi),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
           Text(
             'Tagihan, kegiatan, dan pengumuman segera hadir di halaman ini.',
             style: Theme.of(context).textTheme.bodyLarge,
