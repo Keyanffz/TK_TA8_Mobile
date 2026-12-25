@@ -51,7 +51,7 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Keadaan memuat dan galat menempati kartu utama, supaya halaman tidak melompat saat datanya datang.
 - Teks dan tombol yang sebaris memakai `Wrap`, supaya tombolnya turun saat huruf HP dibesarkan. Judul yang panjangnya berubah-ubah ditaruh di baris sendiri di atasnya.
 - Identitas sekolah cukup dari logo, hijau, dan Gabarito.
-- Ikon app: logo utuh di atas `hijau`, tidak dipotong dan tidak diubah warnanya (`mipmap-anydpi-v26/ic_launcher.xml`).
+- Ikon app: logo utuh di atas `hijau`, tidak dipotong dan tidak diubah warnanya (`mipmap-anydpi-v26/ic_launcher.xml`). Nama di bawahnya "TK TA 8"; di tempat lain selalu nama lengkap.
 - Galat form tampil tepat di atas tombol kirim, karena bagian atas form bisa di luar layar.
 - Halaman harus tetap bisa digulir saat huruf HP dibesarkan dua kali.
 

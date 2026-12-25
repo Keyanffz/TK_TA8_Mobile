@@ -11,8 +11,10 @@
         android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Nama di bawah ikon. Nama lengkapnya terpotong di layar HP. -->
         <activity
             android:name=".MainActivity"
+            android:label="TK TA 8"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
