@@ -2,6 +2,7 @@ import 'package:app/data/services/galat_api.dart';
 import 'package:app/data/services/klien_api.dart';
 import 'package:app/data/services/pembuka_berkas.dart';
 import 'package:app/data/services/penyimpanan.dart';
+import 'package:app/data/services/push_hp.dart';
 import 'package:app/ui/sesi/sesi_view_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,12 +12,14 @@ import '../../../testing/adaptor_palsu.dart';
 import '../../../testing/data_contoh.dart';
 import '../../../testing/pembuka_palsu.dart';
 import '../../../testing/penyimpanan_palsu.dart';
+import '../../../testing/push_palsu.dart';
 
 void main() {
   late AdaptorPalsu adaptor;
   late PenyimpananPalsu simpanan;
   late KlienApi klien;
   late PembukaPalsu pembuka;
+  late PushPalsu push;
 
   ProviderContainer siapkan({
     Map<KunciSimpan, String> tersimpan = const {},
@@ -25,6 +28,7 @@ void main() {
     adaptor = AdaptorPalsu(balas);
     simpanan = PenyimpananPalsu(tersimpan);
     pembuka = PembukaPalsu();
+    push = PushPalsu();
     klien = KlienApi(
       Dio(BaseOptions(baseUrl: 'http://uji'))..httpClientAdapter = adaptor,
     );
@@ -34,6 +38,7 @@ void main() {
         klienApiProvider.overrideWithValue(klien),
         penyimpananProvider.overrideWithValue(simpanan),
         pembukaBerkasProvider.overrideWithValue(pembuka),
+        pushHpProvider.overrideWithValue(push),
       ],
     );
     wadah.listen(sesiProvider, (_, _) {});
@@ -211,6 +216,7 @@ void main() {
       expect(adaptor.permintaan.last.path, '/auth/logout');
       expect(simpanan.isi, isEmpty);
       expect(pembuka.dibersihkan, isPositive);
+      expect(push.dilupakan, isPositive);
       expect(klien.token, isNull);
       expect(wadah.read(sesiProvider).value, isA<BelumMasuk>());
     });

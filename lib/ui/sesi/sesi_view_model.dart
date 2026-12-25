@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repositories/anak_repository.dart';
@@ -6,6 +8,7 @@ import '../../data/services/galat_api.dart';
 import '../../data/services/klien_api.dart';
 import '../../data/services/pembuka_berkas.dart';
 import '../../data/services/penyimpanan.dart';
+import '../../data/services/push_hp.dart';
 import '../../domain/models/data_anak.dart';
 import '../../domain/models/pengguna.dart';
 
@@ -46,7 +49,11 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     ref.onDispose(langganan.cancel);
 
     final token = await _penyimpanan.baca(KunciSimpan.token);
-    if (token == null) return const BelumMasuk();
+    if (token == null) {
+      // Diulang di sini karena menghapusnya butuh internet, dan wali bisa keluar saat tidak ada internet.
+      unawaited(ref.read(pushHpProvider).lupakan());
+      return const BelumMasuk();
+    }
 
     _klien.token = token;
     final idAnak = await _penyimpanan.baca(KunciSimpan.anakTerpilih);
@@ -146,6 +153,7 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
 
   Future<BelumMasuk> _hapusSesi([GalatApi? sebab]) async {
     _klien.token = null;
+    unawaited(ref.read(pushHpProvider).lupakan());
     await _penyimpanan.kosongkan();
     await ref.read(pembukaBerkasProvider).bersihkan();
     return BelumMasuk(
