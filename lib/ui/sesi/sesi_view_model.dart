@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/services/galat_api.dart';
 import '../../data/services/klien_api.dart';
+import '../../data/services/pembuka_berkas.dart';
 import '../../data/services/penyimpanan.dart';
 import '../../domain/models/pengguna.dart';
 
@@ -131,6 +132,7 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
   Future<BelumMasuk> _hapusSesi([GalatApi? sebab]) async {
     _klien.token = null;
     await _penyimpanan.kosongkan();
+    await ref.read(pembukaBerkasProvider).bersihkan();
     return BelumMasuk(
       pesan: switch (sebab?.kode) {
         null => null,

@@ -1,5 +1,6 @@
 import 'package:app/data/services/galat_api.dart';
 import 'package:app/data/services/klien_api.dart';
+import 'package:app/data/services/pembuka_berkas.dart';
 import 'package:app/data/services/penyimpanan.dart';
 import 'package:app/ui/sesi/sesi_view_model.dart';
 import 'package:dio/dio.dart';
@@ -8,12 +9,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../testing/adaptor_palsu.dart';
 import '../../../testing/data_contoh.dart';
+import '../../../testing/pembuka_palsu.dart';
 import '../../../testing/penyimpanan_palsu.dart';
 
 void main() {
   late AdaptorPalsu adaptor;
   late PenyimpananPalsu simpanan;
   late KlienApi klien;
+  late PembukaPalsu pembuka;
 
   ProviderContainer siapkan({
     Map<KunciSimpan, String> tersimpan = const {},
@@ -21,6 +24,7 @@ void main() {
   }) {
     adaptor = AdaptorPalsu(balas);
     simpanan = PenyimpananPalsu(tersimpan);
+    pembuka = PembukaPalsu();
     klien = KlienApi(
       Dio(BaseOptions(baseUrl: 'http://uji'))..httpClientAdapter = adaptor,
     );
@@ -29,6 +33,7 @@ void main() {
       overrides: [
         klienApiProvider.overrideWithValue(klien),
         penyimpananProvider.overrideWithValue(simpanan),
+        pembukaBerkasProvider.overrideWithValue(pembuka),
       ],
     );
     wadah.listen(sesiProvider, (_, _) {});
@@ -195,7 +200,7 @@ void main() {
       (RequestOptions _) => balasanJson(gagal('UNAUTHENTICATED'), status: 401),
     ),
   ]) {
-    test('keluar menghapus token di HP ($nama)', () async {
+    test('keluar menghapus token dan berkas di HP ($nama)', () async {
       final wadah = siapkan(tersimpan: adaToken, balas: saya);
       await wadah.read(sesiProvider.future);
 
@@ -205,6 +210,7 @@ void main() {
 
       expect(adaptor.permintaan.last.path, '/auth/logout');
       expect(simpanan.isi, isEmpty);
+      expect(pembuka.dibersihkan, isPositive);
       expect(klien.token, isNull);
       expect(wadah.read(sesiProvider).value, isA<BelumMasuk>());
     });
