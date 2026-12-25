@@ -20,6 +20,18 @@ final klienApiProvider = Provider<KlienApi>((ref) {
   return klien;
 });
 
+class HalamanData<T> {
+  const HalamanData({
+    required this.isi,
+    required this.halaman,
+    required this.masihAda,
+  });
+
+  final List<T> isi;
+  final int halaman;
+  final bool masihAda;
+}
+
 class KlienApi {
   KlienApi(this._dio);
 
@@ -41,6 +53,40 @@ class KlienApi {
     T Function(dynamic data) baca, {
     Map<String, dynamic>? query,
   }) => _kirim('GET', path, baca, query: query);
+
+  /// Satu halaman dari daftar yang dipaginasi backend.
+  Future<HalamanData<T>> daftar<T>(
+    String path,
+    T Function(Map<String, dynamic> json) baca, {
+    required int halaman,
+  }) async {
+    final respons = await _minta(
+      'GET',
+      path,
+      query: {'page': halaman, 'per_page': 20},
+    );
+    final badan = _badan(respons);
+    final meta = badan['meta'] as Map<String, dynamic>;
+    return HalamanData(
+      isi: [
+        for (final satu in badan['data'] as List)
+          baca(satu as Map<String, dynamic>),
+      ],
+      halaman: halaman,
+      masihAda: halaman < (meta['last_page'] as int),
+    );
+  }
+
+  /// Untuk alamat bertanda tangan dari backend. Tokennya tidak ikut dikirim karena alamatnya sudah cukup.
+  Future<List<int>> unduhTautan(String url) async {
+    final respons = await _minta(
+      'GET',
+      url,
+      sebagai: ResponseType.bytes,
+      denganToken: false,
+    );
+    return respons.data as List<int>;
+  }
 
   /// Untuk file yang butuh token, misalnya kwitansi PDF.
   Future<List<int>> unduh(String path) async {
@@ -69,11 +115,14 @@ class KlienApi {
     Map<String, dynamic>? isi,
   }) async {
     final respons = await _minta(metode, path, query: query, isi: isi);
+    return baca(_badan(respons)['data']);
+  }
 
-    // Wi-Fi yang minta login dulu membalas 200 berisi halaman HTML.
+  static Map<String, dynamic> _badan(Response<dynamic> respons) {
     final badan = respons.data;
+    // Wi-Fi yang minta login dulu membalas 200 berisi halaman HTML.
     if (badan is! Map<String, dynamic>) throw const GalatApi.jaringan();
-    return baca(badan['data']);
+    return badan;
   }
 
   Future<Response<dynamic>> _minta(
@@ -82,8 +131,9 @@ class KlienApi {
     Map<String, dynamic>? query,
     Map<String, dynamic>? isi,
     ResponseType? sebagai,
+    bool denganToken = true,
   }) async {
-    final tokenDipakai = token;
+    final tokenDipakai = denganToken ? token : null;
     try {
       return await _dio.request<dynamic>(
         path,
