@@ -1,6 +1,6 @@
 # Rencana aplikasi mobile TK Tarbiyathul Athfal 8
 
-Status: disetujui Key 2026-12-25 (wali dulu). Fase 0, 1, dan 2 selesai 2026-12-25, menunggu review desain Key sebelum Fase 3.
+Status: disetujui Key 2026-12-25 (wali dulu). Fase 0 sampai 3 selesai 2026-12-25, menunggu konfirmasi Key untuk Fase 4.
 
 Alasan teknis dan sumbernya ada di Second Brain: `_Umum/Riset Arsitektur Mobile Flutter.md`. Temuan khusus TK: catatan Fitur proyek TK.
 

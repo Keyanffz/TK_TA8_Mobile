@@ -28,22 +28,31 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 ## Menu dan data per anak
 
 - Menu bawah memakai `StatefulShellRoute`: tiap tab menyimpan halamannya sendiri. Menu dibuang saat keluar, jadi data wali sebelumnya ikut hilang.
-- Beranda dan daftar tagihan mengikuti anak terpilih. Riwayat pembayaran berisi semua anak, karena `/pembayaran` tidak punya saringan murid.
-- Saat app dibuka kembali, `MenuUtama` memuat ulang semuanya, karena sekolah bisa mencatat pembayaran selama app ditinggal.
-- Daftar diambil satu halaman berisi 100. Lebih dari itu belum ditampilkan (komentar `ponytail:` di `tagihan_repository.dart`).
+- Beranda dan daftar tagihan mengikuti anak terpilih. Riwayat pembayaran dan Kabar berisi semua anak: `/pembayaran` tidak punya saringan murid, dan kegiatan sudah menyebut kelasnya.
+- Saat app dibuka kembali, `MenuUtama` memuat ulang beranda, tagihan, dan jumlah notifikasi. Kabar tidak ikut, supaya daftar yang sedang digulir tidak kembali ke awal.
+- Provider di tab yang tidak terlihat dijeda Riverpod. Muat ulangnya baru berjalan saat tabnya dibuka.
+- Kegiatan, pengumuman, dan notifikasi memakai `DaftarBertahap`, 20 per halaman. Tagihan dan pembayaran diambil satu halaman berisi 100. Lebih dari itu belum ditampilkan (komentar `ponytail:` di `tagihan_repository.dart`).
 
-## Kwitansi
+## Foto
+
+Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimpan fotonya di folder sementara app dengan kunci id foto, tanpa mengirim token, dan folder itu dihapus saat keluar. Alasannya di `docs/decisions/0002-foto-dan-html-tanpa-paket.md`.
+
+## Notifikasi dan tautan
+
+- `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Path yang halamannya hanya ada di web (misalnya PPDB) tidak membuka apa pun, hanya ditandai dibaca.
+- Tautan di pengumuman dibuka `PembukaTautan`, hanya untuk `https`, `http`, `mailto`, dan `tel`.
+- Isian lengkap data anak tetap di web. App membuka `WEB_URL/dashboard/anak/{id}` di browser, dan wali masuk lagi di sana.
+
+## Kwitansi dan lampiran
 
 `KlienApi.unduh` mengambil PDF dengan token, lalu `PembukaBerkas` menyimpannya di folder sementara app dan membukanya di aplikasi PDF milik HP. Folder itu dihapus saat keluar. Izin media bawaan `open_filex` dibuang di `AndroidManifest.xml` karena berkasnya milik app sendiri.
 
 ## Konfigurasi
 
-Alamat API dari `--dart-define=API_URL`. Bawaannya `http://localhost:8000/api/v1`, jadi build tanpa pengaturan tidak menyentuh production. HTTP tanpa TLS hanya diizinkan di manifest debug.
+Alamat API dari `--dart-define=API_URL`, alamat web dari `WEB_URL`. Bawaannya `http://localhost:8000/api/v1` dan `http://localhost:3000`, jadi build tanpa pengaturan tidak menyentuh production. HTTP tanpa TLS hanya diizinkan di manifest debug.
 
 ## Yang mudah terlewat
 
 - Saringan murid di `/tagihan` bernama `filter[murid_id]`, di `/dashboard` cukup `murid_id`. Nama yang salah tidak ditolak backend, hasilnya hanya tidak tersaring.
-- Signed URL foto berganti di setiap respons. Cache gambar harus memakai id foto sebagai kunci.
-- `url` di notifikasi berisi path web (`/dashboard/tagihan/12`), app harus memetakannya sendiri.
 - Token `mobile` 30 hari baru berlaku setelah branch BE `be/token-mobile-30-hari` di-deploy. Sebelum itu token mati setelah sehari tidak dipakai.
 - `adb reverse` ke emulator bisa terlepas sendiri. Untuk emulator pakai `--dart-define=API_URL=http://10.0.2.2:8000/api/v1`.

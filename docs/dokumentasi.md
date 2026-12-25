@@ -2,6 +2,39 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Revisi letak dan jarak kotak
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/halaman.dart` | ubah | kartu utama di bawah blok hijau |
+| `lib/ui/core/kartu.dart` | ubah | `Grup` berjarak 12, `Grup.menyatu` untuk rincian dan menu |
+| `lib/ui/kabar/baris_pengumuman.dart` | ubah | judul lebih besar dan penanda "Lihat Detail" |
+| `lib/ui/beranda/`, `tagihan/`, `akun/`, `notifikasi/` | ubah | jarak antarbagian 24 |
+| `test/ui/kabar_test.dart` | ubah | letak kartu utama, jarak kotak, dan "Lihat Detail" |
+
+## 2026-12-25: Fase 3, kabar, notifikasi, dan akun
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/domain/models/` | baru dan ubah | `kegiatan`, `agenda` (dipindah dari `beranda`), `pengumuman`, `notifikasi`, `data_anak`; `pengguna` memuat alamat, pekerjaan, NIK |
+| `lib/data/repositories/` | baru | `kabar`, `notifikasi`, `anak` |
+| `lib/data/services/klien_api.dart` | ubah | daftar yang dipaginasi, unduh alamat bertanda tangan tanpa token |
+| `lib/data/services/gudang_foto.dart`, `pembuka_tautan.dart` | baru | foto tersimpan di HP sampai keluar; membuka browser |
+| `lib/utils/html_sederhana.dart` | baru | membaca isi pengumuman |
+| `lib/utils/format.dart` | ubah | waktu notifikasi dan ukuran berkas |
+| `lib/ui/kabar/` | baru | tab Kabar, detail kegiatan, foto selayar penuh, detail pengumuman, agenda per bulan |
+| `lib/ui/notifikasi/` | baru | daftar notifikasi, lonceng, angka belum dibaca |
+| `lib/ui/akun/` | baru dan ubah | profil, ganti password, data anak, tambah anak |
+| `lib/ui/ganti_password/`, `lib/ui/lengkapi_profil/` | ubah | formnya dipisah supaya dipakai ulang di Akun |
+| `lib/ui/beranda/` | ubah | notifikasi belum dibaca, kegiatan terbaru, pengumuman |
+| `lib/ui/core/baris.dart`, `buka_pdf.dart`, `daftar_bertahap.dart`, `foto_sekolah.dart` | baru | komponen bersama |
+| `lib/ui/core/halaman.dart`, `tema/tema.dart` | ubah | `bawah` di blok hijau, pesan melayang, warna garis |
+| `lib/routing/`, `lib/ui/menu/` | ubah | tab Kabar, rute baru, `ruteDariWeb` |
+| `lib/config/konfigurasi.dart` | ubah | `WEB_URL` |
+| `test/`, `testing/` | baru dan ubah | test semua yang di atas |
+
+Paket baru: `url_launcher`.
+
 ## 2026-12-25: Tombol anak dan font
 
 | File | Jenis | Ringkasan |
