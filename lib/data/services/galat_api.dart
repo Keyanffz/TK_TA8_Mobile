@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 enum KodeGalat {
@@ -29,7 +31,7 @@ class GalatApi implements Exception {
     final respons = galat.response;
     if (respons == null) return const GalatApi.jaringan();
 
-    final isi = respons.data;
+    final isi = _bacaIsi(respons.data);
     if (isi is! Map<String, dynamic>) return const GalatApi.server();
 
     final kode = KodeGalat.values.firstWhere(
@@ -58,6 +60,16 @@ class GalatApi implements Exception {
       );
 
   const GalatApi.server() : this(KodeGalat.server, _pesanServer);
+
+  /// Galat saat mengunduh file tiba sebagai byte, bukan JSON yang sudah dibaca.
+  static dynamic _bacaIsi(dynamic isi) {
+    if (isi is! List<int>) return isi;
+    try {
+      return jsonDecode(utf8.decode(isi));
+    } on FormatException {
+      return null;
+    }
+  }
 
   static const _pesanServer =
       'Server sekolah sedang bermasalah. Coba lagi beberapa menit lagi.';
