@@ -5,7 +5,7 @@ App Android untuk wali murid TK Tarbiyatul Athfal 8, dibuat dengan Flutter. Data
 ## Perintah
 
 - jalankan: `flutter run` (API lokal lewat `adb reverse tcp:8000 tcp:8000`)
-- build rilis: `flutter build apk --dart-define=API_URL=<alamat API>/api/v1 --dart-define=WEB_URL=<alamat web>`
+- build rilis: `scripts/build-rilis.sh` (butuh kunci rilis milik Key, lihat `docs/rilis.md`). Tanpa kunci, APK rilis sengaja tidak ditandatangani.
 - format: `dart format .`
 - lint dan tipe: `flutter analyze`
 - test: `flutter test`, satu proses saja. Dua `flutter test` bersamaan merusak cache kompilasi; kalau test macet tanpa pesan, hapus `build/test_cache`.
