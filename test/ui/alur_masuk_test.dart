@@ -244,13 +244,37 @@ void main() {
     expect(find.text('Nama wajib diisi.').hitTestable(), findsOneWidget);
   });
 
+  testWidgets('keyboard muncul dan hilang tanpa menggeser halaman masuk', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    await buka(tester, adaToken: false);
+    await tester.pumpAndSettle();
+    List<double> letak() => [
+      for (final teks in ['Masuk sebagai Wali Murid', 'NIS anak', 'Masuk'])
+        tester.getTopLeft(find.text(teks)).dy,
+    ];
+    final semula = letak();
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 885);
+    await tester.pumpAndSettle();
+    expect(letak(), semula);
+    expect(find.text('Masuk').hitTestable(), findsOneWidget);
+
+    tester.view.viewInsets = FakeViewPadding.zero;
+    await tester.pumpAndSettle();
+    expect(letak(), semula);
+  });
+
   group('beranda', () {
     testWidgets('ganti anak, lalu keluar', (tester) async {
       await buka(tester);
       await tester.pumpAndSettle();
       expect(find.text('TK A1'), findsOneWidget);
 
-      await ketuk(tester, 'Ganti anak');
+      await ketuk(tester, 'Ganti');
       await ketuk(tester, 'Emin');
       expect(find.text('Lulus'), findsOneWidget);
       expect(find.text('TK A1'), findsNothing);
@@ -268,7 +292,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Asman'), findsOneWidget);
-      expect(find.text('Ganti anak'), findsNothing);
+      expect(find.text('Ganti'), findsNothing);
     });
 
     testWidgets('belum ada anak tertaut', (tester) async {
