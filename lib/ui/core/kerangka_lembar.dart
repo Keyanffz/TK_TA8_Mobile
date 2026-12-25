@@ -13,7 +13,6 @@ class KerangkaLembar extends StatelessWidget {
     this.keterangan,
     this.langkah,
     this.denganMerek = false,
-    this.lembarPenuh = false,
     super.key,
   });
 
@@ -24,9 +23,6 @@ class KerangkaLembar extends StatelessWidget {
 
   /// Logo dan nama sekolah di tengah blok hijau, di atas judul.
   final bool denganMerek;
-
-  /// Untuk halaman isi, bukan form: lembar mengisi layar dan blok hijau setinggi judulnya.
-  final bool lembarPenuh;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +46,7 @@ class KerangkaLembar extends StatelessWidget {
     final lembar = DecoratedBox(
       decoration: const BoxDecoration(
         color: Warna.latar,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SafeArea(
         top: false,
@@ -72,9 +68,10 @@ class KerangkaLembar extends StatelessWidget {
               hasScrollBody: false,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: lembarPenuh
-                    ? [blok, Expanded(child: lembar)]
-                    : [Expanded(child: blok), lembar],
+                children: [
+                  Expanded(child: blok),
+                  lembar,
+                ],
               ),
             ),
           ],
@@ -124,10 +121,14 @@ class _Merek extends StatelessWidget {
         ),
         if (keterangan != null) ...[
           const SizedBox(height: 8),
-          Text(
-            keterangan,
-            textAlign: TextAlign.center,
-            style: huruf.bodyLarge?.copyWith(color: Colors.white),
+          ConstrainedBox(
+            // Supaya dua barisnya seimbang, bukan satu kata sendirian di bawah.
+            constraints: const BoxConstraints(maxWidth: 280),
+            child: Text(
+              keterangan,
+              textAlign: TextAlign.center,
+              style: huruf.bodyLarge?.copyWith(color: Colors.white),
+            ),
           ),
         ],
       ],

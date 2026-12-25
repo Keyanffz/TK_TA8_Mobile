@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../tema/tema.dart';
+
 class KolomPassword extends StatefulWidget {
   const KolomPassword({
     required this.label,
@@ -34,6 +36,7 @@ class _KolomPasswordState extends State<KolomPassword> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      style: hurufKode,
       controller: widget.pengendali,
       obscureText: !_tampil,
       autocorrect: false,

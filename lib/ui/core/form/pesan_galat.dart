@@ -18,7 +18,7 @@ class PesanGalat extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: Warna.bahayaLembut,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Padding(
             padding: const EdgeInsets.all(12),

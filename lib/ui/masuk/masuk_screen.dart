@@ -10,6 +10,7 @@ import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/tombol_kirim.dart';
 import '../core/kerangka_lembar.dart';
+import '../core/tema/tema.dart';
 import '../sesi/sesi_view_model.dart';
 
 final masukFormProvider =
@@ -70,6 +71,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
               if (keadaan.galat == null)
                 PesanGalat(sesi is BelumMasuk ? sesi.pesan : null),
               TextFormField(
+                style: hurufKode,
                 controller: _nis,
                 autocorrect: false,
                 enableSuggestions: false,
