@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../routing/rute.dart';
+import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
@@ -21,60 +24,57 @@ class AkunScreen extends ConsumerWidget {
       judul: 'Akun',
       isi: GulirHalaman(
         utama: KartuUtama(
-          child: _Orang(
-            nama: pengguna.nama,
-            keterangan: 'Masuk dengan NIS ${pengguna.username}',
-          ),
-        ),
-        lainnya: [
-          if (pengguna.anak.isNotEmpty) ...[
-            Text('Anak', style: huruf.titleLarge),
-            const SizedBox(height: 8),
-            Grup([
-              for (final anak in pengguna.anak)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: _Orang(
-                    nama: anak.namaPanggilan,
-                    keterangan: anak.keterangan,
-                  ),
-                ),
-            ]),
-            const SizedBox(height: 20),
-          ],
-          const Grup([TombolKeluar(padding: EdgeInsets.all(16))]),
-        ],
-      ),
-    );
-  }
-}
-
-class _Orang extends StatelessWidget {
-  const _Orang({required this.nama, required this.keterangan});
-
-  final String nama;
-  final String keterangan;
-
-  @override
-  Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
-    return MergeSemantics(
-      child: Row(
-        children: [
-          Bulatan.inisial(nama),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          child: MergeSemantics(
+            child: Row(
               children: [
-                Text(nama, style: huruf.titleLarge),
-                Text(
-                  keterangan,
-                  style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                Bulatan.inisial(pengguna.nama),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(pengguna.nama, style: huruf.titleLarge),
+                      Text(
+                        'Masuk dengan NIS ${pengguna.username}',
+                        style: huruf.bodyMedium?.copyWith(
+                          color: Warna.teksRedup,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
+        ),
+        lainnya: [
+          Text('Anak', style: huruf.titleLarge),
+          const SizedBox(height: 8),
+          Grup.menyatu([
+            for (final anak in pengguna.anak)
+              BarisTautan(
+                kiri: Bulatan.inisial(anak.namaPanggilan),
+                judul: anak.namaPanggilan,
+                keterangan: anak.keterangan,
+                saatDiketuk: () => context.go(Rute.dataAnak(anak.id)),
+              ),
+            BarisTautan(
+              judul: 'Tambah Anak',
+              saatDiketuk: () => context.go(Rute.tambahAnak),
+            ),
+          ]),
+          const SizedBox(height: 24),
+          Grup.menyatu([
+            BarisTautan(
+              judul: 'Profil Saya',
+              saatDiketuk: () => context.go(Rute.profil),
+            ),
+            BarisTautan(
+              judul: 'Ganti Password',
+              saatDiketuk: () => context.go(Rute.password),
+            ),
+            const TombolKeluar(padding: EdgeInsets.all(16)),
+          ]),
         ],
       ),
     );
