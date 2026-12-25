@@ -108,7 +108,7 @@ class _GantiPasswordScreenState extends ConsumerState<GantiPasswordScreen> {
                 saatBerubah: hapusGalat,
                 saatSelesai: _kirim,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               PesanGalat(keadaan.pesanUmum),
               TombolKirim(
                 label: 'Simpan Password Baru',

@@ -152,7 +152,7 @@ class _FormProfilState extends ConsumerState<_FormProfil> {
               helperText: '16 angka sesuai KTP. Boleh dikosongkan.',
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
           PesanGalat(keadaan.pesanUmum),
           TombolKirim(
             label: 'Simpan dan Lanjutkan',

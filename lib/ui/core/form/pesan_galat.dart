@@ -12,7 +12,7 @@ class PesanGalat extends StatelessWidget {
     final pesan = this.pesan;
     if (pesan == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.only(bottom: 16),
       child: Semantics(
         liveRegion: true,
         child: DecoratedBox(
@@ -21,7 +21,7 @@ class PesanGalat extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Text(
               pesan,
               style: Theme.of(context).textTheme.bodyLarge

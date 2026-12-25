@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Memeriksa semua isian. Kalau ada yang salah, halaman bergulir ke isian salah yang pertama.
+/// Memeriksa semua isian. Kalau benar keyboard ditutup, kalau salah halaman bergulir ke isian salah yang pertama.
 bool periksaForm(GlobalKey<FormState> form) {
   final salah = form.currentState!.validateGranularly();
-  if (salah.isEmpty) return true;
+  if (salah.isEmpty) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    return true;
+  }
   Scrollable.ensureVisible(
     salah.first.context,
     alignment: 0.2,
