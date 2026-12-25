@@ -49,3 +49,6 @@ app.*.map.json
 
 .claude/settings.local.json
 anti-slop/
+
+# Google tidak menyarankan berkas ini masuk repo terbuka. Cara mendapatkannya: docs/firebase.md
+/android/app/google-services.json
