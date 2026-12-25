@@ -6,10 +6,14 @@ import '../../domain/models/beranda.dart';
 import '../../domain/models/tagihan.dart';
 import '../../routing/rute.dart';
 import '../../utils/format.dart';
+import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
-import '../core/petak_tanggal.dart';
 import '../core/tema/warna.dart';
+import '../kabar/baris_agenda.dart';
+import '../kabar/baris_pengumuman.dart';
+import '../kabar/kartu_kegiatan.dart';
+import '../notifikasi/notifikasi_view_model.dart';
 import '../sesi/sesi_view_model.dart';
 import '../tagihan/ringkasan_tagihan.dart';
 import 'beranda_view_model.dart';
@@ -43,7 +47,7 @@ class BerandaScreen extends ConsumerWidget {
                       sisa: beranda.totalBelumBayar,
                       tombol: _tombol(context, beranda.tagihan),
                     ),
-              lainnya: (beranda) => _lainnya(context, beranda),
+              lainnya: (beranda) => _lainnya(context, ref, beranda),
             ),
     );
   }
@@ -59,26 +63,80 @@ class BerandaScreen extends ConsumerWidget {
           child: Text('Lihat ${tagihan.length} Tagihan'),
         );
 
-  List<Widget> _lainnya(BuildContext context, Beranda beranda) {
-    final huruf = Theme.of(context).textTheme;
+  List<Widget> _lainnya(BuildContext context, WidgetRef ref, Beranda beranda) {
     final info = beranda.info;
+    final kegiatan = beranda.kegiatan.firstOrNull;
+    final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
     return [
-      if (info != null) ...[_Info(info), const SizedBox(height: 20)],
-      Text('Agenda sekolah', style: huruf.titleLarge),
-      const SizedBox(height: 8),
+      if (belumDibaca > 0) ...[
+        Grup([
+          BarisTautan(
+            judul: '$belumDibaca notifikasi belum dibaca',
+            saatDiketuk: () => context.go(Rute.notifikasi),
+          ),
+        ]),
+        const SizedBox(height: 24),
+      ],
+      if (info != null) ...[_Info(info), const SizedBox(height: 24)],
+      if (kegiatan != null) ...[
+        _Judul(
+          'Kegiatan kelas',
+          saatSemua: () => context.go(Rute.semuaKegiatan),
+        ),
+        KartuKegiatan(
+          kegiatan,
+          saatDiketuk: () => context.go(Rute.detailKegiatan(kegiatan.id)),
+        ),
+        const SizedBox(height: 24),
+      ],
+      if (beranda.pengumuman.isNotEmpty) ...[
+        _Judul('Pengumuman', saatSemua: () => context.go(Rute.semuaPengumuman)),
+        Grup([
+          for (final p in beranda.pengumuman.take(2))
+            BarisPengumuman(
+              p,
+              saatDiketuk: () => context.go(Rute.detailPengumuman(p.id)),
+            ),
+        ]),
+        const SizedBox(height: 24),
+      ],
+      _Judul('Agenda sekolah', saatSemua: () => context.go(Rute.semuaAgenda)),
       Grup([
         if (beranda.agenda.isEmpty)
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
               'Belum ada agenda dalam waktu dekat.',
-              style: huruf.bodyLarge,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
-        for (final a in beranda.agenda) _BarisAgenda(a),
+        for (final a in beranda.agenda.take(3)) BarisAgenda(a),
       ]),
     ];
   }
+}
+
+/// Judul bagian dengan tautan ke daftar lengkapnya.
+class _Judul extends StatelessWidget {
+  const _Judul(this.judul, {required this.saatSemua});
+
+  final String judul;
+  final VoidCallback saatSemua;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      Text(judul, style: Theme.of(context).textTheme.titleLarge),
+      TextButton(
+        onPressed: saatSemua,
+        // Rata dengan tepi kanan kartu di bawahnya.
+        style: TextButton.styleFrom(padding: const EdgeInsets.only(left: 12)),
+        child: Text('Lihat Semua', semanticsLabel: 'Lihat semua $judul'),
+      ),
+    ],
+  );
 }
 
 class _Info extends StatelessWidget {
@@ -146,44 +204,6 @@ class _Info extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BarisAgenda extends StatelessWidget {
-  const _BarisAgenda(this.agenda);
-
-  final Agenda agenda;
-
-  @override
-  Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
-    final a = agenda;
-    return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            PetakTanggal(hari: a.mulai.day, keterangan: singkatBulan(a.mulai)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(a.judul, style: huruf.labelLarge),
-                  Text(
-                    a.mulai == a.selesai
-                        ? formatHari(a.mulai)
-                        : 'Sampai ${formatHari(a.selesai)}, ${formatTanggal(a.selesai)}',
-                    semanticsLabel: formatRentang(a.mulai, a.selesai),
-                    style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
-                  ),
-                ],
-              ),
-            ),
-          ],
         ),
       ),
     );
