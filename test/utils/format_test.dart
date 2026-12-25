@@ -36,4 +36,26 @@ void main() {
     expect(singkatBulan(natal), 'Des');
     expect(formatHari(DateTime(2026, 12, 27)), 'Minggu');
   });
+
+  test('waktu notifikasi', () {
+    final kini = DateTime.utc(2026, 12, 25, 6, 5);
+    expect(
+      formatWaktu(DateTime.utc(2026, 12, 25, 0, 7), kini),
+      'Hari ini, 00.07',
+    );
+    expect(
+      formatWaktu(DateTime.utc(2026, 12, 24, 23, 59), kini),
+      'Kemarin, 23.59',
+    );
+    expect(
+      formatWaktu(DateTime.utc(2026, 12, 23, 9), kini),
+      '23 Desember 2026',
+    );
+  });
+
+  test('ukuran berkas', () {
+    expect(formatUkuran(500), '1 KB');
+    expect(formatUkuran(245000), '240 KB');
+    expect(formatUkuran(2411724), '2,3 MB');
+  });
 }

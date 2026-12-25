@@ -43,6 +43,26 @@ String formatRentang(DateTime mulai, DateTime selesai) {
   return '${sebulan ? mulai.day : formatTanggal(mulai)} sampai ${formatTanggal(selesai)}';
 }
 
+/// "Hari ini, 19.07", "Kemarin, 19.07", atau "23 Desember 2026".
+String formatWaktu(DateTime t, DateTime sekarang) {
+  DateTime tanggal(DateTime w) => DateTime.utc(w.year, w.month, w.day);
+  final jam = '${'${t.hour}'.padLeft(2, '0')}.${'${t.minute}'.padLeft(2, '0')}';
+  return switch (tanggal(sekarang).difference(tanggal(t)).inDays) {
+    0 => 'Hari ini, $jam',
+    1 => 'Kemarin, $jam',
+    _ => formatTanggal(t),
+  };
+}
+
+/// 2411724 menjadi "2,3 MB".
+String formatUkuran(int byte) {
+  if (byte < 1024 * 1024) return '${(byte / 1024).ceil()} KB';
+  return '${(byte / (1024 * 1024)).toStringAsFixed(1).replaceAll('.', ',')} MB';
+}
+
+DateTime sekarangDiSekolah() =>
+    DateTime.now().toUtc().add(const Duration(hours: 7));
+
 /// Waktu dari backend dalam jam sekolah (WIB), apa pun zona waktu HP-nya.
 DateTime waktuSekolah(String iso) =>
     DateTime.parse(iso).toUtc().add(const Duration(hours: 7));
