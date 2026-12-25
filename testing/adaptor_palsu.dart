@@ -44,3 +44,19 @@ Never koneksiPutus(RequestOptions permintaan) =>
       requestOptions: permintaan,
       reason: 'putus',
     );
+
+/// Backend tiruan: isi `data` dipilih menurut path. Path yang tidak ada di [data] dibalas 404.
+ResponseBody Function(RequestOptions) backend(Map<String, Object?> data) =>
+    (permintaan) => data.containsKey(permintaan.path)
+    ? balasanJson({
+        'success': true,
+        'message': 'Berhasil',
+        'data': data[permintaan.path],
+        'meta': null,
+      })
+    : balasanJson({
+        'success': false,
+        'message': 'Data tidak ditemukan.',
+        'code': 'NOT_FOUND',
+        'errors': null,
+      }, status: 404);
