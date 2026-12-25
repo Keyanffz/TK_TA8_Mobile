@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 ke atas memotong ikon peluncuran jadi lingkaran, jadi logonya diberi jarak. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo_tk"
+    android:inset="22%" />
