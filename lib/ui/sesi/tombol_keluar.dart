@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'sesi_view_model.dart';
 
 class TombolKeluar extends ConsumerStatefulWidget {
-  const TombolKeluar({super.key});
+  const TombolKeluar({this.padding = EdgeInsets.zero, super.key});
+
+  final EdgeInsets padding;
 
   @override
   ConsumerState<TombolKeluar> createState() => _TombolKeluarState();
@@ -13,21 +15,42 @@ class TombolKeluar extends ConsumerStatefulWidget {
 class _TombolKeluarState extends ConsumerState<TombolKeluar> {
   bool _keluar = false;
 
+  Future<void> _konfirmasi() async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (konteks) => AlertDialog(
+        title: const Text('Keluar dari akun ini?'),
+        content: const Text(
+          'Untuk masuk lagi, Anda perlu NIS anak dan password.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(konteks, false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(konteks, true),
+            child: const Text('Keluar'),
+          ),
+        ],
+      ),
+    );
+    if (yakin != true || !mounted) return;
+    setState(() => _keluar = true);
+    await ref.read(sesiProvider.notifier).keluar();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return TextButton(
+    return TextButton.icon(
       style: TextButton.styleFrom(
-        padding: EdgeInsets.zero,
+        padding: widget.padding,
         alignment: Alignment.centerLeft,
         minimumSize: const Size(72, 48),
       ),
-      onPressed: _keluar
-          ? null
-          : () {
-              setState(() => _keluar = true);
-              ref.read(sesiProvider.notifier).keluar();
-            },
-      child: Text(_keluar ? 'Sedang keluar...' : 'Keluar'),
+      icon: const Icon(Icons.logout_rounded, size: 22),
+      onPressed: _keluar ? null : _konfirmasi,
+      label: Text(_keluar ? 'Sedang keluar...' : 'Keluar'),
     );
   }
 }
