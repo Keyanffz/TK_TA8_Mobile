@@ -1,6 +1,6 @@
 # Rencana aplikasi mobile TK Tarbiyathul Athfal 8
 
-Status: disetujui Key 2026-12-25 (wali dulu). Fase 0 sampai 3 selesai 2026-12-25. Fase 4 berjalan: backend sudah di-deploy, bagian app sudah jadi, dan kiriman dari server Google sudah diuji di emulator. Tinggal kunci server dipasang di VPS.
+Status: disetujui Key 2026-12-25 (wali dulu). Fase 0 sampai 4 selesai 2026-12-25. Fase 5 berjalan: APK 1.0.0 sudah dibuat dan ditandatangani, menunggu uji di HP sungguhan dan akun wali di production.
 
 Alasan teknis dan sumbernya ada di Second Brain: `_Umum/Riset Arsitektur Mobile Flutter.md`. Temuan khusus TK: catatan Fitur proyek TK.
 
@@ -93,7 +93,7 @@ Tiap fase berhenti di akhir dan menunggu konfirmasi Key.
 
 - Perubahan backend nomor 2, proyek Firebase (`docs/firebase.md`), ketukan notifikasi membuka halaman yang sesuai.
 - App butuh paket `firebase_core` dan `firebase_messaging`, serta izin notifikasi Android 13 ke atas. Izinnya diminta setelah wali masuk, dengan penjelasan.
-- Sisa: kunci server dipasang di VPS, lalu `PushFcmService` di BE memakai field `fid` (`docs/decisions/0003-push-memakai-installation-id.md`).
+- Selesai 2026-12-25: push menyala di production dan kiriman dari server Google diuji di emulator. Sisa kecil: `PushFcmService` di BE memakai field `fid` (`docs/decisions/0003-push-memakai-installation-id.md`).
 
 ### Fase 5: uji coba dan rilis
 

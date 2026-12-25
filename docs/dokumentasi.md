@@ -2,6 +2,16 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Fase 5, ikon dan persiapan rilis
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `android/app/src/main/res/mipmap-*` | baru dan ubah | ikon app dari logo sekolah |
+| `android/app/build.gradle.kts` | ubah | tanda tangan dari `key.properties`, tidak pernah memakai kunci debug untuk rilis |
+| `scripts/buat-kunci-rilis.sh`, `scripts/build-rilis.sh` | baru | membuat kunci sekali, dan membuat APK untuk wali |
+| `docs/rilis.md` | baru | langkah rilis dan uji coba |
+| `AGENTS.md`, `DESIGN.md`, `docs/prd/aplikasi-mobile-v1.md` | ubah | perintah rilis, aturan ikon, status |
+
 ## 2026-12-25: Fase 4, push di sisi app
 
 | File | Jenis | Ringkasan |
