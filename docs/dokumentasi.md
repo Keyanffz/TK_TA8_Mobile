@@ -2,6 +2,54 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Tombol anak dan font
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/beranda/pemilih_anak.dart` | ubah | satu tombol dengan menu turun |
+| `lib/ui/core/halaman.dart` | ubah | `sapaan` dan `aksi` di blok hijau; `kepala` dihapus |
+| `assets/font/` | baru dan hapus | Gabarito dan Atkinson Hyperlegible Next beserta lisensi OFL, dari `google/fonts`; Baloo 2 dan Andika dihapus |
+| `lib/ui/core/tema/tema.dart` | ubah | Gabarito untuk semua teks, `hurufKode`, bentuk menu |
+| `lib/ui/masuk/`, `lib/ui/core/form/kolom_password.dart`, `lib/ui/tagihan/detail_tagihan_screen.dart` | ubah | NIS, password, dan nomor tagihan memakai `hurufKode` |
+| `lib/utils/format.dart` | ubah | "Rp" tidak bisa terpisah baris dari angkanya |
+
+## 2026-12-25: Penyegaran tampilan Fase 2
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/kartu.dart` | ubah | `KartuUtama`, `Grup`, dan `Bulatan` menggantikan `Kartu` |
+| `lib/ui/core/halaman.dart` | ubah | `GulirHalaman`: kartu utama menumpang di tepi blok hijau; memuat dan galat menempati tempat yang sama |
+| `lib/ui/core/petak_tanggal.dart` | baru | tanggal untuk agenda dan riwayat |
+| `lib/ui/core/lencana_status.dart` | ubah | `IkonStatus`, warna status di satu tempat |
+| `lib/ui/core/tema/` | ubah | nominal 36, sudut lebih bulat, `latarMenu`, menu bawah hijau penuh |
+| `lib/ui/beranda/` | ubah | anak dipilih sekali ketuk; satu tombol ke tagihan; info sekolah dan agenda dengan ikon dan petak tanggal |
+| `lib/ui/tagihan/ringkasan_tagihan.dart` | baru | kartu utama tagihan, bilah cicilan, cara bayar; menggantikan `sisa_tagihan.dart` |
+| `lib/ui/tagihan/baris_pembayaran.dart` | baru | menggantikan `kartu_pembayaran.dart`; riwayat dikelompokkan per bulan |
+| `lib/ui/akun/`, `lib/ui/sesi/tombol_keluar.dart` | ubah | daftar anak; Keluar bertanya dulu |
+| `lib/utils/format.dart` | ubah | nama hari dan singkatan bulan |
+| `android/app/src/main/res/` | baru dan ubah | layar peluncuran hijau dengan logo sekolah |
+
+## 2026-12-25: Fase 2, beranda dan tagihan
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/domain/models/tagihan.dart`, `beranda.dart` | baru | tagihan, pembayaran, agenda, info sekolah; status yang belum dikenal app tidak membuat galat |
+| `lib/data/repositories/tagihan_repository.dart`, `beranda_repository.dart` | baru | daftar, detail, riwayat, kwitansi, dan beranda per anak |
+| `lib/data/services/pembuka_berkas.dart` | baru | menyimpan dan membuka PDF, dibersihkan saat keluar |
+| `lib/data/services/klien_api.dart`, `galat_api.dart` | ubah | mengunduh berkas; galat yang tiba sebagai byte tetap terbaca |
+| `lib/utils/format.dart` | baru | rupiah, tanggal, dan bulan dalam WIB |
+| `lib/ui/core/halaman.dart`, `kartu.dart`, `lencana_status.dart` | baru | kerangka halaman di dalam menu dan komponennya |
+| `lib/ui/menu/`, `lib/ui/tagihan/`, `lib/ui/akun/` | baru | menu bawah, daftar dan detail tagihan, riwayat pembayaran, akun |
+| `lib/ui/beranda/` | ubah | beranda sungguhan menggantikan yang sementara |
+| `lib/ui/sesi/sesi_view_model.dart` | ubah | keluar juga menghapus berkas kwitansi |
+| `lib/ui/core/kerangka_lembar.dart` | ubah | `lembarPenuh` dihapus |
+| `lib/ui/core/tema/` | ubah | menu bawah, tombol bergaris, warna status |
+| `lib/routing/` | ubah | tab, detail tagihan, riwayat |
+| `android/app/src/main/AndroidManifest.xml` | ubah | empat izin media dari `open_filex` dibuang |
+| `test/`, `testing/` | baru dan ubah | test model, format, repository, berkas, dan semua halaman baru |
+
+Paket baru: `open_filex`, `path_provider`.
+
 ## 2026-12-25: Isian kecil di bawah layar
 
 | File | Jenis | Ringkasan |

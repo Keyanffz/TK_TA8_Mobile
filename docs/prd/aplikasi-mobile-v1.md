@@ -1,6 +1,6 @@
 # Rencana aplikasi mobile TK Tarbiyathul Athfal 8
 
-Status: disetujui Key 2026-12-25 (wali dulu). Fase 0 dan Fase 1 selesai 2026-12-25, menunggu konfirmasi Key untuk Fase 2.
+Status: disetujui Key 2026-12-25 (wali dulu). Fase 0, 1, dan 2 selesai 2026-12-25, menunggu review desain Key sebelum Fase 3.
 
 Alasan teknis dan sumbernya ada di Second Brain: `_Umum/Riset Arsitektur Mobile Flutter.md`. Temuan khusus TK: catatan Fitur proyek TK.
 
@@ -31,7 +31,7 @@ iPhone tidak masuk v1 karena build iOS butuh macOS. Wali pengguna iPhone tetap m
 | HTTP | `dio` | satu interceptor untuk token dan format galat API |
 | Token | `flutter_secure_storage` | terenkripsi dengan Android Keystore |
 | Model | ditulis tangan, tanpa code generation | hasil percobaan `swagger_parser` terlalu besar, lihat `docs/decisions/0001-model-ditulis-tangan.md` |
-| Tampilan | warna, font (Andika, Baloo 2), dan istilah sama dengan web; mode terang saja | arah "Buku Cerita" sudah disetujui |
+| Tampilan | warna dan istilah sama dengan web; font sendiri sejak 2026-12-25 (Gabarito, Atkinson Hyperlegible Next); mode terang saja | arah "Buku Cerita" sudah disetujui |
 
 Tidak dipakai di v1: mode offline, tema gelap, multi bahasa, flavor build, `freezed`.
 
@@ -82,6 +82,7 @@ Tiap fase berhenti di akhir dan menunggu konfirmasi Key.
 ### Fase 2: beranda dan tagihan
 
 - Beranda, daftar dan detail tagihan, riwayat pembayaran, buka kwitansi PDF.
+- Kegiatan dan pengumuman terbaru baru masuk beranda di Fase 3, bersama halamannya.
 - Berhenti untuk review desain sebelum halaman lain dibuat.
 
 ### Fase 3: halaman wali lainnya

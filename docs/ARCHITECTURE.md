@@ -25,12 +25,24 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - Keluar selalu menghapus token di HP, walau server tidak terjangkau. Dalam keadaan itu token di server mati sendiri 30 hari sejak login.
 - Token dan id anak terpilih disimpan `flutter_secure_storage`, terenkripsi dengan Android Keystore.
 
+## Menu dan data per anak
+
+- Menu bawah memakai `StatefulShellRoute`: tiap tab menyimpan halamannya sendiri. Menu dibuang saat keluar, jadi data wali sebelumnya ikut hilang.
+- Beranda dan daftar tagihan mengikuti anak terpilih. Riwayat pembayaran berisi semua anak, karena `/pembayaran` tidak punya saringan murid.
+- Saat app dibuka kembali, `MenuUtama` memuat ulang semuanya, karena sekolah bisa mencatat pembayaran selama app ditinggal.
+- Daftar diambil satu halaman berisi 100. Lebih dari itu belum ditampilkan (komentar `ponytail:` di `tagihan_repository.dart`).
+
+## Kwitansi
+
+`KlienApi.unduh` mengambil PDF dengan token, lalu `PembukaBerkas` menyimpannya di folder sementara app dan membukanya di aplikasi PDF milik HP. Folder itu dihapus saat keluar. Izin media bawaan `open_filex` dibuang di `AndroidManifest.xml` karena berkasnya milik app sendiri.
+
 ## Konfigurasi
 
 Alamat API dari `--dart-define=API_URL`. Bawaannya `http://localhost:8000/api/v1`, jadi build tanpa pengaturan tidak menyentuh production. HTTP tanpa TLS hanya diizinkan di manifest debug.
 
 ## Yang mudah terlewat
 
+- Saringan murid di `/tagihan` bernama `filter[murid_id]`, di `/dashboard` cukup `murid_id`. Nama yang salah tidak ditolak backend, hasilnya hanya tidak tersaring.
 - Signed URL foto berganti di setiap respons. Cache gambar harus memakai id foto sebagai kunci.
 - `url` di notifikasi berisi path web (`/dashboard/tagihan/12`), app harus memetakannya sendiri.
 - Token `mobile` 30 hari baru berlaku setelah branch BE `be/token-mobile-30-hari` di-deploy. Sebelum itu token mati setelah sehari tidak dipakai.
