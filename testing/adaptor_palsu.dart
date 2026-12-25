@@ -52,7 +52,7 @@ ResponseBody Function(RequestOptions) backend(Map<String, Object?> data) =>
         'success': true,
         'message': 'Berhasil',
         'data': data[permintaan.path],
-        'meta': null,
+        'meta': data[permintaan.path] is List ? {'last_page': 1} : null,
       })
     : balasanJson({
         'success': false,

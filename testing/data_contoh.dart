@@ -116,6 +116,8 @@ Map<String, dynamic> pembayaranContoh({
 Map<String, dynamic> berandaContoh({
   List<Map<String, dynamic>> tagihan = const [],
   Map<String, dynamic>? info,
+  List<Map<String, dynamic>> kegiatan = const [],
+  List<Map<String, dynamic>> pengumuman = const [],
   List<Map<String, dynamic>> agenda = const [
     {
       'id': 6,
@@ -130,8 +132,97 @@ Map<String, dynamic> berandaContoh({
   'anak': null,
   'tagihan_aktif': tagihan,
   'total_belum_bayar': tagihan.fold<int>(0, (n, t) => n + (t['sisa'] as int)),
-  'kegiatan_terbaru': <Object>[],
-  'pengumuman_terbaru': <Object>[],
+  'kegiatan_terbaru': kegiatan,
+  'pengumuman_terbaru': pengumuman,
   'agenda_mendatang': agenda,
   'info_sekolah': info,
+};
+
+Map<String, dynamic> kegiatanContoh({
+  int id = 5,
+  String judul = 'Membatik daun',
+  int jumlahFoto = 2,
+}) => {
+  'id': id,
+  'kelas': {'id': 1, 'nama': 'TK A1'},
+  'guru': {'id': 3, 'nama': 'Bu Sari'},
+  'tanggal': '2026-12-18',
+  'tema': 'Lingkunganku',
+  'judul': judul,
+  'deskripsi': 'Anak-anak mencetak pola daun di kain.',
+  'foto': [
+    for (var i = 1; i <= jumlahFoto; i++)
+      {
+        'id': id * 10 + i,
+        'url': 'http://uji/media/foto-$i',
+        'caption': i == 1 ? 'Memilih daun' : null,
+        'urutan': i,
+      },
+  ],
+  'created_at': '2026-12-18T10:00:00+07:00',
+};
+
+Map<String, dynamic> pengumumanContoh({
+  int id = 7,
+  String judul = 'Pentas akhir tahun',
+  String isi = '<p>Isi formulir di <a href="https://contoh.test/form">tautan ini</a>.</p><ol><li>Baju putih</li><li>Bekal</li></ol>',
+  Map<String, dynamic>? lampiran,
+  bool disematkan = false,
+}) => {
+  'id': id,
+  'judul': judul,
+  'slug': 'pentas',
+  'isi': isi,
+  'lampiran': lampiran,
+  'target': 'semua',
+  'is_publik': false,
+  'is_pinned': disematkan,
+  'penulis': {'id': 1, 'nama': 'Kepala Sekolah'},
+  'published_at': '2026-12-20T08:00:00+07:00',
+  'created_at': '2026-12-20T08:00:00+07:00',
+  'updated_at': '2026-12-20T08:00:00+07:00',
+};
+
+const lampiranPdfContoh = {
+  'nama': 'Surat izin.pdf',
+  'jenis': 'pdf',
+  'ukuran': 245000,
+  'url': 'http://uji/media/surat',
+};
+
+Map<String, dynamic> notifikasiContoh({
+  String id = 'a1',
+  String judul = 'Tagihan baru',
+  String url = '/dashboard/tagihan/181',
+  bool dibaca = false,
+}) => {
+  'id': id,
+  'jenis': 'tagihan_baru',
+  'judul': judul,
+  'pesan': 'SPP September 2026 untuk Asman.',
+  'url': url,
+  'dibaca_at': dibaca ? '2026-12-20T08:00:00+07:00' : null,
+  'created_at': '2026-12-20T07:30:00+07:00',
+};
+
+Map<String, dynamic> dataAnakContoh({bool lengkap = false}) => {
+  'id': 1,
+  'nis': 'TA20260001',
+  'nama_lengkap': 'Asman Contoh',
+  'nama_panggilan': 'Asman',
+  'jenis_kelamin': 'L',
+  'tempat_lahir': 'Semarang',
+  'tanggal_lahir': '2021-03-14',
+  'alamat': 'Jl. Contoh 1',
+  'status': 'aktif',
+  'kelas': {'id': 1, 'nama': 'TK A1', 'tingkat': 'A'},
+  'riwayat_penyakit': null,
+  'catatan_khusus': 'Alergi udang',
+  'data_lengkap': lengkap,
+  'nik': '3374000000000001',
+  'orang_tua': {
+    'ayah': {'nama': 'Budi', 'no_hp': '081200000001'},
+    'ibu': {'nama': 'Sri', 'no_hp': null},
+    'wali': null,
+  },
 };
