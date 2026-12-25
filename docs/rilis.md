@@ -14,7 +14,7 @@ Hasilnya dua file: `~/kunci/tk-ta8-rilis.jks` dan `android/key.properties`. Kedu
 scripts/build-rilis.sh
 ```
 
-Hasilnya `build/tk-ta8-<versi>.apk`, sudah ditandatangani dan tersambung ke situs asli. Untuk versi berikutnya, naikkan `version` di `pubspec.yaml` lebih dulu. Angka setelah `+` harus selalu bertambah, kalau tidak HP menolak pembaruannya.
+Hasilnya `build/tk-ta8-<versi>.apk`, sudah ditandatangani dan tersambung ke situs asli. Ini satu-satunya file yang dibagikan ke wali. APK yang dibuat hanya untuk `android-arm64` lebih kecil, tetapi tetap terpasang lalu crash di HP 32-bit. Untuk versi berikutnya, naikkan `version` di `pubspec.yaml` lebih dulu. Angka setelah `+` harus selalu bertambah, kalau tidak HP menolak pembaruannya.
 
 Skrip itu menampilkan sidik kunci penandatangan. Nilainya harus selalu sama dengan ini:
 

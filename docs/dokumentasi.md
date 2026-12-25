@@ -2,6 +2,14 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-25: Nama pendek di bawah ikon, versi 1.0.1
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `android/app/src/main/AndroidManifest.xml` | ubah | nama di layar HP "TK TA 8" |
+| `pubspec.yaml` | ubah | versi 1.0.1+2 |
+| `DESIGN.md`, `docs/rilis.md`, `docs/prd/aplikasi-mobile-v1.md` | ubah | aturan nama di bawah ikon, file yang boleh dibagikan, status |
+
 ## 2026-12-25: Fase 5, ikon dan persiapan rilis
 
 | File | Jenis | Ringkasan |
