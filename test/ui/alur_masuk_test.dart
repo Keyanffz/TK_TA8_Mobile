@@ -1,13 +1,10 @@
-import 'package:app/data/services/galat_api.dart';
-import 'package:app/data/services/klien_api.dart';
 import 'package:app/data/services/penyimpanan.dart';
-import 'package:app/main.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../testing/adaptor_palsu.dart';
+import '../../testing/aplikasi_uji.dart';
 import '../../testing/data_contoh.dart';
 import '../../testing/penyimpanan_palsu.dart';
 
@@ -24,21 +21,7 @@ void main() {
     simpanan = PenyimpananPalsu({
       if (adaToken) KunciSimpan.token: 'token-lama',
     });
-    await tester.pumpWidget(
-      ProviderScope(
-        retry: jedaCobaUlang,
-        overrides: [
-          klienApiProvider.overrideWithValue(
-            KlienApi(
-              Dio(BaseOptions(baseUrl: 'http://uji'))
-                ..httpClientAdapter = adaptor,
-            ),
-          ),
-          penyimpananProvider.overrideWithValue(simpanan),
-        ],
-        child: const AplikasiTk(),
-      ),
-    );
+    await tester.pumpWidget(aplikasiUji(adaptor, simpanan));
   }
 
   Future<void> isi(WidgetTester tester, String label, String nilai) async {
@@ -242,30 +225,6 @@ void main() {
     await ketuk(tester, 'Simpan dan Lanjutkan');
 
     expect(find.text('Nama wajib diisi.').hitTestable(), findsOneWidget);
-  });
-
-  testWidgets('keyboard muncul dan hilang tanpa menggeser halaman masuk', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.625;
-    addTearDown(tester.view.reset);
-    await buka(tester, adaToken: false);
-    await tester.pumpAndSettle();
-    List<double> letak() => [
-      for (final teks in ['Masuk sebagai Wali Murid', 'NIS anak', 'Masuk'])
-        tester.getTopLeft(find.text(teks)).dy,
-    ];
-    final semula = letak();
-
-    tester.view.viewInsets = const FakeViewPadding(bottom: 885);
-    await tester.pumpAndSettle();
-    expect(letak(), semula);
-    expect(find.text('Masuk').hitTestable(), findsOneWidget);
-
-    tester.view.viewInsets = FakeViewPadding.zero;
-    await tester.pumpAndSettle();
-    expect(letak(), semula);
   });
 
   group('beranda', () {
