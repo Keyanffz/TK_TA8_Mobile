@@ -8,6 +8,18 @@ import '../../testing/aplikasi_uji.dart';
 import '../../testing/data_contoh.dart';
 import '../../testing/penyimpanan_palsu.dart';
 
+ResponseBody Function(RequestOptions) sudahMasuk([
+  Map<String, dynamic>? user,
+]) => backend({
+  '/auth/me': user ?? userContoh(),
+  '/auth/wali/login': {'token': 'token-baru', 'user': user ?? userContoh()},
+  '/auth/password': null,
+  '/auth/logout': null,
+  '/wali/profil': userContoh(),
+  '/dashboard': berandaContoh(),
+  '/tagihan': <Object>[],
+});
+
 void main() {
   late AdaptorPalsu adaptor;
   late PenyimpananPalsu simpanan;
@@ -17,7 +29,7 @@ void main() {
     bool adaToken = true,
     ResponseBody Function(RequestOptions)? balas,
   }) async {
-    adaptor = AdaptorPalsu(balas ?? (_) => balasanJson(sukses(userContoh())));
+    adaptor = AdaptorPalsu(balas ?? sudahMasuk());
     simpanan = PenyimpananPalsu({
       if (adaToken) KunciSimpan.token: 'token-lama',
     });
@@ -49,7 +61,7 @@ void main() {
       expect(find.text('Menghubungkan ke server sekolah'), findsOneWidget);
 
       await tester.pumpAndSettle();
-      expect(find.text('Halo, Adiarja Astuti'), findsOneWidget);
+      expect(find.text('Adiarja Astuti'), findsOneWidget);
     });
 
     testWidgets('koneksi putus tampil dalam dua detik dan bisa dicoba lagi', (
@@ -61,9 +73,9 @@ void main() {
       }
       expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
 
-      adaptor.balas = (_) => balasanJson(sukses(userContoh()));
+      adaptor.balas = sudahMasuk();
       await ketuk(tester, 'Coba Lagi');
-      expect(find.text('Halo, Adiarja Astuti'), findsOneWidget);
+      expect(find.text('Adiarja Astuti'), findsOneWidget);
     });
   });
 
@@ -103,14 +115,13 @@ void main() {
       );
       expect(badan(0)['username'], 'TA20260001');
 
-      adaptor.balas = (_) =>
-          balasanJson(sukses({'token': 'token-baru', 'user': userContoh()}));
+      adaptor.balas = sudahMasuk();
       await isi(tester, 'Password', 'wali2026');
       await tester.pump();
       expect(find.textContaining('NIS anak atau password salah'), findsNothing);
       await ketuk(tester, 'Masuk');
 
-      expect(find.text('Halo, Adiarja Astuti'), findsOneWidget);
+      expect(find.text('Adiarja Astuti'), findsOneWidget);
       expect(simpanan.isi[KunciSimpan.token], 'token-baru');
     });
 
@@ -197,19 +208,22 @@ void main() {
     await ketuk(tester, 'Simpan Password Baru');
     expect(find.text('Langkah terakhir'), findsOneWidget);
 
-    adaptor.balas = (_) => balasanJson(sukses(userContoh()));
+    adaptor.balas = sudahMasuk();
     await isi(tester, 'Alamat rumah', ' Jl. Contoh 1 ');
     await isi(tester, 'Pekerjaan', 'Guru');
     await ketuk(tester, 'Simpan dan Lanjutkan');
 
-    expect(badan(adaptor.permintaan.length - 1), {
+    final simpan = adaptor.permintaan.singleWhere(
+      (p) => p.path == '/wali/profil',
+    );
+    expect(simpan.data, {
       'nama': 'Adiarja Astuti',
       'no_hp': '081200000001',
       'alamat': 'Jl. Contoh 1',
       'pekerjaan': 'Guru',
       'nik': null,
     });
-    expect(find.text('Halo, Adiarja Astuti'), findsOneWidget);
+    expect(find.text('Adiarja Astuti'), findsOneWidget);
   });
 
   testWidgets('HP kecil: isian salah pertama digulir ke layar', (tester) async {
@@ -229,36 +243,51 @@ void main() {
 
   group('beranda', () {
     testWidgets('ganti anak, lalu keluar', (tester) async {
+      final semantik = tester.ensureSemantics();
       await buka(tester);
       await tester.pumpAndSettle();
-      expect(find.text('TK A1'), findsOneWidget);
+      expect(find.text('Emin'), findsNothing);
+      expect(
+        tester.getSemantics(find.text('Asman')),
+        isSemantics(isButton: true, hasTapAction: true, tooltip: 'Ganti anak'),
+      );
 
-      await ketuk(tester, 'Ganti');
+      await ketuk(tester, 'Asman');
+      expect(
+        tester.getSemantics(find.text('Emin')),
+        isSemantics(isSelected: false, hasTapAction: true),
+      );
       await ketuk(tester, 'Emin');
-      expect(find.text('Lulus'), findsOneWidget);
-      expect(find.text('TK A1'), findsNothing);
+      expect(find.text('Emin'), findsOneWidget);
+      expect(find.text('Asman'), findsNothing);
+
+      await ketuk(tester, 'Akun');
+      await ketuk(tester, 'Keluar');
+      await ketuk(tester, 'Batal');
+      expect(simpanan.isi, isNotEmpty);
 
       await ketuk(tester, 'Keluar');
+      await tester.tap(find.text('Keluar').last);
+      await tester.pumpAndSettle();
       expect(find.text('Masuk sebagai Wali Murid'), findsOneWidget);
       expect(simpanan.isi, isEmpty);
+      semantik.dispose();
     });
 
     testWidgets('satu anak: tidak ada pilihan ganti', (tester) async {
-      await buka(
-        tester,
-        balas: (_) => balasanJson(sukses(userContoh(jumlahAnak: 1))),
-      );
+      final semantik = tester.ensureSemantics();
+      await buka(tester, balas: sudahMasuk(userContoh(jumlahAnak: 1)));
       await tester.pumpAndSettle();
 
-      expect(find.text('Asman'), findsOneWidget);
-      expect(find.text('Ganti'), findsNothing);
+      expect(
+        tester.getSemantics(find.text('Asman')),
+        isSemantics(isButton: false, hasTapAction: false),
+      );
+      semantik.dispose();
     });
 
     testWidgets('belum ada anak tertaut', (tester) async {
-      await buka(
-        tester,
-        balas: (_) => balasanJson(sukses(userContoh(jumlahAnak: 0))),
-      );
+      await buka(tester, balas: sudahMasuk(userContoh(jumlahAnak: 0)));
       await tester.pumpAndSettle();
 
       expect(
