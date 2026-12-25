@@ -1,8 +1,6 @@
 ---
 name: TK_TA8_Mobile
 description: Hijau logo sekolah yang berani, hangat seperti buku cerita, tetap jelas untuk urusan uang orang tua
-omitted:
-  - Elevation & Depth: belum ada elemen yang terangkat
 ---
 
 # DESIGN: TK_TA8_Mobile
@@ -12,7 +10,7 @@ Terakhir diverifikasi: 2026-12-25. Riwayat perubahan pola: DESIGN-LOG.md.
 
 ## Overview
 
-Warna dan font sama dengan web (`TK_TA8_FE`), tetapi polos: tanpa ornamen hias dan tanpa sapaan keagamaan (keputusan Key 2026-12-25). Pengguna utama wali murid yang membuka app sebentar dari HP, sering dengan satu tangan. Tiap layar punya satu hal paling penting. Dial: ENERGY 2 / RHYTHM 2 / MOTION 1. Mode terang saja.
+Warna sama dengan web (`TK_TA8_FE`), tetapi polos dan dengan font sendiri: tanpa ornamen hias dan tanpa sapaan keagamaan (keputusan Key 2026-12-25). Pengguna utama wali murid yang membuka app sebentar dari HP, sering dengan satu tangan. Tiap layar punya satu hal paling penting. Dial: ENERGY 2 / RHYTHM 2 / MOTION 2. Mode terang saja.
 
 ## Colors
 
@@ -22,12 +20,19 @@ Token di `lib/ui/core/tema/warna.dart`, nilainya mengikuti `globals.css` repo we
 - `hijauTua` #0A6E04: teks hijau kecil di latar terang.
 - `garisIsian` #8F8875: tepi kolom isian, lebih gelap dari web supaya kontrasnya 3:1.
 - `bintang` #FFF001: aksen dari bintang logo, hanya di atas hijau, dan hanya untuk teks 20 tebal ke atas (kontras 3,85:1). Belum dipakai di halaman mana pun.
-- `latar` #FBF8F1 dan `teks` #1F2A24: dasar halaman.
-- `bahaya` #B42318: terlambat dan galat isian.
+- `latar` #FBF8F1 dan `teks` #1F2A24: dasar halaman sebelum beranda.
+- `latarMenu` #F3EFE6 (`--secondary` web): dasar halaman di dalam menu, supaya kartu putih terbaca tanpa garis tepi.
+- `bahaya` #B42318: terlambat dan galat isian. Nominal tetap berwarna `teks`; yang merah hanya keterangan terlambatnya.
+- `menunggu` #8A5A00 di atas `menungguLembut` #FDF1D3: status yang masih berjalan dan info penting dari sekolah.
+- `netralLembut` #EEEDE8: status yang sudah tidak berlaku, misalnya Dibatalkan.
 
 ## Typography
 
-Baloo 2 untuk judul, Andika untuk isi. Andika dirancang untuk pembaca pemula: l, I, dan 1 mudah dibedakan, penting untuk NIS dan password. Empat ukuran di `tema.dart`: 14, 16, 20, 28, semuanya tanpa jarak antarhuruf tambahan. Jangan menulis `fontSize` di halaman.
+Gabarito untuk seluruh app: dibuat untuk platform belajar, ramah tanpa terlihat seperti font mainan. Atkinson Hyperlegible Next (`hurufKode`) hanya untuk isian NIS, password, dan nomor tagihan, karena 0 dan O serta l, I, dan 1 tidak bisa tertukar. Jangan memakainya untuk nominal dan tanggal: angka nolnya bergaris miring.
+
+Berbeda dari web (Baloo 2 dan Andika) atas keputusan Key 2026-12-25.
+
+Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama), semuanya tanpa jarak antarhuruf tambahan. Jangan menulis `fontSize` di halaman. Nominal selalu lewat `formatRupiah`, supaya "Rp" tidak terpisah baris dari angkanya.
 
 ## Layout
 
@@ -36,23 +41,34 @@ Baloo 2 untuk judul, Andika untuk isi. Andika dirancang untuk pembaca pemula: l,
 - Saat keyboard muncul, lembar naik tepat di atasnya dan logo mengecil. Kalau layar tidak cukup, yang terpotong logonya, bukan isiannya.
 - Pembuka dan masuk memakai `denganMerek`: logo, nama sekolah, dan judul satu kelompok di tengah blok hijau. Halaman langkah berjudul rata kiri tepat di atas lembar.
 - Lembar di halaman masuk hanya berisi NIS, password, dan tombol. Petunjuk lupa password muncul bersama galatnya.
-- `lembarPenuh` untuk halaman isi (beranda), bukan form.
-- Identitas sekolah cukup dari logo, hijau, dan Baloo 2.
+- Halaman di dalam menu memakai `Halaman`: judul di blok hijau yang diam, isi bergulir di bawahnya. Kartu terpenting (`KartuUtama`) menumpang di tepi blok hijau, satu per halaman. Halaman utama tab berjudul 28, halaman turunan berjudul 20 dengan tombol kembali. Beranda memakai sapaan 16 di atas nama 20, karena berbagi baris dengan tombol anak.
+- Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir. Kalau huruf HP dibesarkan, tombolnya turun ke bawah judul.
+- Tagihan tunggal lengkap di kartu utama dan tidak diulang di daftar. Di beranda, beberapa tagihan cukup jumlahnya, supaya info dari sekolah tidak terdorong ke luar layar.
+- Keadaan memuat dan galat menempati kartu utama, supaya halaman tidak melompat saat datanya datang.
+- Teks dan tombol yang sebaris memakai `Wrap`, supaya tombolnya turun saat huruf HP dibesarkan. Judul yang panjangnya berubah-ubah ditaruh di baris sendiri di atasnya.
+- Identitas sekolah cukup dari logo, hijau, dan Gabarito.
 - Galat form tampil tepat di atas tombol kirim, karena bagian atas form bisa di luar layar.
 - Halaman harus tetap bisa digulir saat huruf HP dibesarkan dua kali.
 
 ## Shapes
 
-Sudut 12 untuk tombol, 16 untuk lembar.
+Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20 (6 di antara barisnya), tombol dan isian 16, petak tanggal 14, lencana 8. Hanya tombol anak yang bulat penuh; menunya 20.
+
+## Elevation & Depth
+
+Hanya `KartuUtama` dan menu turun yang berbayangan, karena menumpang di atas isi lain. Kartu lain rata, dipisahkan warna latar.
 
 ## Motion
 
-Pindah halaman sebelum beranda tanpa animasi, supaya blok hijau dan logo tampak diam. Selain itu bawaan Material.
+- Pindah halaman sebelum beranda tanpa animasi, supaya blok hijau dan logo tampak diam.
+- Bilah cicilan terisi sekali saat tampil, supaya wali melihat pembayarannya sudah masuk. Mati kalau HP mengurangi animasi.
+- Memilih anak memberi getar pendek. Selain itu bawaan Material.
 
 ## Voice & Content
 
 - Bahasa Indonesia, menyapa "Anda", kalimat pendek.
 - Galat menyebut sebab dan langkahnya. Pesan dari backend ditampilkan apa adanya.
+- Info dari sekolah, alasan pembatalan, dan nama tagihan ditampilkan persis seperti ditulis sekolah.
 - Label tombol berupa tindakan dengan huruf besar tiap kata: "Coba Lagi".
 
 ## Components
@@ -63,6 +79,15 @@ Pindah halaman sebelum beranda tanpa animasi, supaya blok hijau dan logo tampak 
 | `KolomPassword` | `lib/ui/core/form/kolom_password.dart` | semua isian password, dengan tombol tampilkan | isian lain (pakai `TextFormField`) |
 | `TombolKirim` | `lib/ui/core/form/tombol_kirim.dart` | mengirim form, menghitung mundur setelah 429 | tombol yang tidak memanggil backend |
 | `PesanGalat` | `lib/ui/core/form/pesan_galat.dart` | galat form dan sebab sesi berakhir | galat satu isian (pakai `forceErrorText`) |
+| `Halaman` | `lib/ui/core/halaman.dart` | semua halaman di dalam menu bawah | halaman sebelum beranda (pakai `KerangkaLembar`) |
+| `IsiDariBackend` | `lib/ui/core/halaman.dart` | isi `Halaman` dari provider: memuat, galat, tarik untuk memuat ulang | data yang tidak berasal dari backend |
+| `KartuUtama` | `lib/ui/core/kartu.dart` | hal terpenting di halaman, lewat `utama` | kartu kedua di halaman yang sama |
+| `Grup` | `lib/ui/core/kartu.dart` | baris-baris sejenis: tagihan, pembayaran, agenda, rincian | satu paragraf teks yang tidak bisa dipisah |
+| `Bulatan` | `lib/ui/core/kartu.dart` | ikon atau huruf awal nama di kiri baris | hiasan di judul bagian |
+| `PetakTanggal` | `lib/ui/core/petak_tanggal.dart` | agenda dan riwayat, yang dicari berdasarkan tanggal | tanggal yang tahunnya tidak jelas dari sekitarnya |
+| `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan dan pembayaran dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
+| `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |
+| `PemilihAnak` | `lib/ui/beranda/pemilih_anak.dart` | halaman yang isinya per anak, lewat `aksi`; menunya hanya ada kalau anaknya lebih dari satu | halaman yang berisi semua anak (riwayat pembayaran) |
 | `TampilanGalat` | `lib/ui/core/tampilan_galat.dart` | data gagal dimuat, dengan tombol Coba Lagi | galat form |
 
 ## Do's and Don'ts
@@ -78,6 +103,6 @@ Pindah halaman sebelum beranda tanpa animasi, supaya blok hijau dan logo tampak 
 
 1. Buat `lib/ui/<fitur>/<fitur>_screen.dart` dan `<fitur>_view_model.dart`.
 2. Ambil data lewat repository atau `KlienApi`, bukan `dio` langsung.
-3. Tampilkan `AsyncValue` dengan `when`: memuat, galat (`TampilanGalat`), isi. Isi kosong punya kalimatnya sendiri.
+3. Di dalam menu, pakai `Halaman` dan `IsiDariBackend`; keadaan memuat, galat, dan muat ulang sudah termasuk. Isi kosong punya kalimatnya sendiri.
 4. Form: `FormViewModel` untuk pengiriman, `periksaForm` untuk memeriksa isian dan menggulir ke yang salah.
-5. Tulis widget test untuk tiap keadaan, ditambah kontras, ukuran sentuh, dan huruf dua kali lipat (contoh: `test/ui/alur_masuk_test.dart`).
+5. Tulis widget test untuk tiap keadaan, ditambah kontras, ukuran sentuh, dan huruf dua kali lipat (contoh: `test/ui/tagihan_test.dart`).

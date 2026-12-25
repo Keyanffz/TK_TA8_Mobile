@@ -2,6 +2,25 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-25: Satu tombol anak dan font sendiri
+- Perubahan: pilihan anak jadi satu tombol di pojok kanan atas dengan menu turun; Baloo 2 dan Andika diganti Gabarito, dengan Atkinson Hyperlegible Next untuk NIS, password, dan nomor tagihan
+- Alasan: Key ingin anak tidak berjejeran dan font yang tidak terkesan buatan AI. Atkinson sempat dicoba untuk semua teks isi, tetapi angka nolnya bergaris miring dan mengganggu di nominal
+- Dampak: semua halaman; font app sekarang berbeda dari web
+- Status: menunggu review Key
+
+## 2026-12-25: Penyegaran halaman di dalam menu
+- Perubahan: kartu utama menumpang di tepi blok hijau dengan nominal 36, bilah cicilan, dan satu tombol; anak dipilih langsung dari blok hijau; daftar jadi `Grup` tanpa garis tepi; petak tanggal untuk agenda dan riwayat; sudut lebih bulat; MOTION 1 jadi 2; layar peluncuran hijau dengan logo
+- Alasan: Key menilai versi pertama bagus tetapi biasa saja, dan meminta lebih modern tanpa melenceng jauh. Riset Google (Material 3 Expressive) menunjukkan wadah dan ukuran mempercepat menemukan hal utama, dan mengingatkan agar layar soal uang memakai pola yang sudah dikenal dengan label teks
+- Tidak dipakai: kerangka abu-abu saat memuat, karena di uji Viget (136 orang) justru terasa paling lama
+- Dampak: semua halaman di dalam menu; halaman masuk hanya sudutnya yang ikut
+- Status: aktif, disetujui Key; pilihan anak yang berjejer digantikan entri di atas
+
+## 2026-12-25: Pola halaman di dalam menu
+- Perubahan: menu bawah tiga tab, `Halaman` dengan judul di blok hijau yang diam, kartu putih bertepi tipis, lencana status, satu angka besar untuk sisa tagihan
+- Alasan: urusan uang harus terbaca sekali lihat; blok hijau dipertahankan supaya terasa satu app dengan halaman masuk
+- Dampak: beranda, tagihan, riwayat pembayaran, akun; `lembarPenuh` dihapus
+- Status: menu bawah dan `Halaman` aktif, bentuk kartunya digantikan entri di atas
+
 ## 2026-12-25: Isian kecil di bawah, blok hijau memanjang
 - Perubahan: lembar krem setinggi isinya menempel di bawah dan naik bersama keyboard; logo dan judul di tengah blok hijau
 - Alasan: Key menilai jarak dari tombol Masuk ke bawah layar terlalu jauh; revisi sebelumnya salah menangkap maksudnya
