@@ -56,6 +56,14 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 
 `KlienApi.unduh` mengambil PDF dengan token, lalu `PembukaBerkas` menyimpannya di folder sementara app dan membukanya di aplikasi PDF milik HP. Folder itu dihapus saat keluar. Izin media bawaan `open_filex` dibuang di `AndroidManifest.xml` karena berkasnya milik app sendiri.
 
+## Update app
+
+- `versiTerbaruProvider` membaca `WEB_URL/aplikasi/versi.json` saat menu utama tampil dan saat app dibuka kembali. `adaUpdateProvider` membandingkan `kode`-nya dengan `appBuildNumber` bawaan Flutter, untuk titik di tab Akun dan di baris Versi Aplikasi. Gagal memeriksa dianggap tidak ada update.
+- Kemajuan unduhan ada di `updateProvider`, bukan di halamannya, supaya tetap jalan saat wali membuka halaman lain.
+- `PembaruanRepository.unduh` menyimpan APK di folder yang sama dengan kwitansi. APK yang sudah utuh tidak diunduh lagi, karena wali bisa kembali dari layar izin Android tanpa memasangnya.
+- `PembukaBerkas.pasang` meminta `MainActivity.kt` memeriksa nama paket dan tanda tangan APK, baru membuka layar pembaruan Android. Alasannya di `docs/decisions/0004-update-app-lewat-github-releases.md`.
+- Kedua file di atas dialihkan situs ke GitHub Releases. Cara menerbitkannya di `docs/rilis.md`.
+
 ## Konfigurasi
 
 Alamat API dari `--dart-define=API_URL`, alamat web dari `WEB_URL`. Bawaannya `http://localhost:8000/api/v1` dan `http://localhost:3000`, jadi build tanpa pengaturan tidak menyentuh production. HTTP tanpa TLS hanya diizinkan di manifest debug.

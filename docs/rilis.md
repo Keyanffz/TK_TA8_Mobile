@@ -46,7 +46,21 @@ Pesan yang bisa dikirim ke wali:
 
 Yang perlu dicatat: berapa wali yang berhasil masuk tanpa dibantu, di langkah mana mereka berhenti, dan apakah notifikasinya sampai.
 
-## 5. Jalur rilis
+## 5. Terbitkan di GitHub
+
+Langkah ini yang membuat tombol unduh di web dan tombol Update Aplikasi di app menemukan versi baru. `scripts/build-rilis.sh` sudah menyiapkan dua filenya di `build/rilis/`. Ganti nomor versi dan catatannya:
+
+```bash
+gh release create v1.0.2 build/rilis/tk-ta8.apk build/rilis/versi.json --title "Versi 1.0.2" --notes "Halaman Versi Aplikasi dengan tombol update"
+```
+
+- Push commit versinya dulu, karena tag `v1.0.2` dibuat dari `main` yang ada di GitHub.
+- Kedua file wajib ikut dan namanya tidak boleh diganti. Jangan ditandai sebagai pre-release, karena yang dibaca hanya rilis terbaru yang biasa.
+- Lakukan setelah APK yang sama lolos dicoba di HP sendiri (bagian 3). Begitu terbit, semua wali ditawari versi itu.
+- Kalau ternyata rusak, terbitkan perbaikannya dengan angka setelah `+` yang lebih besar. Menghapus rilisnya hanya menolong wali yang belum update, karena Android tidak bisa mundur ke versi lama.
+- Wali yang memakai 1.0.1 atau sebelumnya belum punya tombol update, jadi harus memasang 1.0.2 sekali secara manual. Yang lama tidak perlu dihapus.
+
+## 6. Jalur rilis
 
 | Jalur | Biaya dan syarat | Cocok untuk |
 |---|---|---|

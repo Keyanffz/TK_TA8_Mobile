@@ -2,6 +2,27 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Halaman Versi Aplikasi dan tombol update, versi 1.0.2
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/akun/versi_screen.dart`, `versi_view_model.dart` | baru | halaman Versi Aplikasi: versi terpasang, pemeriksaan versi baru, unduhan, dan tombol update |
+| `lib/ui/core/titik_penanda.dart` | baru | titik merah di tab Akun dan di baris Versi Aplikasi saat ada update |
+| `lib/ui/core/baris.dart` | ubah | `BarisTautan` bisa diberi `penanda` |
+| `lib/routing/rute.dart`, `router.dart` | ubah | `/akun/versi` |
+| `lib/data/repositories/pembaruan_repository.dart`, `lib/domain/models/versi_app.dart` | baru | membaca `versi.json` dan mengunduh APK dari situs |
+| `lib/data/services/klien_api.dart` | ubah | `unduhKeFile`, langsung ke file dan tanpa token |
+| `lib/data/services/pembuka_berkas.dart` | ubah | `pasang`, membuka layar pembaruan Android setelah APK diperiksa |
+| `android/app/src/main/kotlin/.../MainActivity.kt` | ubah | memeriksa nama paket dan tanda tangan APK |
+| `android/app/src/main/AndroidManifest.xml` | ubah | izin `REQUEST_INSTALL_PACKAGES`, disetujui Key |
+| `lib/ui/akun/akun_screen.dart`, `lib/ui/menu/menu_utama.dart` | ubah | baris Versi Aplikasi, dan versi diperiksa saat app dibuka serta dibuka kembali |
+| `scripts/build-rilis.sh` | ubah | menyiapkan `build/rilis/tk-ta8.apk` dan `versi.json` |
+| `pubspec.yaml` | ubah | versi 1.0.2+3 |
+| `test/data/pembaruan_repository_test.dart`, `test/ui/versi_test.dart` | baru | 15 test |
+| `test/data/pembuka_berkas_test.dart`, `testing/aplikasi_uji.dart`, `testing/pembuka_palsu.dart` | ubah | APK yang ditolak dibuang, versi terpasang tiruan |
+| `docs/decisions/0004-update-app-lewat-github-releases.md` | baru | alasan memakai GitHub Releases dan izin pasang |
+| `docs/rilis.md`, `docs/ARCHITECTURE.md`, `docs/prd/aplikasi-mobile-v1.md`, `DESIGN.md`, `DESIGN-LOG.md` | ubah | cara menerbitkan, alur update, status, pola tombol |
+
 ## 2026-12-25: Nama pendek di bawah ikon, versi 1.0.1
 
 | File | Jenis | Ringkasan |
