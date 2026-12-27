@@ -40,8 +40,40 @@ class Anak {
 String keteranganMurid(StatusMurid status, String? kelas) =>
     status == StatusMurid.aktif ? kelas ?? 'Belum ada kelas' : status.label;
 
-/// Wali murid yang sedang masuk, dari `user` di `/auth/wali/login` dan `/auth/me`.
-class Pengguna {
+/// Yang sedang masuk, dari `user` di balasan login dan `/auth/me`.
+sealed class Akun {
+  const Akun();
+
+  factory Akun.fromJson(Map<String, dynamic> json) => switch (json['role']) {
+    'wali_murid' => Pengguna.fromJson(json),
+    'guru' || 'super_admin' => Staf.fromJson(json),
+    final peran => throw FormatException('Peran tidak dikenal', peran),
+  };
+}
+
+/// Guru atau Kepala Sekolah.
+class Staf extends Akun {
+  const Staf({
+    required this.nama,
+    required this.email,
+    required this.kepalaSekolah,
+  });
+
+  factory Staf.fromJson(Map<String, dynamic> json) => Staf(
+    nama: json['name'] as String,
+    email: json['email'] as String,
+    kepalaSekolah: json['role'] == 'super_admin',
+  );
+
+  final String nama;
+  final String email;
+  final bool kepalaSekolah;
+
+  String get jabatan => kepalaSekolah ? 'Kepala Sekolah' : 'Guru';
+}
+
+/// Wali murid.
+class Pengguna extends Akun {
   const Pengguna({
     required this.nama,
     required this.username,

@@ -39,6 +39,82 @@ Map<String, dynamic> userContoh({
   },
 };
 
+/// Dari balasan `POST /auth/staff/google` BE lokal.
+Map<String, dynamic> guruContoh({String peran = 'guru'}) => {
+  'id': 3,
+  'name': 'Sari Wulandari',
+  'email': 'sari.wulandari@gmail.com',
+  'username': null,
+  'role': peran,
+  'status': 'aktif',
+  'wajib_ganti_password': false,
+  'no_hp': '081200000003',
+  'avatar_url': null,
+  'guru': {
+    'id': 2,
+    'kelas_diampu': [
+      {'id': 1, 'nama': 'TK A1'},
+    ],
+  },
+  'wali_murid': null,
+  'izin': {
+    'keuangan': null,
+    'konten_website': null,
+    'laporan_absensi': null,
+    'data_murid': null,
+    'pengumuman': null,
+  },
+};
+
+Map<String, dynamic> berandaGuruContoh({
+  List<Map<String, dynamic>> kelas = const [
+    {'id': 1, 'nama': 'TK A1', 'jumlah_murid': 15},
+    {'id': 2, 'nama': 'TK A2', 'jumlah_murid': 14},
+  ],
+  List<Map<String, dynamic>> kegiatan = const [],
+  List<Map<String, dynamic>> pengumuman = const [],
+}) => {
+  'kelas_saya': kelas,
+  'progres_rapor': {
+    'total': 29,
+    'draft': 0,
+    'diajukan': 0,
+    'revisi': 0,
+    'terbit': 0,
+  },
+  'kegiatan_terbaru': kegiatan,
+  'pengumuman_terbaru': pengumuman,
+  'agenda_mendatang': <Object>[],
+  'keuangan_kelas': {'lunas': 0, 'belum': 0},
+};
+
+Map<String, dynamic> berandaKepalaSekolahContoh({
+  int rapor = 3,
+  int pendaftar = 0,
+}) => {
+  'statistik': {
+    'murid_aktif': 60,
+    'guru_aktif': 6,
+    'kelas': 4,
+    'wali_murid': 61,
+  },
+  'keuangan_bulan_ini': {
+    'total_tagihan': 9000000,
+    'terbayar': 4500000,
+    'belum_terbayar': 4500000,
+    'persen_lunas': 50.0,
+  },
+  'grafik_pemasukan': <Object>[],
+  'tertunda': {
+    'rapor_diajukan': rapor,
+    'pendaftaran_baru': pendaftar,
+    'murid_menunggu_nis': 0,
+    'murid_data_belum_lengkap': 0,
+  },
+  'pengumuman_terbaru': <Object>[],
+  'agenda_mendatang': <Object>[],
+};
+
 Map<String, dynamic> sukses(Object? data) => {
   'success': true,
   'message': 'Berhasil',
@@ -168,6 +244,7 @@ Map<String, dynamic> pengumumanContoh({
   String isi = '<p>Isi formulir di <a href="https://contoh.test/form">tautan ini</a>.</p><ol><li>Baju putih</li><li>Bekal</li></ol>',
   Map<String, dynamic>? lampiran,
   bool disematkan = false,
+  bool draf = false,
 }) => {
   'id': id,
   'judul': judul,
@@ -178,7 +255,7 @@ Map<String, dynamic> pengumumanContoh({
   'is_publik': false,
   'is_pinned': disematkan,
   'penulis': {'id': 1, 'nama': 'Kepala Sekolah'},
-  'published_at': '2026-12-20T08:00:00+07:00',
+  'published_at': draf ? null : '2026-12-20T08:00:00+07:00',
   'created_at': '2026-12-20T08:00:00+07:00',
   'updated_at': '2026-12-20T08:00:00+07:00',
 };

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repositories/anak_repository.dart';
 import '../../data/repositories/auth_repository.dart';
+import '../../data/services/akun_google.dart';
 import '../../data/services/galat_api.dart';
 import '../../data/services/klien_api.dart';
 import '../../data/services/pembuka_berkas.dart';
@@ -19,12 +20,20 @@ sealed class Sesi {
 class BelumMasuk extends Sesi {
   const BelumMasuk({this.pesan});
 
-  /// Sebab wali dikeluarkan, ditampilkan di halaman masuk.
+  /// Sebab pengguna dikeluarkan, ditampilkan di halaman masuk.
   final String? pesan;
 }
 
-class SudahMasuk extends Sesi {
-  const SudahMasuk(this.pengguna, {this.idAnakTerpilih});
+/// Guru atau Kepala Sekolah yang sudah masuk.
+class StafMasuk extends Sesi {
+  const StafMasuk(this.staf);
+
+  final Staf staf;
+}
+
+/// Wali murid yang sudah masuk.
+class WaliMasuk extends Sesi {
+  const WaliMasuk(this.pengguna, {this.idAnakTerpilih});
 
   final Pengguna pengguna;
   final int? idAnakTerpilih;
@@ -58,22 +67,31 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     _klien.token = token;
     final idAnak = await _penyimpanan.baca(KunciSimpan.anakTerpilih);
     try {
-      return SudahMasuk(
-        await _auth.saya(),
-        idAnakTerpilih: int.tryParse(idAnak ?? ''),
-      );
+      return _sesi(await _auth.saya(), int.tryParse(idAnak ?? ''));
     } on GalatApi catch (galat) {
       if (!galat.menolakSesi) rethrow;
       return _hapusSesi(galat);
     }
   }
 
-  Future<void> masuk({required String nis, required String password}) async {
-    final hasil = await _auth.masuk(nis: nis, password: password);
+  /// [nama] berisi NIS anak, atau email untuk Kepala Sekolah.
+  Future<void> masuk({required String nama, required String password}) async =>
+      _mulai(await _auth.masuk(nama: nama, password: password));
+
+  Future<void> masukGoogle() async => _mulai(
+    await _auth.masukGoogle(await ref.read(akunGoogleProvider).pilih()),
+  );
+
+  Future<void> _mulai(({String token, Akun akun}) hasil) async {
     _klien.token = hasil.token;
     await _penyimpanan.tulis(KunciSimpan.token, hasil.token);
-    state = AsyncData(SudahMasuk(hasil.pengguna));
+    state = AsyncData(_sesi(hasil.akun));
   }
+
+  static Sesi _sesi(Akun akun, [int? idAnak]) => switch (akun) {
+    Pengguna() => WaliMasuk(akun, idAnakTerpilih: idAnak),
+    Staf() => StafMasuk(akun),
+  };
 
   Future<void> gantiPassword({
     required String lama,
@@ -82,7 +100,7 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
   }) async {
     await _auth.gantiPassword(lama: lama, baru: baru, ulangi: ulangi);
     final sesi = state.value;
-    if (sesi is SudahMasuk) _perbarui(sesi.pengguna.setelahGantiPassword());
+    if (sesi is WaliMasuk) _perbarui(sesi.pengguna.setelahGantiPassword());
   }
 
   Future<void> simpanProfil({
@@ -110,14 +128,14 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     final id = await ref
         .read(anakRepositoryProvider)
         .tambah(nis: nis, tanggalLahir: tanggalLahir, hubungan: hubungan);
-    _perbarui(await _auth.saya());
+    state = AsyncData(_sesi(await _auth.saya()));
     await pilihAnak(id);
   }
 
   Future<void> pilihAnak(int id) async {
     final sesi = state.value;
-    if (sesi is! SudahMasuk) return;
-    state = AsyncData(SudahMasuk(sesi.pengguna, idAnakTerpilih: id));
+    if (sesi is! WaliMasuk) return;
+    state = AsyncData(WaliMasuk(sesi.pengguna, idAnakTerpilih: id));
     await _penyimpanan.tulis(KunciSimpan.anakTerpilih, '$id');
   }
 
@@ -134,9 +152,9 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
   void _perbarui(Pengguna pengguna) {
     final sesi = state.value;
     state = AsyncData(
-      SudahMasuk(
+      WaliMasuk(
         pengguna,
-        idAnakTerpilih: sesi is SudahMasuk ? sesi.idAnakTerpilih : null,
+        idAnakTerpilih: sesi is WaliMasuk ? sesi.idAnakTerpilih : null,
       ),
     );
   }

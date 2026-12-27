@@ -142,7 +142,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('2 dari 2'), findsNothing);
-    expect(find.text('Masuk sebagai Wali Murid'), findsOneWidget);
+    expect(find.text('Masuk ke akun Anda'), findsOneWidget);
     expect(layar.pembuka.dibersihkan, 1);
   });
 

@@ -12,19 +12,32 @@ class AuthRepository {
 
   final KlienApi _klien;
 
-  Future<({String token, Pengguna pengguna})> masuk({
-    required String nis,
+  /// Satu isian untuk semua orang: yang berisi @ email Kepala Sekolah, selain itu NIS anak.
+  Future<({String token, Akun akun})> masuk({
+    required String nama,
     required String password,
-  }) => _klien.post(
-    '/auth/wali/login',
-    (data) => (
-      token: (data as Map<String, dynamic>)['token'] as String,
-      pengguna: _pengguna(data['user']),
-    ),
-    isi: {'username': nis, 'password': password, 'perangkat': 'mobile'},
-  );
+  }) {
+    final email = nama.contains('@');
+    return _klien.post(
+      email ? '/auth/staff/login' : '/auth/wali/login',
+      _hasilMasuk,
+      isi: {
+        email ? 'email' : 'username': nama,
+        'password': password,
+        'perangkat': 'mobile',
+      },
+    );
+  }
 
-  Future<Pengguna> saya() => _klien.get('/auth/me', _pengguna);
+  /// Untuk guru dan Kepala Sekolah. Wali tidak punya akun Google di backend.
+  Future<({String token, Akun akun})> masukGoogle(String idToken) =>
+      _klien.post(
+        '/auth/staff/google',
+        _hasilMasuk,
+        isi: {'credential': idToken, 'perangkat': 'mobile'},
+      );
+
+  Future<Akun> saya() => _klien.get('/auth/me', _akun);
 
   Future<void> gantiPassword({
     required String lama,
@@ -59,6 +72,14 @@ class AuthRepository {
   );
 
   Future<void> keluar() => _klien.post('/auth/logout', (_) {});
+
+  static ({String token, Akun akun}) _hasilMasuk(dynamic data) => (
+    token: (data as Map<String, dynamic>)['token'] as String,
+    akun: _akun(data['user']),
+  );
+
+  static Akun _akun(dynamic data) =>
+      Akun.fromJson(data as Map<String, dynamic>);
 
   static Pengguna _pengguna(dynamic data) =>
       Pengguna.fromJson(data as Map<String, dynamic>);

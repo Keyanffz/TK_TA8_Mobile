@@ -7,9 +7,10 @@ import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
+import '../staf/akun_staf_screen.dart';
 import '../sesi/sesi_view_model.dart';
 import '../sesi/tombol_keluar.dart';
-import 'versi_view_model.dart';
+import 'baris_versi.dart';
 
 class AkunScreen extends ConsumerWidget {
   const AkunScreen({super.key});
@@ -18,7 +19,8 @@ class AkunScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final huruf = Theme.of(context).textTheme;
     final sesi = ref.watch(sesiProvider).value;
-    if (sesi is! SudahMasuk) return const SizedBox.shrink();
+    if (sesi is StafMasuk) return AkunStafScreen(sesi.staf);
+    if (sesi is! WaliMasuk) return const SizedBox.shrink();
 
     final pengguna = sesi.pengguna;
     return Halaman(
@@ -74,11 +76,7 @@ class AkunScreen extends ConsumerWidget {
               judul: 'Ganti Password',
               saatDiketuk: () => context.go(Rute.password),
             ),
-            BarisTautan(
-              judul: 'Versi Aplikasi',
-              penanda: ref.watch(adaUpdateProvider) ? 'Ada update' : null,
-              saatDiketuk: () => context.go(Rute.versi),
-            ),
+            const BarisVersi(),
             const TombolKeluar(padding: EdgeInsets.all(16)),
           ]),
         ],

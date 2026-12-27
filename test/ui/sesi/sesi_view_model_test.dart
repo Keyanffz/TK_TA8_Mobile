@@ -63,7 +63,7 @@ void main() {
       balas: saya,
     );
 
-    final sesi = await wadah.read(sesiProvider.future) as SudahMasuk;
+    final sesi = await wadah.read(sesiProvider.future) as WaliMasuk;
 
     expect(sesi.anakAktif?.namaPanggilan, 'Emin');
     expect(
@@ -118,7 +118,7 @@ void main() {
 
     await wadah
         .read(sesiProvider.notifier)
-        .masuk(nis: 'TA20260001', password: 'rahasia1');
+        .masuk(nama: 'TA20260001', password: 'rahasia1');
 
     final kirim = adaptor.permintaan.single;
     expect(kirim.path, '/auth/wali/login');
@@ -129,7 +129,7 @@ void main() {
       'perangkat': 'mobile',
     });
     expect(simpanan.isi, {KunciSimpan.token: 'token-baru'});
-    expect(wadah.read(sesiProvider).value, isA<SudahMasuk>());
+    expect(wadah.read(sesiProvider).value, isA<WaliMasuk>());
   });
 
   test('401 dari endpoint lain mengeluarkan wali', () async {
@@ -159,7 +159,7 @@ void main() {
       );
       await pumpEventQueue();
 
-      final sesi = wadah.read(sesiProvider).value! as SudahMasuk;
+      final sesi = wadah.read(sesiProvider).value! as WaliMasuk;
       expect(sesi.pengguna.wajibGantiPassword, isTrue);
       expect(simpanan.isi, adaToken);
     },
@@ -178,7 +178,7 @@ void main() {
         .read(sesiProvider.notifier)
         .gantiPassword(lama: 'awal1234', baru: 'baru1234', ulangi: 'baru1234');
 
-    final sesi = wadah.read(sesiProvider).value! as SudahMasuk;
+    final sesi = wadah.read(sesiProvider).value! as WaliMasuk;
     expect(sesi.pengguna.wajibGantiPassword, isFalse);
     expect(adaptor.permintaan.map((p) => p.path), [
       '/auth/me',
@@ -192,7 +192,7 @@ void main() {
 
     await wadah.read(sesiProvider.notifier).pilihAnak(31);
 
-    final sesi = wadah.read(sesiProvider).value! as SudahMasuk;
+    final sesi = wadah.read(sesiProvider).value! as WaliMasuk;
     expect(sesi.anakAktif?.id, 31);
     expect(simpanan.isi[KunciSimpan.anakTerpilih], '31');
   });

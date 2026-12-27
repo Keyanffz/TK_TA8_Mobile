@@ -80,12 +80,22 @@ void main() {
   });
 
   group('masuk', () {
+    testWidgets('isian NIS tidak memakai jenis keyboard email', (tester) async {
+      await buka(tester, adaToken: false);
+      await tester.pumpAndSettle();
+      await tester.showKeyboard(find.byType(TextFormField).first);
+      final isian = tester.testTextInput.setClientArgs!;
+      // Email tanpa saran kata jadi jenis isian yang keliru di Android, dan ketikan hilang.
+      expect(isian['enableSuggestions'], isFalse);
+      expect((isian['inputType'] as Map)['name'], 'TextInputType.text');
+    });
+
     testWidgets('isian kosong tidak dikirim', (tester) async {
       await buka(tester, adaToken: false);
       await tester.pumpAndSettle();
       await ketuk(tester, 'Masuk');
 
-      expect(find.text('NIS anak wajib diisi.'), findsOneWidget);
+      expect(find.text('NIS anak atau email wajib diisi.'), findsOneWidget);
       expect(find.text('Password wajib diisi.'), findsOneWidget);
       expect(adaptor.permintaan, isEmpty);
     });
@@ -105,7 +115,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await isi(tester, 'NIS anak', 'ta2026 0001');
+      await isi(tester, 'NIS anak atau email', 'ta2026 0001');
       await isi(tester, 'Password', 'salah');
       await ketuk(tester, 'Masuk');
 
@@ -140,7 +150,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await isi(tester, 'NIS anak', 'TA20260001');
+      await isi(tester, 'NIS anak atau email', 'TA20260001');
       await isi(tester, 'Password', 'salah');
       await tester.ensureVisible(find.text('Masuk'));
       await tester.tap(find.text('Masuk'));
@@ -269,7 +279,7 @@ void main() {
       await ketuk(tester, 'Keluar');
       await tester.tap(find.text('Keluar').last);
       await tester.pumpAndSettle();
-      expect(find.text('Masuk sebagai Wali Murid'), findsOneWidget);
+      expect(find.text('Masuk ke akun Anda'), findsOneWidget);
       expect(simpanan.isi, isEmpty);
       semantik.dispose();
     });

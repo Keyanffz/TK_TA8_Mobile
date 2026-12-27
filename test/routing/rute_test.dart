@@ -8,7 +8,7 @@ import '../../testing/data_contoh.dart';
 
 AsyncValue<Sesi> masuk({bool wajibGanti = false, bool lengkap = true}) =>
     AsyncData(
-      SudahMasuk(
+      WaliMasuk(
         Pengguna.fromJson(
           userContoh(wajibGantiPassword: wajibGanti, profilLengkap: lengkap),
         ),
@@ -17,6 +17,11 @@ AsyncValue<Sesi> masuk({bool wajibGanti = false, bool lengkap = true}) =>
 
 void main() {
   const belumMasuk = AsyncData<Sesi>(BelumMasuk());
+  const guruMasuk = AsyncData<Sesi>(
+    StafMasuk(
+      Staf(nama: 'Sari', email: 'sari@gmail.com', kepalaSekolah: false),
+    ),
+  );
 
   for (final (nama, sesi, lokasi, tujuan) in [
     ('sesi masih dimuat', const AsyncLoading<Sesi>(), '/', Rute.pembuka),
@@ -38,6 +43,11 @@ void main() {
       Rute.masuk,
     ),
     ('halaman biasa dibiarkan', masuk(), '/tagihan/12', null),
+    ('guru selesai masuk', guruMasuk, Rute.masuk, Rute.beranda),
+    ('guru membuka tagihan', guruMasuk, '/tagihan/12', Rute.beranda),
+    ('guru membuka profil wali', guruMasuk, Rute.profil, Rute.beranda),
+    ('guru membuka versi aplikasi', guruMasuk, Rute.versi, null),
+    ('guru membuka pengumuman', guruMasuk, '/kabar/pengumuman/7', null),
   ]) {
     test(nama, () => expect(arahkan(sesi, lokasi), tujuan));
   }
@@ -58,6 +68,9 @@ void main() {
     ('/dashboard/ppdb/3', null),
     ('/dashboard', null),
     ('/mudarris/tagihan/12', null),
+    ('/mudarris/pengumuman/7', '/kabar/pengumuman/7'),
+    ('/mudarris/agenda', '/kabar?bagian=agenda'),
+    ('/mudarris/absensi/riwayat?bulan=2026-12', null),
     ('https://jahat.test/dashboard/tagihan/1', null),
   ]) {
     test('notifikasi $web membuka $app', () => expect(ruteDariWeb(web), app));

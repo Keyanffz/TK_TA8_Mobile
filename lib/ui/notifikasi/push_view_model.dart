@@ -4,6 +4,7 @@ import '../../data/repositories/notifikasi_repository.dart';
 import '../../data/services/galat_api.dart';
 import '../../data/services/penyimpanan.dart';
 import '../../data/services/push_hp.dart';
+import '../sesi/sesi_view_model.dart';
 import 'notifikasi_view_model.dart';
 
 /// Hidup selama menu utama terbuka, jadi HP hanya didaftarkan untuk wali yang sudah masuk.
@@ -21,8 +22,12 @@ class PushViewModel extends AsyncNotifier<IzinPush> {
   NotifikasiRepository get _repo => ref.read(notifikasiRepositoryProvider);
   Penyimpanan get _penyimpanan => ref.read(penyimpananProvider);
 
+  // Backend baru mendaftarkan HP wali (Fase 9 di docs/prd/aplikasi-mobile-v2-guru.md).
+  bool get _staf => ref.read(sesiProvider).value is StafMasuk;
+
   @override
   Future<IzinPush> build() async {
+    if (_staf) return IzinPush.tidakTersedia;
     final alamat = _push.alamat.listen(_kirim);
     final datang = _push.datangSaatTerbuka.listen(
       (_) => ref
@@ -42,7 +47,9 @@ class PushViewModel extends AsyncNotifier<IzinPush> {
 
   /// Wali bisa mengubah izinnya di Pengaturan HP, dan pendaftaran bisa gagal karena tidak ada internet.
   Future<void> periksaLagi() async {
-    if (!state.hasValue || state.value == IzinPush.belumDitanya) return;
+    if (_staf || !state.hasValue || state.value == IzinPush.belumDitanya) {
+      return;
+    }
     final izin = await _terapkan(await _push.izin());
     if (ref.mounted) state = AsyncData(_setelahDitawarkan(izin));
   }

@@ -11,7 +11,7 @@ import '../sesi/sesi_view_model.dart';
 class PemilihAnak extends ConsumerWidget {
   const PemilihAnak(this.sesi, {super.key});
 
-  final SudahMasuk sesi;
+  final WaliMasuk sesi;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

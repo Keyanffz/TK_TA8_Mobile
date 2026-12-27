@@ -19,7 +19,7 @@ class TagihanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sesi = ref.watch(sesiProvider).value;
-    if (sesi is! SudahMasuk) return const SizedBox.shrink();
+    if (sesi is! WaliMasuk) return const SizedBox.shrink();
     final anak = sesi.anakAktif;
 
     void buka(Tagihan t) => context.go(Rute.detailTagihan(t.id));

@@ -6,16 +6,14 @@ import '../../domain/models/beranda.dart';
 import '../../domain/models/tagihan.dart';
 import '../../routing/rute.dart';
 import '../../utils/format.dart';
-import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
-import '../kabar/baris_agenda.dart';
-import '../kabar/baris_pengumuman.dart';
-import '../kabar/kartu_kegiatan.dart';
-import '../notifikasi/notifikasi_view_model.dart';
 import '../sesi/sesi_view_model.dart';
+import '../staf/beranda_guru_screen.dart';
+import '../staf/beranda_kepala_sekolah_screen.dart';
 import '../tagihan/ringkasan_tagihan.dart';
+import 'bagian_kabar.dart';
 import 'beranda_view_model.dart';
 import 'pemilih_anak.dart';
 
@@ -25,7 +23,12 @@ class BerandaScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sesi = ref.watch(sesiProvider).value;
-    if (sesi is! SudahMasuk) return const SizedBox.shrink();
+    if (sesi is StafMasuk) {
+      return sesi.staf.kepalaSekolah
+          ? BerandaKepalaSekolahScreen(sesi.staf)
+          : BerandaGuruScreen(sesi.staf);
+    }
+    if (sesi is! WaliMasuk) return const SizedBox.shrink();
     final anak = sesi.anakAktif;
 
     return Halaman(
@@ -47,7 +50,7 @@ class BerandaScreen extends ConsumerWidget {
                       sisa: beranda.totalBelumBayar,
                       tombol: _tombol(context, beranda.tagihan),
                     ),
-              lainnya: (beranda) => _lainnya(context, ref, beranda),
+              lainnya: (beranda) => _lainnya(context, beranda),
             ),
     );
   }
@@ -63,80 +66,19 @@ class BerandaScreen extends ConsumerWidget {
           child: Text('Lihat ${tagihan.length} Tagihan'),
         );
 
-  List<Widget> _lainnya(BuildContext context, WidgetRef ref, Beranda beranda) {
+  List<Widget> _lainnya(BuildContext context, Beranda beranda) {
     final info = beranda.info;
-    final kegiatan = beranda.kegiatan.firstOrNull;
-    final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
     return [
-      if (belumDibaca > 0) ...[
-        Grup([
-          BarisTautan(
-            judul: '$belumDibaca notifikasi belum dibaca',
-            saatDiketuk: () => context.go(Rute.notifikasi),
-          ),
-        ]),
-        const SizedBox(height: 24),
-      ],
+      const BarisBelumDibaca(),
       if (info != null) ...[_Info(info), const SizedBox(height: 24)],
-      if (kegiatan != null) ...[
-        _Judul(
-          'Kegiatan kelas',
-          saatSemua: () => context.go(Rute.semuaKegiatan),
-        ),
-        KartuKegiatan(
-          kegiatan,
-          saatDiketuk: () => context.go(Rute.detailKegiatan(kegiatan.id)),
-        ),
-        const SizedBox(height: 24),
-      ],
-      if (beranda.pengumuman.isNotEmpty) ...[
-        _Judul('Pengumuman', saatSemua: () => context.go(Rute.semuaPengumuman)),
-        Grup([
-          for (final p in beranda.pengumuman.take(2))
-            BarisPengumuman(
-              p,
-              saatDiketuk: () => context.go(Rute.detailPengumuman(p.id)),
-            ),
-        ]),
-        const SizedBox(height: 24),
-      ],
-      _Judul('Agenda sekolah', saatSemua: () => context.go(Rute.semuaAgenda)),
-      Grup([
-        if (beranda.agenda.isEmpty)
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              'Belum ada agenda dalam waktu dekat.',
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-          ),
-        for (final a in beranda.agenda.take(3)) BarisAgenda(a),
-      ]),
+      ...bagianKabar(
+        context,
+        kegiatan: beranda.kegiatan,
+        pengumuman: beranda.pengumuman,
+        agenda: beranda.agenda,
+      ),
     ];
   }
-}
-
-/// Judul bagian dengan tautan ke daftar lengkapnya.
-class _Judul extends StatelessWidget {
-  const _Judul(this.judul, {required this.saatSemua});
-
-  final String judul;
-  final VoidCallback saatSemua;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.spaceBetween,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: [
-      Text(judul, style: Theme.of(context).textTheme.titleLarge),
-      TextButton(
-        onPressed: saatSemua,
-        // Rata dengan tepi kanan kartu di bawahnya.
-        style: TextButton.styleFrom(padding: const EdgeInsets.only(left: 12)),
-        child: Text('Lihat Semua', semanticsLabel: 'Lihat semua $judul'),
-      ),
-    ],
-  );
 }
 
 class _Info extends StatelessWidget {

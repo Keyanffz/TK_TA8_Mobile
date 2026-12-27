@@ -24,25 +24,25 @@ void main() {
         aplikasiUji(AdaptorPalsu(koneksiPutus), PenyimpananPalsu()),
       );
       await tester.pumpAndSettle();
-      double sisaDiBawahTombol() =>
-          ukuran.height -
-          tester.getBottomLeft(find.widgetWithText(FilledButton, 'Masuk')).dy;
+      final masuk = find.widgetWithText(FilledButton, 'Masuk');
+      final google = find.widgetWithText(OutlinedButton, 'Masuk dengan Google');
+      double sisaDiBawah(Finder tombol) =>
+          ukuran.height - tester.getBottomLeft(tombol).dy;
 
-      expect(sisaDiBawahTombol(), 20);
+      expect(sisaDiBawah(google), 20);
 
       tester.view.viewInsets = FakeViewPadding(bottom: keyboard);
       await tester.pumpAndSettle();
-      expect(sisaDiBawahTombol() - keyboard, 20);
+      // Tombol Google hilang selama mengetik, supaya Masuk tetap tepat di atas keyboard.
+      expect(google, findsNothing);
+      expect(sisaDiBawah(masuk) - keyboard, 20);
       expect(find.text('TK Tarbiyatul Athfal 8').hitTestable(), findsOneWidget);
-      expect(
-        find.text('Masuk sebagai Wali Murid').hitTestable(),
-        findsOneWidget,
-      );
+      expect(find.text('Masuk ke akun Anda').hitTestable(), findsOneWidget);
       expect(tester.getTopLeft(find.byType(Image)).dy, greaterThan(24));
 
       tester.view.viewInsets = FakeViewPadding.zero;
       await tester.pumpAndSettle();
-      expect(sisaDiBawahTombol(), 20);
+      expect(sisaDiBawah(google), 20);
     });
   }
 }

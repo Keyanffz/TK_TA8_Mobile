@@ -9,6 +9,7 @@ import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
 import '../notifikasi/lonceng.dart';
+import '../sesi/sesi_view_model.dart';
 import 'baris_agenda.dart';
 import 'baris_pengumuman.dart';
 import 'kabar_view_model.dart';
@@ -138,8 +139,10 @@ class _Kegiatan extends ConsumerWidget {
     muatUlang: () => ref.refresh(daftarKegiatanProvider.future),
     lainnya: (data) => [
       if (data.isi.isEmpty)
-        const _Kosong(
-          'Belum ada kegiatan. Foto dan cerita kegiatan kelas dari guru akan muncul di sini.',
+        _Kosong(
+          ref.watch(sesiProvider).value is StafMasuk
+              ? 'Belum ada kegiatan kelas.'
+              : 'Belum ada kegiatan. Foto dan cerita kegiatan kelas dari guru akan muncul di sini.',
         ),
       for (final k in data.isi)
         Padding(

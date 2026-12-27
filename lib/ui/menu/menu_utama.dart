@@ -13,6 +13,7 @@ import '../notifikasi/lonceng.dart';
 import '../notifikasi/notifikasi_view_model.dart';
 import '../notifikasi/push_view_model.dart';
 import '../notifikasi/tawaran_push.dart';
+import '../sesi/sesi_view_model.dart';
 import '../tagihan/tagihan_view_model.dart';
 
 /// Menu bawah. Tiap tab menyimpan halamannya sendiri.
@@ -37,6 +38,8 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
       onResume: () {
         ref
           ..invalidate(berandaProvider)
+          ..invalidate(berandaGuruProvider)
+          ..invalidate(berandaKepalaSekolahProvider)
           ..invalidate(jumlahBelumDibacaProvider)
           ..invalidate(daftarTagihanProvider)
           ..invalidate(detailTagihanProvider)
@@ -72,24 +75,30 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
   Widget build(BuildContext context) {
     final cangkang = widget.cangkang;
     final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
+    final staf = ref.watch(sesiProvider).value is StafMasuk;
+    // Nomor cabang di router untuk tiap tujuan yang tampil.
+    final cabang = staf ? const [0, 2, 3] : const [0, 1, 2, 3];
     final artiTitik = ref.watch(adaUpdateProvider) ? 'Ada update' : null;
     return Scaffold(
       body: cangkang,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: cangkang.currentIndex,
-        onDestinationSelected: (i) =>
-            cangkang.goBranch(i, initialLocation: i == cangkang.currentIndex),
+        selectedIndex: cabang.indexOf(cangkang.currentIndex),
+        onDestinationSelected: (i) => cangkang.goBranch(
+          cabang[i],
+          initialLocation: cabang[i] == cangkang.currentIndex,
+        ),
         destinations: [
           const NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Beranda',
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long),
-            label: 'Tagihan',
-          ),
+          if (!staf)
+            const NavigationDestination(
+              icon: Icon(Icons.receipt_long_outlined),
+              selectedIcon: Icon(Icons.receipt_long),
+              label: 'Tagihan',
+            ),
           NavigationDestination(
             icon: LencanaJumlah(
               belumDibaca,

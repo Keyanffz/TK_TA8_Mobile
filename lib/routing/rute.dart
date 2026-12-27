@@ -32,22 +32,28 @@ abstract final class Rute {
     gantiPassword,
     lengkapiProfil,
   };
+
+  static bool _hanyaWali(String lokasi) =>
+      lokasi.startsWith(tagihan) ||
+      (lokasi.startsWith('$akun/') && lokasi != versi);
 }
 
 /// Halaman app untuk path web di notifikasi, atau null kalau halamannya hanya ada di web.
 String? ruteDariWeb(String path) {
-  final cocok = RegExp(r'^/dashboard/([a-z-]+)(?:/(\d+))?/?$')
+  final cocok = RegExp(r'^/(dashboard|mudarris)/([a-z-]+)(?:/(\d+))?/?$')
       .firstMatch(path.split('?').first);
-  final id = int.tryParse(cocok?[2] ?? '');
-  return switch ((cocok?[1], id)) {
-    ('tagihan', null) => Rute.tagihan,
-    ('tagihan', final id?) => Rute.detailTagihan(id),
-    ('pembayaran', _) => Rute.riwayatPembayaran,
+  final id = int.tryParse(cocok?[3] ?? '');
+  return switch ((cocok?[2], id)) {
     ('pengumuman', null) => Rute.semuaPengumuman,
     ('pengumuman', final id?) => Rute.detailPengumuman(id),
     ('kegiatan', null) => Rute.semuaKegiatan,
     ('kegiatan', final id?) => Rute.detailKegiatan(id),
     ('agenda', _) => Rute.semuaAgenda,
+    // Halaman guru dan Kepala Sekolah yang lain masih hanya ada di web.
+    _ when cocok?[1] == 'mudarris' => null,
+    ('tagihan', null) => Rute.tagihan,
+    ('tagihan', final id?) => Rute.detailTagihan(id),
+    ('pembayaran', _) => Rute.riwayatPembayaran,
     ('anak', null) => Rute.akun,
     ('anak', final id?) => Rute.dataAnak(id),
     ('profil', _) => Rute.akun,
@@ -56,16 +62,20 @@ String? ruteDariWeb(String path) {
 }
 
 /// Halaman yang boleh dibuka untuk keadaan sesi sekarang, atau null kalau [lokasi] sudah benar.
-/// Urutan wajib wali: masuk, ganti password awal, lengkapi profil, baru halaman lain.
+/// Urutan wajib wali: masuk, ganti password awal, lengkapi profil, baru halaman lain. Guru dan Kepala Sekolah langsung ke beranda.
 String? arahkan(AsyncValue<Sesi> sesi, String lokasi) {
   final tujuan = switch (sesi.value) {
     null => Rute.pembuka,
     BelumMasuk() => Rute.masuk,
-    SudahMasuk(:final pengguna) when pengguna.wajibGantiPassword =>
+    StafMasuk() =>
+      Rute._sebelumBeranda.contains(lokasi) || Rute._hanyaWali(lokasi)
+          ? Rute.beranda
+          : lokasi,
+    WaliMasuk(:final pengguna) when pengguna.wajibGantiPassword =>
       Rute.gantiPassword,
-    SudahMasuk(:final pengguna) when !pengguna.profilLengkap =>
+    WaliMasuk(:final pengguna) when !pengguna.profilLengkap =>
       Rute.lengkapiProfil,
-    SudahMasuk() =>
+    WaliMasuk() =>
       Rute._sebelumBeranda.contains(lokasi) ? Rute.beranda : lokasi,
   };
   return tujuan == lokasi ? null : tujuan;

@@ -11,3 +11,9 @@ const alamatWeb = String.fromEnvironment(
   'WEB_URL',
   defaultValue: 'http://localhost:3000',
 );
+
+/// Client ID web untuk login Google, sama dengan yang dipakai web dan `GOOGLE_CLIENT_ID` di backend. Bukan rahasia.
+const idKlienGoogle = String.fromEnvironment(
+  'GOOGLE_CLIENT_ID',
+  defaultValue: '121745583027-nqbhn4vjpqd4b2bff9tcj2oql3hjigus.apps.googleusercontent.com',
+);

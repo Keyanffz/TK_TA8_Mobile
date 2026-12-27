@@ -12,7 +12,7 @@ class LengkapiProfilScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sesi = ref.watch(sesiProvider).value;
-    if (sesi is! SudahMasuk) return const SizedBox.shrink();
+    if (sesi is! WaliMasuk) return const SizedBox.shrink();
     return KerangkaLembar(
       langkah: 'Langkah terakhir',
       judul: 'Lengkapi profil Anda',

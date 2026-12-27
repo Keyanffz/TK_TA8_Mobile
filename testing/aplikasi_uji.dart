@@ -1,3 +1,4 @@
+import 'package:app/data/services/akun_google.dart';
 import 'package:app/data/services/galat_api.dart';
 import 'package:app/data/services/klien_api.dart';
 import 'package:app/data/services/pembuka_berkas.dart';
@@ -23,6 +24,7 @@ Widget aplikasiUji(
   PembukaBerkas? pembuka,
   PembukaTautan tautan = const PembukaTautan(),
   PushPalsu? push,
+  Future<String?> Function()? google,
 }) => ProviderScope(
   retry: jedaCobaUlang,
   overrides: [
@@ -34,6 +36,9 @@ Widget aplikasiUji(
     penyimpananProvider.overrideWithValue(simpanan),
     pembukaBerkasProvider.overrideWithValue(pembuka ?? PembukaPalsu()),
     pembukaTautanProvider.overrideWithValue(tautan),
+    akunGoogleProvider.overrideWithValue(
+      AkunGoogle(google ?? () async => 'id-token-google'),
+    ),
     versiTerpasangProvider.overrideWithValue(
       const VersiApp(nama: '1.0.0', kode: 1),
     ),

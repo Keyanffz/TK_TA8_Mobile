@@ -16,12 +16,15 @@ class _TombolKeluarState extends ConsumerState<TombolKeluar> {
   bool _keluar = false;
 
   Future<void> _konfirmasi() async {
+    final staf = ref.read(sesiProvider).value is StafMasuk;
     final yakin = await showDialog<bool>(
       context: context,
       builder: (konteks) => AlertDialog(
         title: const Text('Keluar dari akun ini?'),
-        content: const Text(
-          'Untuk masuk lagi, Anda perlu NIS anak dan password.',
+        content: Text(
+          staf
+              ? 'Untuk masuk lagi, pakai akun yang sama seperti tadi.'
+              : 'Untuk masuk lagi, Anda perlu NIS anak dan password.',
         ),
         actions: [
           TextButton(

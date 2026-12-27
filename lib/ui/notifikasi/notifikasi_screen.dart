@@ -11,6 +11,7 @@ import '../core/daftar_bertahap.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
+import '../sesi/sesi_view_model.dart';
 import 'notifikasi_view_model.dart';
 import 'push_view_model.dart';
 import 'tawaran_push.dart';
@@ -52,7 +53,9 @@ class NotifikasiScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Belum ada notifikasi. Kabar tagihan, pembayaran, dan pengumuman akan muncul di sini.',
+                  ref.watch(sesiProvider).value is StafMasuk
+                      ? 'Belum ada notifikasi. Kabar absensi dan pengumuman akan muncul di sini.'
+                      : 'Belum ada notifikasi. Kabar tagihan, pembayaran, dan pengumuman akan muncul di sini.',
                   style: huruf.bodyLarge,
                 ),
               ),

@@ -11,7 +11,9 @@ import '../core/form/pesan_galat.dart';
 import '../core/form/tombol_kirim.dart';
 import '../core/kerangka_lembar.dart';
 import '../core/tema/tema.dart';
+import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
+import 'tombol_google.dart';
 
 final masukFormProvider =
     NotifierProvider.autoDispose<FormViewModel, KeadaanForm>(FormViewModel.new);
@@ -25,32 +27,51 @@ class MasukScreen extends ConsumerStatefulWidget {
 
 class _MasukScreenState extends ConsumerState<MasukScreen> {
   final _form = GlobalKey<FormState>();
-  final _nis = TextEditingController();
+  final _nama = TextEditingController();
   final _password = TextEditingController();
+
+  /// Cara yang terakhir dicoba, supaya pesan dan tombolnya cocok.
+  bool _lewatGoogle = false;
 
   @override
   void dispose() {
-    _nis.dispose();
+    _nama.dispose();
     _password.dispose();
     super.dispose();
   }
 
   void _kirim() {
     if (!periksaForm(_form)) return;
-    final nis = AturanIsian.rapikanNis(_nis.text);
+    final nama = _denganEmail
+        ? _nama.text.trim()
+        : AturanIsian.rapikanNis(_nama.text);
+    setState(() => _lewatGoogle = false);
     ref.read(masukFormProvider.notifier).kirim(() async {
       await ref
           .read(sesiProvider.notifier)
-          .masuk(nis: nis, password: _password.text);
+          .masuk(nama: nama, password: _password.text);
       TextInput.finishAutofillContext();
     });
   }
 
-  static String? _pesan(GalatApi? galat) => switch (galat?.kode) {
-    null => null,
-    KodeGalat.isianSalah => 'NIS anak atau password salah. Lupa password? Minta Kepala Sekolah mengembalikannya ke password awal.',
-    _ => galat!.pesan,
-  };
+  void _kirimGoogle() {
+    setState(() => _lewatGoogle = true);
+    ref
+        .read(masukFormProvider.notifier)
+        .kirim(ref.read(sesiProvider.notifier).masukGoogle);
+  }
+
+  bool get _denganEmail => _nama.text.contains('@');
+
+  String? _pesan(KeadaanForm keadaan) {
+    final galat = keadaan.galat;
+    if (galat == null) return null;
+    if (_lewatGoogle) return keadaan.pesanIsian('credential') ?? galat.pesan;
+    if (galat.kode != KodeGalat.isianSalah) return galat.pesan;
+    return _denganEmail
+        ? 'Email atau password salah. Kalau Anda guru, masuk dengan Google.'
+        : 'NIS anak atau password salah. Lupa password? Minta Kepala Sekolah mengembalikannya ke password awal.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +81,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
 
     return KerangkaLembar(
       denganMerek: true,
-      judul: 'Masuk sebagai Wali Murid',
+      judul: 'Masuk ke akun Anda',
       keterangan: 'NIS anak dan password awal ada di kartu akun dari sekolah.',
       isi: Form(
         key: _form,
@@ -72,15 +93,17 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                 PesanGalat(sesi is BelumMasuk ? sesi.pesan : null),
               TextFormField(
                 style: hurufKode,
-                controller: _nis,
+                controller: _nama,
                 autocorrect: false,
+                // Jangan digabung dengan keyboard email: jenis isiannya jadi keliru di Android dan ketikan hilang.
                 enableSuggestions: false,
-                textCapitalization: TextCapitalization.characters,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.username],
                 onChanged: (_) => hapusGalat(),
-                validator: AturanIsian.wajib('NIS anak'),
-                decoration: const InputDecoration(labelText: 'NIS anak'),
+                validator: AturanIsian.wajib('NIS anak atau email'),
+                decoration: const InputDecoration(
+                  labelText: 'NIS anak atau email',
+                ),
               ),
               const SizedBox(height: 16),
               KolomPassword(
@@ -93,14 +116,30 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
                 saatSelesai: _kirim,
               ),
               const SizedBox(height: 20),
-              PesanGalat(_pesan(keadaan.galat)),
+              PesanGalat(_pesan(keadaan)),
               TombolKirim(
                 label: 'Masuk',
                 labelMengirim: 'Memeriksa...',
-                mengirim: keadaan.mengirim,
-                bolehLagiPada: keadaan.bolehLagiPada,
+                mengirim: keadaan.mengirim && !_lewatGoogle,
+                bolehLagiPada: _lewatGoogle ? null : keadaan.bolehLagiPada,
                 saatDitekan: _kirim,
               ),
+              // Yang sedang mengetik tidak memakai Google, dan ruang di atas keyboard sempit.
+              if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    'atau',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: Warna.teksRedup),
+                  ),
+                ),
+                TombolGoogle(
+                  memeriksa: keadaan.mengirim && _lewatGoogle,
+                  saatDitekan: _kirimGoogle,
+                ),
+              ],
             ],
           ),
         ),

@@ -68,7 +68,7 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
         hubungan: _hubungan!,
       );
       final sekarang = ref.read(sesiProvider).value;
-      if (sekarang is SudahMasuk) {
+      if (sekarang is WaliMasuk) {
         papan.showSnackBar(
           SnackBar(
             content: Text(

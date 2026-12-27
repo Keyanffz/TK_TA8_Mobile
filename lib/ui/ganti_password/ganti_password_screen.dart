@@ -13,7 +13,7 @@ class GantiPasswordScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sesi = ref.watch(sesiProvider).value;
-    if (sesi is! SudahMasuk) return const SizedBox.shrink();
+    if (sesi is! WaliMasuk) return const SizedBox.shrink();
     return KerangkaLembar(
       langkah: sesi.pengguna.profilLengkap ? null : 'Langkah 1 dari 2',
       judul: 'Ganti password awal',
