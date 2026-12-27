@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -96,6 +98,7 @@ class _Merek extends StatelessWidget {
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
     final keterangan = this.keterangan;
+    final lebar = MediaQuery.sizeOf(context).width - 40;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -121,9 +124,12 @@ class _Merek extends StatelessWidget {
         ),
         if (keterangan != null) ...[
           const SizedBox(height: 8),
-          ConstrainedBox(
-            // Supaya dua barisnya seimbang, bukan satu kata sendirian di bawah.
-            constraints: const BoxConstraints(maxWidth: 280),
+          Padding(
+            // Selebar 280 supaya dua barisnya seimbang, bukan satu kata sendirian di bawah. Bukan ConstrainedBox,
+            // karena tinggi teksnya lalu dihitung dari lebar penuh dan halaman meluber di layar pendek.
+            padding: EdgeInsets.symmetric(
+              horizontal: math.max(0, (lebar - 280) / 2),
+            ),
             child: Text(
               keterangan,
               textAlign: TextAlign.center,
