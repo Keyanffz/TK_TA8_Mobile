@@ -50,7 +50,7 @@ class DetailPengumumanScreen extends ConsumerWidget {
           Text(p.judul, style: huruf.headlineMedium),
           const SizedBox(height: 4),
           Text(
-            '${formatTanggal(p.terbit)}, dari ${p.penulis}',
+            '${p.tanggalTerbit}, dari ${p.penulis}',
             style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
           ),
           const SizedBox(height: 16),

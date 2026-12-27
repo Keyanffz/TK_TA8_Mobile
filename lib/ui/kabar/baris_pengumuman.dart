@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/pengumuman.dart';
-import '../../utils/format.dart';
 import '../core/tema/warna.dart';
 
 /// Satu pengumuman di dalam `Grup`.
@@ -54,7 +53,7 @@ class BarisPengumuman extends StatelessWidget {
                 children: [
                   Text(
                     [
-                      formatTanggal(p.terbit),
+                      p.tanggalTerbit,
                       if (p.lampiran != null) 'ada lampiran',
                     ].join(', '),
                     style: redup,

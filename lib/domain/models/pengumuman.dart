@@ -36,6 +36,7 @@ class Pengumuman {
 
   factory Pengumuman.fromJson(Map<String, dynamic> json) {
     final lampiran = json['lampiran'] as Map<String, dynamic>?;
+    final terbit = json['published_at'] as String?;
     return Pengumuman(
       id: json['id'] as int,
       judul: json['judul'] as String,
@@ -50,8 +51,7 @@ class Pengumuman {
             ),
       disematkan: json['is_pinned'] as bool,
       penulis: (json['penulis'] as Map<String, dynamic>)['nama'] as String,
-      // Wali hanya menerima yang sudah terbit.
-      terbit: waktuSekolah(json['published_at'] as String),
+      terbit: terbit == null ? null : waktuSekolah(terbit),
       diubah: json['updated_at'] as String,
     );
   }
@@ -64,8 +64,13 @@ class Pengumuman {
   final Lampiran? lampiran;
   final bool disematkan;
   final String penulis;
-  final DateTime terbit;
+
+  /// Null untuk draf. Hanya guru yang menulisnya yang menerima draf itu.
+  final DateTime? terbit;
   final String diubah;
+
+  String get tanggalTerbit =>
+      terbit == null ? 'Belum terbit' : formatTanggal(terbit!);
 
   String get cuplikan => teksDariHtml(isi);
 
