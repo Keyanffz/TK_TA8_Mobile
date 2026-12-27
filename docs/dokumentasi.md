@@ -2,6 +2,41 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Ajakan ke web dibuang
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/staf/beranda_kepala_sekolah_screen.dart` | ubah | tombol "Kerjakan di Web" dibuang, tinggal jumlahnya |
+| `lib/ui/kabar/kabar_screen.dart`, `lib/data/services/akun_google.dart` | ubah | kalimat yang menyuruh ke web dibuang |
+| `test/ui/staf_test.dart` | ubah | beranda Kepala Sekolah tidak menyebut web |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | aturannya |
+
+## 2026-12-28: Fase 6, guru dan Kepala Sekolah masuk ke app
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/masuk/masuk_screen.dart` | ubah | satu halaman masuk: NIS anak atau email, password, dan Google |
+| `lib/ui/masuk/tombol_google.dart`, `assets/gambar/google.png` | baru | tombol dan logo dari pedoman merek Google |
+| `lib/data/services/akun_google.dart` | baru | meminta ID token ke Google |
+| `lib/ui/staf/`, `lib/domain/models/beranda_guru.dart`, `beranda_kepala_sekolah.dart` | baru | beranda guru, beranda Kepala Sekolah, dan halaman akunnya |
+| `lib/ui/beranda/bagian_kabar.dart`, `lib/ui/akun/baris_versi.dart` | baru | dipisah dari halaman wali supaya dipakai semua peran |
+| `lib/domain/models/pengguna.dart`, `lib/data/repositories/auth_repository.dart`, `beranda_repository.dart`, `lib/ui/sesi/` | ubah | sesi wali dan staf, `SudahMasuk` jadi `WaliMasuk`, login staf |
+| `lib/routing/rute.dart`, `lib/ui/menu/menu_utama.dart` | ubah | menu tanpa Tagihan untuk staf, tautan notifikasi `/mudarris` |
+| `lib/domain/models/pengumuman.dart`, `lib/ui/kabar/`, `lib/ui/notifikasi/` | ubah | pengumuman draf, teks kosong untuk staf, push belum untuk staf |
+| `lib/ui/core/kerangka_lembar.dart` | ubah | tinggi keterangan dihitung benar supaya tidak meluber di layar pendek |
+| `lib/config/konfigurasi.dart`, `pubspec.yaml` | ubah | client ID Google, paket `google_sign_in` |
+| `android/app/src/main/AndroidManifest.xml` | ubah | izin sidik jari bawaan paket Google dibuang |
+| `test/ui/staf_test.dart`, `test/data/services/akun_google_test.dart` | baru | login dan halaman staf, pesan galat Google |
+| `test/routing/rute_test.dart`, `test/ui/letak_masuk_test.dart`, `test/ui/alur_masuk_test.dart`, `testing/` | ubah | rute staf, letak tombol Google, jenis keyboard isian NIS, akun Google tiruan |
+
+## 2026-12-28: Rencana app guru
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `docs/prd/aplikasi-mobile-v2-guru.md` | baru | cakupan, fase 6 sampai 9, dan keputusan yang menunggu Key |
+| `docs/google.md` | baru | langkah mendaftarkan app Android untuk login Google |
+| `docs/prd/aplikasi-mobile-v1.md`, `AGENTS.md` | ubah | menunjuk ke rencana baru |
+
 ## 2026-12-28: Halaman Versi Aplikasi dan tombol update, versi 1.0.2
 
 | File | Jenis | Ringkasan |

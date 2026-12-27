@@ -16,7 +16,7 @@ App Android untuk wali murid, memakai API Laravel yang sudah jalan. Yang tidak b
 | v2 | guru dan Kepala Sekolah: login Google, absen dengan lokasi dan swafoto, absensi murid, unggah foto kegiatan |
 | tetap di web | PPDB, isian lengkap formulir data anak, pencatatan keuangan, rapor, import, CMS, pengaturan |
 
-Yang tetap di web dibuka lewat tautan dari app. Pekerjaan itu berupa formulir panjang atau tabel lebar yang jarang dibuka dari HP.
+Semula yang tetap di web dibuka lewat tautan dari app; sejak 2026-12-28 app tidak lagi mengajak ke web (lihat `aplikasi-mobile-v2-guru.md`). Pekerjaan itu berupa formulir panjang atau tabel lebar yang jarang dibuka dari HP.
 
 iPhone tidak masuk v1 karena build iOS butuh macOS. Wali pengguna iPhone tetap memakai web.
 
@@ -103,7 +103,7 @@ Tiap fase berhenti di akhir dan menunggu konfirmasi Key.
 
 ### Fase 6: v2 guru
 
-- Direncanakan ulang setelah v1 dipakai.
+- Rencananya di `docs/prd/aplikasi-mobile-v2-guru.md`.
 
 ## Aturan tiap halaman
 

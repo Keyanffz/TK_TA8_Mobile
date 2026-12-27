@@ -1,6 +1,6 @@
 # TK_TA8_Mobile
 
-Aplikasi Android untuk wali murid TK Tarbiyatul Athfal 8. Klien dari API di repo `TK_TA8_BE`.
+Aplikasi Android untuk wali murid dan guru TK Tarbiyatul Athfal 8. Klien dari API di repo `TK_TA8_BE`.
 
 Butuh Flutter 3.50.4, Android SDK 36, JDK 21, dan `android/app/google-services.json` (tidak ada di git, lihat `docs/firebase.md`).
 

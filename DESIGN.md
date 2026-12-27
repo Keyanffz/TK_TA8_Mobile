@@ -40,8 +40,9 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Halaman sebelum beranda memakai `KerangkaLembar`: lembar krem setinggi isinya menempel di bawah layar, blok hijau mengisi sisanya. Jangan menyisakan ruang krem kosong di bawah tombol.
 - Saat keyboard muncul, lembar naik tepat di atasnya dan logo mengecil. Kalau layar tidak cukup, yang terpotong logonya, bukan isiannya.
 - Pembuka dan masuk memakai `denganMerek`: logo, nama sekolah, dan judul satu kelompok di tengah blok hijau. Halaman langkah berjudul rata kiri tepat di atas lembar.
-- Lembar di halaman masuk hanya berisi NIS, password, dan tombol. Petunjuk lupa password muncul bersama galatnya.
+- Satu halaman masuk untuk semua orang: NIS anak atau email, password, tombol Masuk, lalu tombol Google. Jangan menanyakan peran; akunnya yang menentukan (permintaan Key 2026-12-28). Tombol Google hilang selama keyboard terbuka, supaya Masuk tetap tepat di atasnya.
 - Halaman di dalam menu memakai `Halaman`: judul di blok hijau yang diam, isi bergulir di bawahnya. Semua kartu berada di bawah blok hijau dan tidak menumpang di tepinya (permintaan Key 2026-12-25). Kartu terpenting (`KartuUtama`) paling atas, satu per halaman. Halaman utama tab berjudul 28, halaman turunan berjudul 20 dengan tombol kembali. Beranda memakai sapaan 16 di atas nama 20, karena berbagi baris dengan tombol anak.
+- Tab yang halamannya belum ada tidak ditampilkan. Guru dan Kepala Sekolah sekarang punya tiga tab, wali empat.
 - Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir. Kalau huruf HP dibesarkan, tombolnya turun ke bawah judul.
 - Bagian yang sejajar (Kegiatan, Pengumuman, Agenda) dipilih lewat pil putih di blok hijau, di parameter `bawah`.
 - Halaman yang hanya berisi daftar tidak memakai kartu utama.
@@ -76,6 +77,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 - Galat menyebut sebab dan langkahnya. Pesan dari backend ditampilkan apa adanya.
 - Info dari sekolah, alasan pembatalan, dan nama tagihan ditampilkan persis seperti ditulis sekolah.
 - Label tombol berupa tindakan dengan huruf besar tiap kata: "Coba Lagi".
+- Jangan menyuruh pengguna pindah ke web, baik lewat tombol maupun kalimat (permintaan Key 2026-12-28). Yang belum bisa dikerjakan di app tidak ditawarkan; tampilkan datanya saja. Satu sisa: "Lengkapi di Web" di Data Anak, sampai formulirnya ada di app (Fase 7b).
 - Versi baru app disebut "update" (permintaan Key 2026-12-28), kata yang sama dengan Play Store.
 - Izin Android diminta setelah app menjelaskan gunanya, dan selalu bisa ditunda. Yang ditunda tidak ditanyakan lagi, cukup ditawarkan di halaman terkait.
 
@@ -86,6 +88,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `KerangkaLembar` | `lib/ui/core/kerangka_lembar.dart` | halaman tanpa menu: pembuka, masuk, ganti password, lengkapi profil | halaman di dalam menu utama |
 | `KolomPassword` | `lib/ui/core/form/kolom_password.dart` | semua isian password, dengan tombol tampilkan | isian lain (pakai `TextFormField`) |
 | `TombolKirim` | `lib/ui/core/form/tombol_kirim.dart` | mengirim form, menghitung mundur setelah 429 | tombol yang tidak memanggil backend |
+| `TombolGoogle` | `lib/ui/masuk/tombol_google.dart` | halaman masuk | tombol lain |
 | `PesanGalat` | `lib/ui/core/form/pesan_galat.dart` | galat form dan sebab sesi berakhir | galat satu isian (pakai `forceErrorText`) |
 | `Halaman` | `lib/ui/core/halaman.dart` | semua halaman di dalam menu bawah | halaman sebelum beranda (pakai `KerangkaLembar`) |
 | `IsiDariBackend` | `lib/ui/core/halaman.dart` | isi `Halaman` dari provider: memuat, galat, tarik untuk memuat ulang | data yang tidak berasal dari backend |
@@ -101,6 +104,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan dan pembayaran dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
 | `TitikPenanda` | `lib/ui/core/titik_penanda.dart` | satu hal yang menunggu wali: di ikon tab dan di baris menu yang harus ditekan | jumlah (pakai `LencanaJumlah`), hiasan |
+| `bagianKabar`, `BarisBelumDibaca` | `lib/ui/beranda/bagian_kabar.dart` | bagian bawah beranda semua peran: notifikasi, kegiatan, pengumuman, agenda | halaman selain beranda |
 | `Lonceng`, `LencanaJumlah` | `lib/ui/notifikasi/lonceng.dart` | jumlah notifikasi yang belum dibaca | angka lain |
 | `tawarkanPush`, `KotakPushMati` | `lib/ui/notifikasi/tawaran_push.dart` | menawarkan izin notifikasi: dialog sekali setelah masuk, lalu kotak di halaman Notifikasi | izin lain |
 | `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |
@@ -111,6 +115,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 
 - Pakai komponen yang sudah ada sebelum membuat baru.
 - Target sentuh minimal 48 dp.
+- Tombol Google mengikuti pedoman mereknya: latar putih, logo berwarna asli, kalimat "Masuk dengan Google". Jangan diwarnai hijau atau diganti kalimatnya.
 - Tanpa emoji, gradien, dan ikon di setiap judul.
 - Tanpa bintang atau ornamen lain dari web, dan tanpa "Assalamu'alaikum". Sapaan cukup "Halo, <nama>".
 - Di dalam `KerangkaLembar` jangan memakai `ListTile`: tingginya salah dihitung saat teks membungkus, dan halaman jadi meluber.

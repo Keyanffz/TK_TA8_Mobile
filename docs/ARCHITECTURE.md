@@ -19,11 +19,20 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 
 ## Sesi dan penjaga halaman
 
-- `sesiProvider` (`lib/ui/sesi/`) satu-satunya sumber keadaan masuk: `BelumMasuk` atau `SudahMasuk`. Saat app dibuka, token dibaca dari `Penyimpanan` lalu diperiksa ke `GET /auth/me`.
+- `sesiProvider` (`lib/ui/sesi/`) satu-satunya sumber keadaan masuk: `BelumMasuk`, `WaliMasuk`, atau `StafMasuk` (guru dan Kepala Sekolah). Perannya dari `role` di balasan backend (`Akun.fromJson`). Saat app dibuka, token dibaca dari `Penyimpanan` lalu diperiksa ke `GET /auth/me`.
 - `arahkan()` di `lib/routing/rute.dart` menentukan halaman yang boleh dibuka, dengan urutan wajib dari backend: masuk, ganti password awal, lengkapi profil, beranda. Halaman tidak berpindah sendiri; cukup ubah sesi.
+- Halaman masuknya satu. `AuthRepository.masuk` mengirim isian yang berisi @ ke `/auth/staff/login`, selain itu ke `/auth/wali/login`. Tombol Google meminta ID token lewat `AkunGoogle`, lalu backend memeriksanya di `/auth/staff/google`.
+- `arahkan()` juga menahan guru dan Kepala Sekolah dari halaman yang hanya untuk wali.
 - 401 dan `ACCOUNT_INACTIVE` dari endpoint mana pun mengeluarkan wali lewat `KlienApi.penolakanSesi`. Galat jaringan tidak pernah menghapus token.
 - Keluar selalu menghapus token di HP, walau server tidak terjangkau. Dalam keadaan itu token di server mati sendiri 30 hari sejak login.
 - Token dan id anak terpilih disimpan `flutter_secure_storage`, terenkripsi dengan Android Keystore.
+
+## Halaman per peran
+
+- Semua peran memakai cabang menu yang sama; `MenuUtama` menyembunyikan Tagihan dari staf. `BerandaScreen` dan `AkunScreen` menyerahkan ke versi stafnya di `lib/ui/staf/`.
+- Kabar, notifikasi, dan versi aplikasi dipakai semua peran. Backend yang membatasi isinya per akun.
+- Staf menerima pengumumannya sendiri yang masih draf, jadi `Pengumuman.terbit` bisa null.
+- Push belum untuk staf: `PushViewModel` tidak mendaftarkan HP-nya, karena `PUT /wali/perangkat` menolak mereka.
 
 ## Menu dan data per anak
 
@@ -41,7 +50,7 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 
 - `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Path yang halamannya hanya ada di web (misalnya PPDB) tidak membuka apa pun, hanya ditandai dibaca.
 - Tautan di pengumuman dibuka `PembukaTautan`, hanya untuk `https`, `http`, `mailto`, dan `tel`.
-- Isian lengkap data anak tetap di web. App membuka `WEB_URL/dashboard/anak/{id}` di browser, dan wali masuk lagi di sana.
+- Isian lengkap data anak masih di web sampai Fase 7b. App membuka `WEB_URL/dashboard/anak/{id}` di browser, dan wali masuk lagi di sana.
 
 ## Push
 

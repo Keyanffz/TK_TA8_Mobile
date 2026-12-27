@@ -1,6 +1,6 @@
 # TK_TA8_Mobile
 
-App Android untuk wali murid TK Tarbiyatul Athfal 8, dibuat dengan Flutter. Data dan aturan bisnis ada di repo `TK_TA8_BE` (Laravel); app ini hanya klien API-nya. Pembaca laporan: Key, dalam Bahasa Indonesia.
+App Android untuk wali murid dan guru TK Tarbiyatul Athfal 8, dibuat dengan Flutter. Data dan aturan bisnis ada di repo `TK_TA8_BE` (Laravel); app ini hanya klien API-nya. Pembaca laporan: Key, dalam Bahasa Indonesia.
 
 ## Perintah
 
@@ -28,7 +28,7 @@ Tanya dulu: menambah paket, mengubah alur login atau penyimpanan token, meminta 
 
 Jangan: commit atau push tanpa diminta, membaca `.env`, `key.properties`, atau file keystore, memakai API production untuk uji, menaikkan AGP ke 10 (belum didukung Flutter 3.50).
 
-Kerjakan satu fase dari `docs/prd/aplikasi-mobile-v1.md`, lalu berhenti dan tunggu konfirmasi.
+Kerjakan satu fase dari PRD yang sedang berjalan, lalu berhenti dan tunggu konfirmasi.
 
 ## Aturan desain
 
@@ -40,7 +40,7 @@ Kerjakan satu fase dari `docs/prd/aplikasi-mobile-v1.md`, lalu berhenti dan tung
 
 - `DESIGN.md`: wajib dibaca sebelum pekerjaan UI. `DESIGN-LOG.md`: dibaca hanya saat akan mengubah pola yang ada.
 - `docs/ARCHITECTURE.md`: peta app.
-- `docs/prd/aplikasi-mobile-v1.md`: cakupan, fase, dan keputusan yang menunggu.
+- `docs/prd/aplikasi-mobile-v1.md` (wali) dan `docs/prd/aplikasi-mobile-v2-guru.md` (guru): cakupan, fase, dan keputusan yang menunggu.
 - `docs/decisions/`: keputusan teknis.
 - Kontrak API: `PROMPT_BE_TK.md` bagian A7 dan `storage/api-docs/api.json` di repo `TK_TA8_BE`.
 - Setiap perubahan file (baru maupun lama) dicatat di `docs/dokumentasi.md`.

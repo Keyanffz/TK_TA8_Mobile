@@ -2,6 +2,18 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Tanpa ajakan ke web
+- Perubahan: tombol "Kerjakan di Web" di beranda Kepala Sekolah dibuang, begitu juga kalimat yang menyuruh ke web di Kabar guru dan di pesan login Google
+- Alasan: Key menilai tulisan seperti itu tidak bagus; app jadi terasa belum selesai
+- Dampak: beranda Kepala Sekolah hanya menampilkan jumlah yang menunggu. "Lengkapi di Web" di Data Anak masih ada sampai formulirnya dibuat di app (pilihan Key)
+- Status: aktif
+
+## 2026-12-28: Satu halaman masuk untuk semua peran
+- Perubahan: isian NIS menerima email, dan tombol Google ditambah di bawah tombol Masuk; guru dan Kepala Sekolah punya menu tiga tab dengan berandanya sendiri
+- Alasan: Key menilai dua percobaan sebelumnya aneh, yaitu tautan "Masuk sebagai Guru" di bawah form wali dan halaman pilihan peran di depan. Tiap akun memang hanya cocok dengan caranya sendiri, jadi peran tidak perlu ditanyakan
+- Dampak: halaman masuk, menu bawah, beranda dan akun staf
+- Status: aktif, dinilai Key sudah bagus
+
 ## 2026-12-28: Halaman Versi Aplikasi dan titik penanda
 - Perubahan: baris "Versi Aplikasi" di menu Akun membuka halaman berisi versi dan tombol update; titik merah di tab Akun dan di baris itu saat ada update; unduhannya menampilkan bilah kemajuan setebal bilah cicilan
 - Alasan: Key menilai versi dan tombol update yang langsung tampil di halaman Akun kurang rapi. Titiknya perlu karena update tidak terlihat dari luar halaman itu
