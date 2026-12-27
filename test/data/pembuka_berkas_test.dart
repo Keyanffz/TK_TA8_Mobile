@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:app/data/services/pembuka_berkas.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -17,6 +18,21 @@ void main() {
 
     expect(kwitansi.existsSync(), isFalse);
     expect(lain.existsSync(), isTrue);
+  });
+
+  test('APK yang ditolak pemeriksaan tanda tangan dibuang', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('pembaruan'),
+          (_) async => false,
+        );
+    final sementara = await Directory.systemTemp.createTemp('uji_berkas');
+    addTearDown(() => sementara.delete(recursive: true));
+    final apk = File('${sementara.path}/palsu.apk')..createSync();
+
+    expect(await const PembukaBerkas().pasang(apk), isFalse);
+    expect(apk.existsSync(), isFalse);
   });
 
   test('gagal membersihkan tidak melempar galat', () {

@@ -9,6 +9,7 @@ import '../core/kartu.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import '../sesi/tombol_keluar.dart';
+import 'versi_view_model.dart';
 
 class AkunScreen extends ConsumerWidget {
   const AkunScreen({super.key});
@@ -72,6 +73,11 @@ class AkunScreen extends ConsumerWidget {
             BarisTautan(
               judul: 'Ganti Password',
               saatDiketuk: () => context.go(Rute.password),
+            ),
+            BarisTautan(
+              judul: 'Versi Aplikasi',
+              penanda: ref.watch(adaUpdateProvider) ? 'Ada update' : null,
+              saatDiketuk: () => context.go(Rute.versi),
             ),
             const TombolKeluar(padding: EdgeInsets.all(16)),
           ]),

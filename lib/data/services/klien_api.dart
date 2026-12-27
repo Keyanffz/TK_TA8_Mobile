@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -77,7 +78,7 @@ class KlienApi {
     );
   }
 
-  /// Untuk alamat bertanda tangan dari backend. Tokennya tidak ikut dikirim karena alamatnya sudah cukup.
+  /// Untuk alamat bertanda tangan dari backend dan file di situs. Tokennya tidak ikut dikirim karena tidak dibutuhkan.
   Future<List<int>> unduhTautan(String url) async {
     final respons = await _minta(
       'GET',
@@ -86,6 +87,25 @@ class KlienApi {
       denganToken: false,
     );
     return respons.data as List<int>;
+  }
+
+  /// Langsung ke file, untuk yang terlalu besar ditampung di memori. Tokennya tidak ikut dikirim.
+  /// [FileSystemException] kalau filenya tidak bisa ditulis, misalnya penyimpanan HP penuh.
+  Future<void> unduhKeFile(
+    String url,
+    String tujuan, {
+    required void Function(int diterima) saatMaju,
+  }) async {
+    try {
+      await _dio.download(
+        url,
+        tujuan,
+        onReceiveProgress: (diterima, _) => saatMaju(diterima),
+      );
+    } on DioException catch (e) {
+      if (e.error case final FileSystemException sebab) throw sebab;
+      throw GalatApi.dariDio(e);
+    }
   }
 
   /// Untuk file yang butuh token, misalnya kwitansi PDF.

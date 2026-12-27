@@ -3,10 +3,14 @@ import 'dart:io';
 import 'package:app/data/services/pembuka_berkas.dart';
 
 class PembukaPalsu implements PembukaBerkas {
-  PembukaPalsu({this.buka = _berhasil});
+  PembukaPalsu({this.buka = _berhasil, this.apkAsli = true});
 
   final Future<bool> Function() buka;
   final List<String> dibuka = [];
+  final List<File> dipasang = [];
+
+  /// Jawaban pemeriksaan tanda tangan oleh Android.
+  bool apkAsli;
   int dibersihkan = 0;
 
   static Future<bool> _berhasil() async => true;
@@ -23,6 +27,12 @@ class PembukaPalsu implements PembukaBerkas {
   Future<bool> bukaPdf(String nama, List<int> isi) {
     dibuka.add(nama);
     return buka();
+  }
+
+  @override
+  Future<bool> pasang(File apk) async {
+    if (apkAsli) dipasang.add(apk);
+    return apkAsli;
   }
 
   @override

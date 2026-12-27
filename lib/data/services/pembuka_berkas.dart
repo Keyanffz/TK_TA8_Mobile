@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
@@ -10,6 +11,8 @@ final pembukaBerkasProvider = Provider<PembukaBerkas>(
 
 class PembukaBerkas {
   const PembukaBerkas({this.folderSementara = getTemporaryDirectory});
+
+  static const _saluran = MethodChannel('pembaruan');
 
   final Future<Directory> Function() folderSementara;
 
@@ -23,6 +26,26 @@ class PembukaBerkas {
       ResultType.noAppToOpen => false,
       _ => throw FileSystemException(hasil.message, berkas.path),
     };
+  }
+
+  /// Membuka layar pembaruan milik Android. False kalau APK itu bukan app ini, lalu filenya dibuang.
+  Future<bool> pasang(File apk) async {
+    final sama = await _saluran.invokeMethod<bool>(
+      'samaDenganAppIni',
+      apk.path,
+    );
+    if (sama != true) {
+      await apk.delete();
+      return false;
+    }
+    final hasil = await OpenFilex.open(
+      apk.path,
+      type: 'application/vnd.android.package-archive',
+    );
+    if (hasil.type != ResultType.done) {
+      throw FileSystemException(hasil.message, apk.path);
+    }
+    return true;
   }
 
   /// Berkas bernama [nama] di folder yang dihapus saat keluar. Belum tentu sudah ada.

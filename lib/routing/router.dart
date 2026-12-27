@@ -6,6 +6,7 @@ import '../ui/akun/akun_screen.dart';
 import '../ui/akun/data_anak_screen.dart';
 import '../ui/akun/profil_screen.dart';
 import '../ui/akun/tambah_anak_screen.dart';
+import '../ui/akun/versi_screen.dart';
 import '../ui/beranda/beranda_screen.dart';
 import '../ui/ganti_password/ganti_password_screen.dart';
 import '../ui/kabar/detail_kegiatan_screen.dart';
@@ -99,6 +100,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'password',
                     builder: (_, _) => const PasswordScreen(),
+                  ),
+                  GoRoute(
+                    path: 'versi',
+                    builder: (_, _) => const VersiScreen(),
                   ),
                   GoRoute(
                     path: 'tambah-anak',

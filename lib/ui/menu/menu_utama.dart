@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/push_hp.dart';
 import '../../routing/rute.dart';
+import '../akun/versi_view_model.dart';
 import '../beranda/beranda_view_model.dart';
+import '../core/titik_penanda.dart';
 import '../notifikasi/lonceng.dart';
 import '../notifikasi/notifikasi_view_model.dart';
 import '../notifikasi/push_view_model.dart';
@@ -38,7 +40,8 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(jumlahBelumDibacaProvider)
           ..invalidate(daftarTagihanProvider)
           ..invalidate(detailTagihanProvider)
-          ..invalidate(riwayatPembayaranProvider);
+          ..invalidate(riwayatPembayaranProvider)
+          ..invalidate(versiTerbaruProvider);
         ref.read(pushProvider.notifier).periksaLagi();
       },
     );
@@ -69,6 +72,7 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
   Widget build(BuildContext context) {
     final cangkang = widget.cangkang;
     final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
+    final artiTitik = ref.watch(adaUpdateProvider) ? 'Ada update' : null;
     return Scaffold(
       body: cangkang,
       bottomNavigationBar: NavigationBar(
@@ -97,9 +101,15 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
             ),
             label: 'Kabar',
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+          NavigationDestination(
+            icon: TitikPenanda(
+              artiTitik,
+              child: const Icon(Icons.person_outline),
+            ),
+            selectedIcon: TitikPenanda(
+              artiTitik,
+              child: const Icon(Icons.person),
+            ),
             label: 'Akun',
           ),
         ],

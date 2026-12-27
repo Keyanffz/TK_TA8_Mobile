@@ -4,7 +4,9 @@ import 'package:app/data/services/pembuka_berkas.dart';
 import 'package:app/data/services/pembuka_tautan.dart';
 import 'package:app/data/services/penyimpanan.dart';
 import 'package:app/data/services/push_hp.dart';
+import 'package:app/domain/models/versi_app.dart';
 import 'package:app/main.dart';
+import 'package:app/ui/akun/versi_view_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +34,9 @@ Widget aplikasiUji(
     penyimpananProvider.overrideWithValue(simpanan),
     pembukaBerkasProvider.overrideWithValue(pembuka ?? PembukaPalsu()),
     pembukaTautanProvider.overrideWithValue(tautan),
+    versiTerpasangProvider.overrideWithValue(
+      const VersiApp(nama: '1.0.0', kode: 1),
+    ),
     pushHpProvider.overrideWithValue(
       push ?? PushPalsu(keadaan: IzinPush.tidakTersedia),
     ),

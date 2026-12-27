@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'tema/warna.dart';
+import 'titik_penanda.dart';
 
 /// Baris di dalam `Grup` yang membuka halaman lain.
 class BarisTautan extends StatelessWidget {
@@ -9,11 +10,15 @@ class BarisTautan extends StatelessWidget {
     required this.saatDiketuk,
     this.kiri,
     this.keterangan,
+    this.penanda,
     super.key,
   });
 
   final String judul;
   final String? keterangan;
+
+  /// Arti titik merah di kanan baris. Tanpa titik kalau null.
+  final String? penanda;
   final Widget? kiri;
   final VoidCallback saatDiketuk;
 
@@ -52,6 +57,10 @@ class BarisTautan extends StatelessWidget {
                   ],
                 ),
               ),
+              if (penanda != null) ...[
+                TitikPenanda(penanda),
+                const SizedBox(width: 8),
+              ],
               const Icon(Icons.chevron_right_rounded, color: Warna.hijauTua),
             ],
           ),

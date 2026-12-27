@@ -18,6 +18,7 @@ abstract final class Rute {
   static const akun = '/akun';
   static const profil = '/akun/profil';
   static const password = '/akun/password';
+  static const versi = '/akun/versi';
   static const tambahAnak = '/akun/tambah-anak';
 
   static String detailTagihan(int id) => '/tagihan/$id';
