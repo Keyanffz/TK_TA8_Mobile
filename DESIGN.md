@@ -6,7 +6,7 @@ description: Hijau logo sekolah yang berani, hangat seperti buku cerita, tetap j
 # DESIGN: TK_TA8_Mobile
 
 Sumber kebenaran: `lib/ui/core/tema/` dan `lib/ui/core/`.
-Terakhir diverifikasi: 2026-12-25. Riwayat perubahan pola: DESIGN-LOG.md.
+Terakhir diverifikasi: 2026-12-28. Riwayat perubahan pola: DESIGN-LOG.md.
 
 ## Overview
 
@@ -45,6 +45,7 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir. Kalau huruf HP dibesarkan, tombolnya turun ke bawah judul.
 - Bagian yang sejajar (Kegiatan, Pengumuman, Agenda) dipilih lewat pil putih di blok hijau, di parameter `bawah`.
 - Halaman yang hanya berisi daftar tidak memakai kartu utama.
+- Hal yang jarang dibuka punya baris sendiri di menu Akun dan halamannya sendiri, bukan kotak tambahan di bawah menu (permintaan Key 2026-12-28).
 - Jarak antarkotak 12, antarbagian 24, dari blok hijau ke isi 20. Jangan merapatkan kotak lebih dari 12; rincian dan menu yang barisnya pendek digabung jadi satu kotak bergaris.
 - Kotak yang isinya terpotong (pengumuman) diberi penanda "Lihat Detail", dan seluruh kotaknya bisa dipencet.
 - Tagihan tunggal lengkap di kartu utama dan tidak diulang di daftar. Di beranda, beberapa tagihan cukup jumlahnya, supaya info dari sekolah tidak terdorong ke luar layar.
@@ -75,6 +76,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 - Galat menyebut sebab dan langkahnya. Pesan dari backend ditampilkan apa adanya.
 - Info dari sekolah, alasan pembatalan, dan nama tagihan ditampilkan persis seperti ditulis sekolah.
 - Label tombol berupa tindakan dengan huruf besar tiap kata: "Coba Lagi".
+- Versi baru app disebut "update" (permintaan Key 2026-12-28), kata yang sama dengan Play Store.
 - Izin Android diminta setelah app menjelaskan gunanya, dan selalu bisa ditunda. Yang ditunda tidak ditanyakan lagi, cukup ditawarkan di halaman terkait.
 
 ## Components
@@ -98,6 +100,7 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `PetakTanggal` | `lib/ui/core/petak_tanggal.dart` | agenda dan riwayat, yang dicari berdasarkan tanggal | tanggal yang tahunnya tidak jelas dari sekitarnya |
 | `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan dan pembayaran dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
+| `TitikPenanda` | `lib/ui/core/titik_penanda.dart` | satu hal yang menunggu wali: di ikon tab dan di baris menu yang harus ditekan | jumlah (pakai `LencanaJumlah`), hiasan |
 | `Lonceng`, `LencanaJumlah` | `lib/ui/notifikasi/lonceng.dart` | jumlah notifikasi yang belum dibaca | angka lain |
 | `tawarkanPush`, `KotakPushMati` | `lib/ui/notifikasi/tawaran_push.dart` | menawarkan izin notifikasi: dialog sekali setelah masuk, lalu kotak di halaman Notifikasi | izin lain |
 | `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |

@@ -2,6 +2,12 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Halaman Versi Aplikasi dan titik penanda
+- Perubahan: baris "Versi Aplikasi" di menu Akun membuka halaman berisi versi dan tombol update; titik merah di tab Akun dan di baris itu saat ada update; unduhannya menampilkan bilah kemajuan setebal bilah cicilan
+- Alasan: Key menilai versi dan tombol update yang langsung tampil di halaman Akun kurang rapi. Titiknya perlu karena update tidak terlihat dari luar halaman itu
+- Dampak: halaman Akun, menu bawah, `BarisTautan`
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-25: Meminta izin notifikasi
 - Perubahan: dialog penjelasan sekali setelah masuk sebelum pertanyaan Android, lalu kotak di halaman Notifikasi; judul dialog sekarang Gabarito
 - Alasan: Android hanya mau bertanya dua kali, jadi wali perlu tahu gunanya dulu; pengingat di Beranda akan mendorong tagihan ke bawah
