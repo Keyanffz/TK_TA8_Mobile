@@ -19,3 +19,10 @@ cp "$APK" "$HASIL"
 ALAT=$(ls -d "${ANDROID_HOME:-$HOME/Android/Sdk}"/build-tools/* | sort -V | tail -1)
 "$ALAT/apksigner" verify --print-certs "$HASIL" | grep -E "certificate (DN|SHA-256)"
 echo "$HASIL ($(du -h "$HASIL" | cut -f1))"
+
+# Nama file di rilis GitHub harus tetap, karena alamatnya tertanam di web dan di app yang sudah terpasang.
+RILIS=build/rilis
+mkdir -p "$RILIS"
+cp "$HASIL" "$RILIS/tk-ta8.apk"
+printf '{"versi": "%s", "kode": %s, "ukuran": %s}\n' "${VERSI%+*}" "${VERSI#*+}" "$(stat -c %s "$HASIL")" > "$RILIS/versi.json"
+echo "Siap diterbitkan: $RILIS/tk-ta8.apk dan $RILIS/versi.json, lihat docs/rilis.md bagian 5."
