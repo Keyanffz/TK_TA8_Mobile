@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/models/beranda_guru.dart';
 import '../../domain/models/kelas.dart';
 import '../../utils/format.dart';
 import '../services/klien_api.dart';
@@ -8,11 +9,26 @@ final kelasRepositoryProvider = Provider<KelasRepository>(
   (ref) => KelasRepository(ref.watch(klienApiProvider)),
 );
 
-/// Murid dan absensi di kelas yang diampu guru.
+/// Kelas, murid, dan absensinya. Guru hanya mendapat kelas yang diampunya.
 class KelasRepository {
   const KelasRepository(this._klien);
 
   final KlienApi _klien;
+
+  /// Kelas di tahun ajaran yang sedang berjalan.
+  Future<List<KelasDiampu>> aktif() => _klien.get(
+    '/kelas',
+    (data) => [
+      for (final k in (data as List).cast<Map<String, dynamic>>())
+        if ((k['tahun_ajaran'] as Map<String, dynamic>)['is_aktif'] as bool)
+          (
+            id: k['id'] as int,
+            nama: k['nama'] as String,
+            jumlahMurid: k['jumlah_murid'] as int,
+          ),
+    ],
+    query: {'per_page': 100},
+  );
 
   Future<List<MuridKelas>> murid(int kelas) => _klien.get(
     '/kelas/$kelas',

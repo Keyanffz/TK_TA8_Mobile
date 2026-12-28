@@ -33,7 +33,6 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - Semua peran memakai router yang sama. `urusan` di `MenuUtama` memilih cabang untuk tab kedua menurut peran. `BerandaScreen` dan `AkunScreen` menyerahkan ke versi stafnya di `lib/ui/staf/`.
 - Kabar, notifikasi, dan versi aplikasi dipakai semua peran. Backend yang membatasi isinya per akun.
 - Staf menerima pengumumannya sendiri yang masih draf, jadi `Pengumuman.terbit` bisa null.
-- Push belum untuk staf: `PushViewModel` tidak mendaftarkan HP-nya, karena `PUT /wali/perangkat` menolak mereka.
 
 ## Absensi guru dan Kepala Sekolah
 
@@ -44,6 +43,17 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - `LokasiHp.halangan` selesai dulu sebelum kamera dibuka, karena kamera menutupi pertanyaan izin dari Android. Pencariannya berjalan selama kamera terbuka.
 - Foto diambil aplikasi kamera HP, jadi app tidak meminta izin kamera. `image_picker` menaruh fotonya di folder sementara app tanpa menghapusnya. `KameraHp.buang` membuangnya saat halaman absen ditutup (terkirim atau tidak) dan saat keluar.
 - Android bisa mematikan app selama kamera terbuka. Isian alurnya disimpan di `Penyimpanan` selama itu, lalu `MenuUtama` membuka alurnya lagi bersama fotonya.
+
+## Kegiatan kelas
+
+- `IsianKegiatanScreen` dipakai untuk kegiatan baru dan mengubahnya. Rutenya memakai `parentNavigatorKey`, jadi menutupi menu bawah. Yang masih bisa memindahkan halaman dari luar hanya ketukan push, dan itu lewat `tinggalkanKegiatan`.
+- `Staf.bisaMengurus` hanya menentukan tombolnya. Yang menolak tetap `KegiatanKelasPolicy` di backend, dengan membandingkan id profil guru (`Staf.idGuru`), bukan id akun.
+- Fotonya dipindah ke folder `foto-kegiatan` di folder sementara app, terpisah dari berkas `image_picker`. `KameraHp.buang` dari alur absen karena itu tidak menyentuhnya, dan sebaliknya. Folder itu dihapus saat formulirnya ditutup (terkirim atau tidak), saat app dibuka tanpa kamera yang ditunggu, dan saat keluar.
+- `DrafKegiatan` disimpan di `Penyimpanan` selama kamera atau galeri terbuka. Kalau app dimatikan Android, `MenuUtama` membuka formulirnya lagi, juga kalau kameranya dibatalkan.
+- `KlienApi.kirimBanyakFoto` tidak punya batas waktu kirim total. Yang dibatasi lama berhentinya, 30 detik tanpa kemajuan. Kemajuannya mendahului yang sampai sebesar buffer kirim HP, sekitar setengah MB.
+- Balasan yang hilang bisa berarti kegiatannya sudah tersimpan. Sesudah galat jaringan atau server, percobaan berikutnya mencari dulu kegiatan yang sama persis (`cariKegiatan`), atau foto yang belum dikenal saat mengubah, sebelum mengirim lagi. Kalau judulnya diubah di antara dua percobaan, kegiatannya bisa dobel.
+- Mengubah mengirim yang berubah saja, berurutan: isian, foto yang dihapus, foto baru. Yang sudah selesai tidak diulang.
+- Kelas guru berasal dari data Beranda, sedangkan Kepala Sekolah dari `GET /kelas` (paling banyak 100, disaring yang tahun ajarannya aktif).
 
 ## Kelas dan absensi murid
 
@@ -94,15 +104,18 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 
 ## Notifikasi dan tautan
 
-- `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Backend tidak mengirim notifikasi yang menuju kelas. Notifikasi absensi membuka riwayat, dan akses susulan membuka beranda. Path yang halamannya hanya ada di web (misalnya PPDB) tidak membuka apa pun, hanya ditandai dibaca.
+- `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Koreksi absensi membuka riwayat di bulannya, dan akses susulan membuka beranda. Path yang halamannya hanya ada di web (misalnya PPDB dan rapor) tidak membuka apa pun dari daftar notifikasi, hanya ditandai dibaca. `/mudarris/murid/{id}` juga begitu: halamannya ada di app, tetapi hanya untuk guru, sedangkan notifikasinya untuk Kepala Sekolah.
 - Tautan di pengumuman dibuka `PembukaTautan`, hanya untuk `https`, `http`, `mailto`, dan `tel`.
 
 ## Push
 
 - `PushHp` membungkus Firebase. `pushProvider` hidup selama menu utama terbuka: memeriksa izin, mendaftarkan HP, dan memperbarui jumlah notifikasi saat push datang ketika app terbuka (Android tidak menampilkannya sendiri).
 - Yang dikirim ke backend adalah Firebase Installation ID, di field `fcm_token`. Alasannya di `docs/decisions/0003-push-memakai-installation-id.md`.
-- Wali ditanya sekali setelah masuk. Kalau memilih nanti atau menolak, tawarannya pindah ke halaman Notifikasi.
-- Ketukan diterima `MenuUtama`, jadi menunggu wali masuk dan profilnya lengkap, lalu dibuka lewat `ruteDariWeb`.
+- Wali mendaftar lewat `PUT /wali/perangkat`, guru dan Kepala Sekolah lewat `PUT /perangkat`, supaya wali tetap mendapat push dari backend yang belum diperbarui. Kalau backend belum punya yang kedua, pendaftaran staf gagal diam-diam dan diulang tiap app dibuka kembali.
+- Backend tidak mengirim push untuk absen yang dikirim sendiri dan rapor yang diajukan (`JenisNotifikasi::lewatPush`). Kalimat tawarannya di `tawarkanPush` mengikuti yang benar-benar dikirim ke tiap peran.
+- Tiap pengguna ditanya sekali setelah masuk. Kalau memilih nanti atau menolak, tawarannya pindah ke halaman Notifikasi.
+- Ketukan diterima `MenuUtama`, jadi menunggu pengguna masuk dan profil wali lengkap, lalu dibuka lewat `ruteDariWeb`. Yang halamannya tidak ada di app membuka daftar notifikasi.
+- Meniru push tanpa akun layanan Firebase: di emulator dengan `adb root`, kirim broadcast `com.google.android.c2dm.intent.RECEIVE` ke paket app dengan `-p`, berisi `google.message_id`, `gcm.n.e`, `gcm.notification.*`, `id`, dan `url`. Tunggu sekitar 6 detik sesudah menekan Home, karena Firebase tidak menampilkan apa pun selama app masih dianggap terbuka.
 - Keluar melepas HP dari Firebase. Itu butuh internet, jadi diulang saat app dibuka dan belum ada yang masuk.
 - Saluran Android `kabar` dibuat di `MainActivity.kt`. Id-nya harus sama dengan `channel_id` di `PushFcmService` repo BE.
 

@@ -521,7 +521,7 @@ void main() {
         'berhalangan': 'izin',
         'keterangan': 'Acara keluarga',
       }),
-      foto: KameraPalsu.berkas(),
+      foto: [KameraPalsu.berkas()],
     );
     await buka(tester);
     expect(find.text('Acara keluarga'), findsOneWidget);
@@ -545,7 +545,7 @@ void main() {
         'berhalangan': null,
         'keterangan': '',
       }),
-      foto: KameraPalsu.berkas(),
+      foto: [KameraPalsu.berkas()],
     );
     kembaliKeApp(tester);
     await tester.pumpAndSettle();

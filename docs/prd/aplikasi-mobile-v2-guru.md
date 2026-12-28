@@ -1,6 +1,6 @@
 # PRD: aplikasi mobile untuk guru dan Kepala Sekolah
 
-Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Fase 6, 7, 8, 8b, dan 7b selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), dan absen di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
+Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Semua fase selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), push dari server Firebase ke HP guru (menunggu backend di-deploy), dan mencobanya di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
 
 ## Masalah dan scope
 
@@ -35,7 +35,8 @@ Di luar scope: mode offline, iPhone.
 - **Alur absen:** lokasi dicari sambil guru mengambil swafoto, lalu Kirim. Izin dan sakit tidak meminta lokasi. Diterima atau ditolak selalu keputusan backend, dan pesannya ditampilkan apa adanya.
 - **Kelas:** pilih kelas kalau lebih dari satu, daftar murid, tombol telepon dan WhatsApp ke wali, lalu absensi murid. Semua murid bawaannya hadir, guru hanya mengubah yang tidak masuk.
 - **Guru** (tab Kepala Sekolah): absensi semua guru hari ini, yang belum absen paling atas, lalu koreksi dan akses susulan dari nama gurunya. Dipilih karena dibutuhkan tiap hari dan mendesak di pagi hari. Absen Kepala Sekolah sendiri tampil terpisah di bawah dan tidak ikut dihitung.
-- **Kabar:** isi yang sama dengan app wali, ditambah tombol Tambah Kegiatan.
+- **Kabar:** isi yang sama dengan app wali, ditambah tombol Tambah Kegiatan. Kegiatan yang dicatat sendiri bisa diubah dan dihapus dari halamannya; Kepala Sekolah bisa untuk semua kegiatan.
+- **Notifikasi HP:** aturannya sama dengan wali, isinya hanya label jenis. Absen yang dikirim sendiri dan rapor yang diajukan tidak membunyikan HP, cukup ada di daftar notifikasi.
 
 ## Constraint
 
@@ -64,6 +65,10 @@ Paket `camera` tidak dipakai: butuh izin kamera dan layar kamera buatan sendiri.
 - Murid yang sudah pindah tetapi pernah dicatat: tetap tampil di tanggal itu, hanya bisa dilihat, dan tidak ikut dikirim.
 - Wali kelas dan guru pendamping mengisi tanggal yang sama: yang terakhir menyimpan yang berlaku, sama dengan web.
 - Swafoto dihapus dari HP setelah terkirim dan saat keluar.
+- Kegiatan terkirim tetapi balasannya hilang karena sinyal: saat disimpan lagi, app memeriksa dulu ke backend supaya kegiatan dan fotonya tidak dobel.
+- Android mematikan app saat kamera kegiatan terbuka: isian dan foto yang sudah dipilih kembali, juga kalau kameranya dibatalkan.
+- Lebih dari 10 foto: sisanya ditambah lewat Ubah, paling banyak 30 per kegiatan.
+- Notifikasi diketuk saat formulir kegiatan terisi: ditanyakan dulu sebelum isiannya dibuang.
 - Guru absen sendiri selagi Kepala Sekolah mengisi form: backend menolak, pesannya ditampilkan, dan datanya dimuat ulang.
 - Koreksi menjadi izin, sakit, atau tidak hadir: absen pulang yang akan terhapus disebut sebelum dikirim.
 - HP hilang: Kepala Sekolah memakai "Reset tautan Google" di web, yang mencabut semua login guru itu.
@@ -120,9 +125,13 @@ Urutan sesudah ini (keputusan Key 2026-12-28): Fase 8b, Fase 7b, lalu Fase 9. Ti
 
 ### Fase 9: kegiatan dan push guru
 
-- Tambah kegiatan dengan maksimal 10 foto, hapus kegiatan sendiri, notifikasi.
-- Backend (PR sendiri): `PUT /wali/perangkat` dan push sekarang hanya untuk wali. Usul: endpoint baru `PUT /perangkat` untuk semua peran, yang lama tetap ada karena dipakai app 1.0.2.
-- [ ] Push absensi dan pengumuman sampai ke HP guru dan membuka halaman yang sesuai.
+- Tambah kegiatan dengan maksimal 10 foto, ubah dan hapus kegiatan sendiri, notifikasi.
+- Backend (PR sendiri): `PUT /perangkat` untuk semua peran, dan push untuk guru serta Kepala Sekolah. `PUT /wali/perangkat` tetap ada karena dipakai app 1.0.2.
+- Tidak masuk: keterangan dan urutan foto (di web ada).
+- [x] Kegiatan ditambah, diubah, dan dihapus dari app, dan wali melihat hasilnya. Diuji di emulator Android 16 dengan backend lokal: beberapa foto, tanpa foto, kamera, jaringan macet, balasan hilang lalu simpan lagi, dan keluar di tengah pengisian.
+- [x] HP guru dan Kepala Sekolah terdaftar di backend dengan alamat Firebase sungguhan, dan ketukan push membuka halaman yang sesuai. Push-nya tiruan di emulator, belum dari server Firebase.
+- [ ] Push absensi dan pengumuman sampai ke HP guru lewat server Firebase dan membuka halaman yang sesuai.
+- [ ] Dicoba guru di HP sungguhan.
 
 ## Keputusan dan pertanyaan terbuka
 
@@ -136,5 +145,6 @@ Urutan sesudah ini (keputusan Key 2026-12-28): Fase 8b, Fase 7b, lalu Fase 9. Ti
 | menu tiap peran | tab kedua berbeda | Fase 8 | setuju, 2026-12-28 |
 | lokasi palsu (aplikasi fake GPS) | belum ditangani, sama dengan web; kalau perlu, tambah penanda di backend | Fase 7 | |
 | rincian per tanggal dari rekap satu guru | belum, tunggu permintaan Kepala Sekolah | setelah Fase 8b | |
-| endpoint `PUT /perangkat` | ya | Fase 9 | |
+| endpoint `PUT /perangkat` | ya | Fase 9 | setuju, 2026-12-28 |
+| keterangan dan urutan foto kegiatan dari app | belum, tunggu permintaan guru | setelah Fase 9 | |
 | wali kelas mencatat pembayaran dari app | belum, tunggu permintaan guru | setelah Fase 9 | |

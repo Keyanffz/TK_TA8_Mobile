@@ -3,7 +3,6 @@ import 'package:app/data/services/kamera_hp.dart';
 import 'package:app/data/services/klien_api.dart';
 import 'package:app/domain/models/absensi.dart';
 import 'package:app/domain/models/absensi_guru.dart';
-import 'package:app/ui/absensi/absen_view_model.dart';
 import 'package:app/ui/guru/guru_view_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
@@ -156,12 +155,6 @@ void main() {
   test('foto dibuang dari HP saat halamannya ditutup', () async {
     await wadah.read(lampiranProvider.notifier).pilih();
     wadah.dispose();
-    expect(kamera.dibuang, 1);
-  });
-
-  test('lampiran yang tertinggal tidak membuka alur absen', () async {
-    kamera.sisa = (untuk: untukLampiran, foto: KameraPalsu.berkas());
-    expect(await pulihkanAbsen(kamera), isNull);
     expect(kamera.dibuang, 1);
   });
 }

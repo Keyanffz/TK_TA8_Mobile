@@ -183,6 +183,108 @@ void main() {
     expect(find.text('2 notifikasi belum dibaca'), findsOneWidget);
   });
 
+  group('guru dan Kepala Sekolah', () {
+    Map<String, Object?> isiGuru() => {
+      '/auth/me': guruContoh(),
+      '/dashboard': berandaGuruContoh(),
+      '/absensi/hari-ini': absensiHariIniContoh(),
+      '/absensi': <Object>[],
+      '/notifikasi/belum-dibaca': {'jumlah': 0},
+      '/notifikasi': [notifikasiContoh()],
+      '/perangkat': null,
+      '/pengumuman/7': pengumumanContoh(),
+    };
+
+    testWidgets('HP-nya didaftarkan lewat alamat untuk semua peran', (
+      tester,
+    ) async {
+      final layar = await LayarUji.buka(tester, isiGuru(), push: PushPalsu());
+      expect(layar.terakhir('/perangkat').data, {'fcm_token': 'fid-hp'});
+      expect(layar.jumlah('/wali/perangkat'), 0);
+    });
+
+    testWidgets('backend yang belum mengenal HP staf tidak menimbulkan galat', (
+      tester,
+    ) async {
+      final data = isiGuru()..remove('/perangkat');
+      final layar = await LayarUji.buka(tester, data, push: PushPalsu());
+      expect(layar.jumlah('/perangkat'), 1);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      // Begitu backend-nya diperbarui, HP terdaftar saat app dibuka lagi.
+      data['/perangkat'] = null;
+      for (var i = 0; i < 2; i++) {
+        bukaKembali(tester);
+        await tester.pumpAndSettle();
+      }
+      expect(layar.jumlah('/perangkat'), 2);
+    });
+
+    testWidgets('tawarannya menyebut kabar untuk perannya', (tester) async {
+      await LayarUji.buka(
+        tester,
+        isiGuru(),
+        push: PushPalsu(keadaan: IzinPush.belumDitanya),
+      );
+      expect(find.text(judulTawaran), findsOneWidget);
+      expect(find.textContaining('absensi yang dikoreksi'), findsOneWidget);
+      expect(find.textContaining('tagihan'), findsNothing);
+    });
+
+    testWidgets('tawaran Kepala Sekolah tidak menjanjikan pengumuman', (
+      tester,
+    ) async {
+      await LayarUji.buka(tester, {
+        ...isiGuru(),
+        '/auth/me': kepalaSekolahContoh(),
+        '/dashboard': berandaKepalaSekolahContoh(),
+      }, push: PushPalsu(keadaan: IzinPush.belumDitanya));
+      expect(find.textContaining('pendaftar PPDB baru'), findsOneWidget);
+      expect(find.textContaining('pengumuman'), findsNothing);
+    });
+
+    testWidgets('koreksi absensi bulan lalu membuka riwayat bulan itu', (
+      tester,
+    ) async {
+      final push = PushPalsu();
+      final layar = await LayarUji.buka(tester, isiGuru(), push: push);
+      push.diketuk.add((
+        id: 'a1',
+        url: '/mudarris/absensi/riwayat?bulan=2026-10',
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('Riwayat Absensi'), findsOneWidget);
+      expect(find.text('Oktober 2026'), findsOneWidget);
+
+      // Riwayatnya sudah terbuka saat notifikasi berikutnya diketuk.
+      push.diketuk.add((
+        id: 'a1',
+        url: '/mudarris/absensi/riwayat?bulan=2026-09',
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('September 2026'), findsOneWidget);
+      expect(
+        layar.terakhir('/absensi').queryParameters.values,
+        contains('2026-09'),
+      );
+    });
+
+    testWidgets('pengumuman, dan yang halamannya belum ada di app', (
+      tester,
+    ) async {
+      final push = PushPalsu();
+      final layar = await LayarUji.buka(tester, isiGuru(), push: push);
+      push.diketuk.add((id: 'a1', url: '/mudarris/pengumuman/7'));
+      await tester.pumpAndSettle();
+      expect(layar.jumlah('/pengumuman/7'), 1);
+
+      push.diketuk.add((id: 'a1', url: '/mudarris/rapor/81'));
+      await tester.pumpAndSettle();
+      expect(find.text('Notifikasi'), findsOneWidget);
+    });
+  });
+
   testWidgets('tawaran dan kotaknya terbaca dan mudah disentuh', (
     tester,
   ) async {

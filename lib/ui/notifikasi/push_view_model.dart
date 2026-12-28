@@ -7,7 +7,7 @@ import '../../data/services/push_hp.dart';
 import '../sesi/sesi_view_model.dart';
 import 'notifikasi_view_model.dart';
 
-/// Hidup selama menu utama terbuka, jadi HP hanya didaftarkan untuk wali yang sudah masuk.
+/// Hidup selama menu utama terbuka, jadi HP hanya didaftarkan untuk pengguna yang sudah masuk.
 final pushProvider = AsyncNotifierProvider.autoDispose<PushViewModel, IzinPush>(
   PushViewModel.new,
 );
@@ -22,12 +22,8 @@ class PushViewModel extends AsyncNotifier<IzinPush> {
   NotifikasiRepository get _repo => ref.read(notifikasiRepositoryProvider);
   Penyimpanan get _penyimpanan => ref.read(penyimpananProvider);
 
-  // Backend baru mendaftarkan HP wali (Fase 9 di docs/prd/aplikasi-mobile-v2-guru.md).
-  bool get _staf => ref.read(sesiProvider).value is StafMasuk;
-
   @override
   Future<IzinPush> build() async {
-    if (_staf) return IzinPush.tidakTersedia;
     final alamat = _push.alamat.listen(_kirim);
     final datang = _push.datangSaatTerbuka.listen(
       (_) => ref
@@ -45,11 +41,9 @@ class PushViewModel extends AsyncNotifier<IzinPush> {
     return pernah == null ? izin : _setelahDitawarkan(izin);
   }
 
-  /// Wali bisa mengubah izinnya di Pengaturan HP, dan pendaftaran bisa gagal karena tidak ada internet.
+  /// Izinnya bisa diubah di Pengaturan HP, dan pendaftaran bisa gagal karena tidak ada internet.
   Future<void> periksaLagi() async {
-    if (_staf || !state.hasValue || state.value == IzinPush.belumDitanya) {
-      return;
-    }
+    if (!state.hasValue || state.value == IzinPush.belumDitanya) return;
     final izin = await _terapkan(await _push.izin());
     if (ref.mounted) state = AsyncData(_setelahDitawarkan(izin));
   }
@@ -66,7 +60,7 @@ class PushViewModel extends AsyncNotifier<IzinPush> {
     if (ref.mounted) state = const AsyncData(IzinPush.mati);
   }
 
-  /// Tanda baca yang gagal tersimpan tidak perlu mengganggu wali yang sedang membuka halamannya.
+  /// Tanda baca yang gagal tersimpan tidak perlu mengganggu pengguna yang sedang membuka halamannya.
   Future<void> tandaiDibaca(String id) async {
     try {
       await _repo.baca(id);
@@ -95,9 +89,12 @@ class PushViewModel extends AsyncNotifier<IzinPush> {
     _alamat = alamat;
     _terkirim = true;
     try {
-      await _repo.daftarkanHp(alamat);
+      await _repo.daftarkanHp(
+        alamat,
+        staf: ref.read(sesiProvider).value is StafMasuk,
+      );
     } on GalatApi {
-      // Dicoba lagi oleh periksaLagi().
+      // Termasuk backend yang belum mengenal HP staf. Dicoba lagi oleh periksaLagi().
       _terkirim = false;
     }
   }

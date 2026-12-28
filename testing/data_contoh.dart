@@ -215,14 +215,27 @@ Map<String, dynamic> berandaContoh({
   'info_sekolah': info,
 };
 
+/// Satu baris `GET /kelas`.
+Map<String, dynamic> kelasDaftarContoh(
+  int id,
+  String nama, {
+  bool aktif = true,
+}) => {
+  'id': id,
+  'nama': nama,
+  'jumlah_murid': 15,
+  'tahun_ajaran': {'id': aktif ? 2 : 1, 'nama': '2026/2027', 'is_aktif': aktif},
+};
+
 Map<String, dynamic> kegiatanContoh({
   int id = 5,
   String judul = 'Membatik daun',
   int jumlahFoto = 2,
+  int guru = 3,
 }) => {
   'id': id,
   'kelas': {'id': 1, 'nama': 'TK A1'},
-  'guru': {'id': 3, 'nama': 'Bu Sari'},
+  'guru': {'id': guru, 'nama': 'Bu Sari'},
   'tanggal': '2026-12-18',
   'tema': 'Lingkunganku',
   'judul': judul,

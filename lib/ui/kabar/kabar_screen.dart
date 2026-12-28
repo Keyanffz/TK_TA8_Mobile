@@ -13,6 +13,7 @@ import '../notifikasi/lonceng.dart';
 import '../sesi/sesi_view_model.dart';
 import 'baris_agenda.dart';
 import 'baris_pengumuman.dart';
+import 'isian_kegiatan_view_model.dart';
 import 'kabar_view_model.dart';
 import 'kartu_kegiatan.dart';
 
@@ -51,28 +52,39 @@ class _Kegiatan extends ConsumerWidget {
   const _Kegiatan();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => IsiDariBackend(
-    nilai: ref.watch(daftarKegiatanProvider),
-    muatUlang: () => ref.refresh(daftarKegiatanProvider.future),
-    lainnya: (data) => [
-      if (data.isi.isEmpty)
-        KotakKosong(
-          ref.watch(sesiProvider).value is StafMasuk
-              ? 'Belum ada kegiatan kelas.'
-              : 'Belum ada kegiatan. Foto dan cerita kegiatan kelas dari guru akan muncul di sini.',
-        ),
-      for (final k in data.isi)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: KartuKegiatan(
-            k,
-            saatDiketuk: () => context.go(Rute.detailKegiatan(k.id)),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final staf = ref.watch(sesiProvider).value is StafMasuk;
+    // Selama kelasnya belum diketahui tombolnya tetap ada, supaya daftarnya tidak melompat turun.
+    final bisaMencatat =
+        staf && !(ref.watch(kelasKegiatanProvider).value?.isEmpty ?? false);
+    return IsiDariBackend(
+      nilai: ref.watch(daftarKegiatanProvider),
+      muatUlang: () => ref.refresh(daftarKegiatanProvider.future),
+      lainnya: (data) => [
+        if (bisaMencatat) ...[
+          FilledButton(
+            onPressed: () => context.go(Rute.tambahKegiatan),
+            child: const Text('Tambah Kegiatan'),
           ),
-        ),
-      if (data.masihAda)
-        TombolMuatLagi(ref.read(daftarKegiatanProvider.notifier).muatLagi),
-    ],
-  );
+          const SizedBox(height: 16),
+        ],
+        if (data.isi.isEmpty)
+          KotakKosong(
+            staf ? 'Belum ada kegiatan kelas.' : 'Belum ada kegiatan. Foto dan cerita kegiatan kelas dari guru akan muncul di sini.',
+          ),
+        for (final k in data.isi)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: KartuKegiatan(
+              k,
+              saatDiketuk: () => context.go(Rute.detailKegiatan(k.id)),
+            ),
+          ),
+        if (data.masihAda)
+          TombolMuatLagi(ref.read(daftarKegiatanProvider.notifier).muatLagi),
+      ],
+    );
+  }
 }
 
 class _Pengumuman extends ConsumerWidget {

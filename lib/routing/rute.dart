@@ -19,6 +19,7 @@ abstract final class Rute {
   static const semuaPengumuman = '/kabar?bagian=pengumuman';
   static const semuaAgenda = '/kabar?bagian=agenda';
   static const semuaKegiatan = '/kabar?bagian=kegiatan';
+  static const tambahKegiatan = '/kabar/kegiatan/tambah';
   static const notifikasi = '/kabar/notifikasi';
   static const kelas = '/kelas';
   static const guru = '/guru';
@@ -32,6 +33,12 @@ abstract final class Rute {
       ['/absen/${mode.path}', ?idSusulan].join('/');
   static String detailTagihan(int id) => '/tagihan/$id';
   static String detailKegiatan(int id) => '/kabar/kegiatan/$id';
+  static String ubahKegiatan(int id) => '/kabar/kegiatan/$id/ubah';
+
+  /// [bulan] berbentuk "2026-11", sama dengan di notifikasi. Null untuk bulan ini.
+  static String riwayatAbsensiBulan(String? bulan) =>
+      bulan == null ? riwayatAbsensi : '$riwayatAbsensi?bulan=$bulan';
+
   static String detailPengumuman(int id) => '/kabar/pengumuman/$id';
   static String kelasDiampu(int id) => '/kelas?id=$id';
   static String muridKelas(int id) => '/kelas/murid/$id';
@@ -75,7 +82,10 @@ abstract final class Rute {
     lengkapiProfil,
   };
 
-  static bool _hanyaStaf(String lokasi) => lokasi.startsWith('/absen/');
+  static bool _hanyaStaf(String lokasi) =>
+      lokasi.startsWith('/absen/') ||
+      lokasi == tambahKegiatan ||
+      (lokasi.startsWith('$kabar/') && lokasi.endsWith('/ubah'));
 
   static bool _hanyaGuru(String lokasi) => lokasi.startsWith(kelas);
 
@@ -88,12 +98,16 @@ abstract final class Rute {
 
 /// Halaman app untuk path web di notifikasi, atau null kalau halamannya hanya ada di web.
 String? ruteDariWeb(String path) {
-  // Bulannya tidak diikuti: riwayat dibuka di bulan ini.
-  if (path.split('?').first == '/mudarris/absensi/riwayat') {
-    return Rute.riwayatAbsensi;
+  final alamat = Uri.tryParse(path);
+  if (alamat == null || alamat.hasScheme || alamat.hasAuthority) return null;
+  if (alamat.path == '/mudarris/absensi/riwayat') {
+    final bulan = alamat.queryParameters['bulan'] ?? '';
+    return Rute.riwayatAbsensiBulan(
+      RegExp(r'^\d{4}-\d{2}$').hasMatch(bulan) ? bulan : null,
+    );
   }
   final cocok = RegExp(r'^/(dashboard|mudarris)/([a-z-]+)(?:/(\d+))?/?$')
-      .firstMatch(path.split('?').first);
+      .firstMatch(alamat.path);
   final id = int.tryParse(cocok?[3] ?? '');
   return switch ((cocok?[2], id)) {
     ('pengumuman', null) => Rute.semuaPengumuman,
@@ -102,7 +116,11 @@ String? ruteDariWeb(String path) {
     ('kegiatan', final id?) => Rute.detailKegiatan(id),
     ('agenda', _) => Rute.semuaAgenda,
     ('absensi', null) when cocok?[1] == 'mudarris' => Rute.beranda,
-    // Halaman guru dan Kepala Sekolah yang lain masih hanya ada di web.
+    ('kelas', null) when cocok?[1] == 'mudarris' => Rute.kelas,
+    ('kelas', final id?) when cocok?[1] == 'mudarris' => Rute.kelasDiampu(id),
+    ('guru', null) when cocok?[1] == 'mudarris' => Rute.guru,
+    // Halaman guru dan Kepala Sekolah yang lain hanya ada di web. Data murid ada di app, tetapi hanya untuk guru,
+    // sedangkan notifikasinya untuk Kepala Sekolah.
     _ when cocok?[1] == 'mudarris' => null,
     ('tagihan', null) => Rute.tagihan,
     ('tagihan', final id?) => Rute.detailTagihan(id),

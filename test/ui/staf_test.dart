@@ -239,15 +239,6 @@ void main() {
     expect(find.textContaining('Sesi Anda sudah berakhir'), findsOneWidget);
   });
 
-  testWidgets('HP guru belum didaftarkan untuk push', (tester) async {
-    await buka(tester, sudahMasuk: true);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await tester.pumpAndSettle();
-    expect(jumlah('/wali/perangkat'), 0);
-    expect(push.ditanya, 0);
-  });
-
   testWidgets('guru tanpa kelas diberi tahu siapa yang menentukan', (
     tester,
   ) async {

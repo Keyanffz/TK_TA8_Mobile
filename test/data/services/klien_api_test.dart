@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:app/data/services/galat_api.dart';
 import 'package:app/data/services/klien_api.dart';
 import 'package:dio/dio.dart';
@@ -18,6 +21,19 @@ Future<GalatApi> galatDari(ResponseBody Function(RequestOptions) balas) async {
     return galat;
   }
   fail('Seharusnya melempar GalatApi');
+}
+
+/// Menerima sambungan tetapi tidak pernah membaca kirimannya.
+class _AdaptorMacet implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) => Completer<ResponseBody>().future;
+
+  @override
+  void close({bool force = false}) {}
 }
 
 void main() {
@@ -155,6 +171,58 @@ void main() {
     await expectLater(terlambat, throwsA(isA<GalatApi>()));
     await pumpEventQueue();
     expect(penolakan, hasLength(1));
+  });
+
+  test('beberapa foto dikirim sekaligus, dengan kemajuannya', () async {
+    late RequestOptions terkirim;
+    final maju = <double>[];
+    final id =
+        await klien((permintaan) {
+          terkirim = permintaan;
+          return balasanJson({
+            'success': true,
+            'message': 'Kegiatan tersimpan.',
+            'data': {'id': 7},
+            'meta': null,
+          }, status: 201);
+        }).kirimBanyakFoto(
+          '/kegiatan',
+          [Uint8List(100 * 1024), Uint8List(20)],
+          (data) => (data as Map)['id'] as int,
+          isi: {'judul': 'Menanam'},
+          saatMaju: maju.add,
+        );
+
+    expect(id, 7);
+    final form = terkirim.data as FormData;
+    expect(form.fields.single.value, 'Menanam');
+    expect(form.files.map((f) => f.key), ['foto[]', 'foto[]']);
+    expect(form.files.map((f) => f.value.length), [100 * 1024, 20]);
+    expect((maju.first, maju.last), (0, 1));
+    expect(maju, orderedEquals([...maju]..sort()));
+    expect(maju.where((m) => m > 0 && m < 1).length, greaterThan(3));
+  });
+
+  testWidgets('kiriman yang berhenti di tengah jalan dianggap putus', (
+    tester,
+  ) async {
+    GalatApi? galat;
+    final dio = Dio(BaseOptions(baseUrl: 'http://uji'))
+      ..httpClientAdapter = _AdaptorMacet();
+    unawaited(
+      KlienApi(dio)
+          .kirimBanyakFoto(
+            '/kegiatan',
+            [Uint8List(10)],
+            (_) {},
+            saatMaju: (_) {},
+          )
+          .then((_) {}, onError: (Object e) => galat = e as GalatApi),
+    );
+    await tester.pump(const Duration(seconds: 29));
+    expect(galat, isNull);
+    await tester.pump(const Duration(seconds: 2));
+    expect(galat?.kode, KodeGalat.jaringan);
   });
 
   test('hanya galat jaringan yang diulang otomatis, satu kali', () {

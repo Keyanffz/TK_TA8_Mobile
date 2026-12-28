@@ -39,6 +39,28 @@ class _PemilihPalsu extends ImagePicker {
     return XFile((File('${folder.path}/scaled_surat.jpg')..createSync()).path);
   }
 
+  int? batasDipilih;
+
+  /// Android lama mengabaikan batasnya.
+  int dipilih = 2;
+
+  @override
+  Future<List<XFile>> pickMultiImage({
+    double? maxWidth,
+    double? maxHeight,
+    int? imageQuality,
+    int? limit,
+    bool requestFullMetadata = true,
+  }) async {
+    batasDipilih = limit;
+    lebar = maxWidth;
+    selamaTerbuka?.call();
+    return [
+      for (var i = 0; i < dipilih; i++)
+        XFile((File('${folder.path}/scaled_$i.jpg')..createSync()).path),
+    ];
+  }
+
   @override
   Future<LostDataResponse> retrieveLostData() async => sisa;
 }
@@ -109,7 +131,7 @@ void main() {
 
       final sisa = await kamera.tertinggal();
       expect(sisa?.untuk, 'absen pulang');
-      expect(sisa?.foto.existsSync(), isTrue);
+      expect(sisa?.foto.single.existsSync(), isTrue);
       expect(simpanan.isi, isEmpty);
 
       expect(await kamera.tertinggal(), isNull);
@@ -134,6 +156,20 @@ void main() {
     expect((await kamera.tertinggal())?.untuk, 'absen masuk');
   });
 
+  test('kamera yang dibatalkan: alur yang mau tetap dilanjutkan', () async {
+    simpanan.isi[KunciSimpan.fotoDitunggu] = 'absen masuk';
+    bool kegiatan(String untuk) => untuk.startsWith('kegiatan:');
+    expect(await kamera.tertinggal(tanpaFoto: kegiatan), isNull);
+    expect(simpanan.isi, isNotEmpty);
+
+    simpanan.isi[KunciSimpan.fotoDitunggu] = 'kegiatan:x';
+    expect(await kamera.tertinggal(), isNull);
+    final sisa = await kamera.tertinggal(tanpaFoto: kegiatan);
+    expect(sisa?.untuk, 'kegiatan:x');
+    expect(sisa?.foto, isEmpty);
+    expect(simpanan.isi, isEmpty);
+  });
+
   test('foto lama yang sudah dibuang tidak dipakai', () async {
     simpanan.isi[KunciSimpan.fotoDitunggu] = 'absen pulang';
     pemilih.sisa = LostDataResponse(
@@ -143,6 +179,89 @@ void main() {
     expect(await kamera.tertinggal(), isNull);
   });
 
+  group('foto kegiatan', () {
+    test('beberapa sekaligus dari galeri, lebih besar dari swafoto', () async {
+      String? dicatat;
+      pemilih.selamaTerbuka = () =>
+          dicatat = simpanan.isi[KunciSimpan.fotoDitunggu];
+      final foto = await kamera.ambilKegiatan(
+        untuk: 'kegiatan:x',
+        sisa: 10,
+        galeri: true,
+      );
+      expect(foto, hasLength(2));
+      expect((pemilih.batasDipilih, pemilih.lebar), (10, 1600));
+      expect(dicatat, 'kegiatan:x');
+      expect(simpanan.isi, isEmpty);
+      expect(isiFolder(), ['foto-kegiatan']);
+    });
+
+    test('yang dipilih melebihi batas dipotong', () async {
+      pemilih.dipilih = 5;
+      final foto = await kamera.ambilKegiatan(
+        untuk: 'k',
+        sisa: 3,
+        galeri: true,
+      );
+      expect(foto, hasLength(3));
+      expect(isiFolder(), ['foto-kegiatan']);
+    });
+
+    test('kamera belakang, dan batal tidak menghasilkan apa-apa', () async {
+      final foto = await kamera.ambilKegiatan(untuk: 'k', sisa: 1);
+      expect(foto, hasLength(1));
+      expect(
+        (pemilih.sumber, pemilih.sisi),
+        (ImageSource.camera, CameraDevice.rear),
+      );
+      pemilih.batal = true;
+      expect(await kamera.ambilKegiatan(untuk: 'k', sisa: 1), isEmpty);
+      expect(foto.single.existsSync(), isTrue);
+    });
+
+    test('swafoto absen yang belum dikirim tidak ikut terbuang', () async {
+      final swafoto = await kamera.ambil(untuk: 'absen masuk');
+      await kamera.ambilKegiatan(untuk: 'k', sisa: 4, galeri: true);
+      expect(swafoto?.existsSync(), isTrue);
+      expect(isiFolder(), ['foto-kegiatan', 'scaled_surat.jpg']);
+    });
+
+    test('tidak ikut terbuang saat absen, dan dibuang tersendiri', () async {
+      final foto = await kamera.ambilKegiatan(
+        untuk: 'k',
+        sisa: 4,
+        galeri: true,
+      );
+      await kamera.ambil(untuk: 'absen masuk');
+      await kamera.buang();
+      expect(foto.every((f) => f.existsSync()), isTrue);
+
+      await kamera.buangKegiatan();
+      expect(isiFolder(), isEmpty);
+      await kamera.buangKegiatan();
+    });
+
+    test('semua yang tertinggal kembali, lalu dibersihkan', () async {
+      simpanan.isi[KunciSimpan.fotoDitunggu] = 'kegiatan:x';
+      final berkas = [
+        for (final i in [1, 2])
+          XFile((File('${folder.path}/scaled_$i.jpg')..createSync()).path),
+      ];
+      pemilih.sisa = LostDataResponse(
+        file: berkas.last,
+        files: berkas,
+        type: RetrieveType.image,
+      );
+      final sisa = await kamera.tertinggal();
+      final foto = await kamera.simpanKegiatan(sisa!.foto);
+      expect(foto, hasLength(2));
+      expect(isiFolder(), ['foto-kegiatan']);
+
+      await kamera.bersihkanSisa();
+      expect(isiFolder(), isEmpty);
+    });
+  });
+
   test('folder yang tidak bisa dibaca tidak melempar galat', () {
     final rusak = KameraHp(
       simpanan,
@@ -150,5 +269,6 @@ void main() {
       folderSementara: () async => throw const FileSystemException('rusak'),
     );
     expect(rusak.buang(), completes);
+    expect(rusak.buangKegiatan(), completes);
   });
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:app/data/services/kamera_hp.dart';
 import 'package:app/data/services/lokasi_hp.dart';
@@ -49,10 +50,16 @@ class KameraPalsu implements KameraHp {
   Exception? galat;
 
   /// Foto dari sebelum app dimatikan Android.
-  ({String untuk, File foto})? sisa;
+  FotoTertinggal? sisa;
 
   final List<({String untuk, bool galeri})> dibuka = [];
   int dibuang = 0;
+
+  /// Yang dipilih dari galeri untuk satu kegiatan. Kamera selalu satu.
+  int jumlahGaleri = 3;
+  final List<int> sisaDiminta = [];
+  int kegiatanDibuang = 0;
+  final List<File> _kegiatan = [];
 
   static File berkas() =>
       File('${Directory.systemTemp.path}/uji-swafoto.png')
@@ -70,10 +77,46 @@ class KameraPalsu implements KameraHp {
   }
 
   @override
+  Future<List<File>> ambilKegiatan({
+    required String untuk,
+    required int sisa,
+    bool galeri = false,
+  }) async {
+    dibuka.add((untuk: untuk, galeri: galeri));
+    sisaDiminta.add(sisa);
+    if (galat case final galat?) throw galat;
+    return batal
+        ? const []
+        : List.generate(galeri ? min(jumlahGaleri, sisa) : 1, (_) => foto());
+  }
+
+  /// Berkas baru untuk satu foto kegiatan.
+  File foto() {
+    final berkas = File(
+      '${Directory.systemTemp.path}/uji-kegiatan-${identityHashCode(this)}-${_kegiatan.length}.png',
+    )..writeAsBytesSync(_piksel);
+    _kegiatan.add(berkas);
+    return berkas;
+  }
+
+  @override
+  Future<List<File>> simpanKegiatan(List<File> foto) async => foto;
+
+  @override
+  Future<void> buangKegiatan() async {
+    kegiatanDibuang++;
+    for (final f in _kegiatan) {
+      if (f.existsSync()) f.deleteSync();
+    }
+  }
+
+  @override
   Duration get jedaPeriksa => Duration.zero;
 
   @override
-  Future<({String untuk, File foto})?> tertinggal() async {
+  Future<FotoTertinggal?> tertinggal({
+    bool Function(String untuk)? tanpaFoto,
+  }) async {
     final hasil = sisa;
     sisa = null;
     return hasil;
@@ -83,5 +126,5 @@ class KameraPalsu implements KameraHp {
   Future<void> bersihkanSisa() async {}
 
   @override
-  Future<void> buang({File? kecuali}) async => dibuang++;
+  Future<void> buang({List<File> kecuali = const []}) async => dibuang++;
 }

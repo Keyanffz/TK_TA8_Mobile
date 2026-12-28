@@ -17,6 +17,17 @@ void main() {
     return (KelasRepository(KlienApi(dio)), adaptor);
   }
 
+  test('kelas tahun ajaran lama tidak ditawarkan', () async {
+    final (repo, adaptor) = siapkan({
+      '/kelas': [
+        kelasDaftarContoh(1, 'TK A1'),
+        kelasDaftarContoh(9, 'TK B1', aktif: false),
+      ],
+    });
+    expect((await repo.aktif()).map((k) => (k.id, k.nama)), [(1, 'TK A1')]);
+    expect(adaptor.permintaan.single.queryParameters, {'per_page': 100});
+  });
+
   test('absensi yang belum dicatat cukup satu permintaan', () async {
     final (repo, adaptor) = siapkan({
       '/kelas/1/absensi-murid': absensiMuridContoh(),

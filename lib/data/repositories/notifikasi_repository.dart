@@ -22,9 +22,14 @@ class NotifikasiRepository {
 
   Future<void> baca(String id) => _klien.post('/notifikasi/$id/baca', (_) {});
 
-  /// Berlaku selama login ini berlaku. Backend melepasnya sendiri saat wali keluar.
-  Future<void> daftarkanHp(String alamatPush) =>
-      _klien.put('/wali/perangkat', (_) {}, isi: {'fcm_token': alamatPush});
+  /// Berlaku selama login ini berlaku. Backend melepasnya sendiri saat pengguna keluar.
+  /// Wali memakai alamat lama, supaya app ini tetap jalan dengan backend yang belum punya `/perangkat`.
+  Future<void> daftarkanHp(String alamatPush, {required bool staf}) =>
+      _klien.put(
+        staf ? '/perangkat' : '/wali/perangkat',
+        (_) {},
+        isi: {'fcm_token': alamatPush},
+      );
 
   Future<void> bacaSemua() => _klien.post('/notifikasi/baca-semua', (_) {});
 }

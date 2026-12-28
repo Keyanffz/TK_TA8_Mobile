@@ -198,6 +198,7 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     await _penyimpanan.kosongkan();
     await ref.read(pembukaBerkasProvider).bersihkan();
     await ref.read(kameraHpProvider).buang();
+    await ref.read(kameraHpProvider).buangKegiatan();
     return BelumMasuk(
       pesan: switch (sebab?.kode) {
         null => null,

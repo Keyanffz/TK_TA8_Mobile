@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -161,6 +162,61 @@ class KlienApi {
     return _badan(respons)['message'] as String;
   }
 
+  static const _potonganKirim = 32 * 1024;
+
+  /// Multipart dengan beberapa foto sekaligus. [saatMaju] mendapat bagian yang sudah terkirim, dari 0 sampai 1.
+  Future<T> kirimBanyakFoto<T>(
+    String path,
+    List<Uint8List> foto,
+    T Function(dynamic data) baca, {
+    Map<String, dynamic> isi = const {},
+    required void Function(double terkirim) saatMaju,
+  }) async {
+    final form = FormData.fromMap(isi);
+    for (final f in foto) {
+      form.files.add(
+        MapEntry(
+          'foto[]',
+          // Dipotong kecil supaya kemajuannya mengikuti yang benar-benar terkirim, bukan melompat per foto.
+          MultipartFile.fromStream(
+            () => Stream.fromIterable([
+              for (var i = 0; i < f.length; i += _potonganKirim)
+                Uint8List.sublistView(f, i, min(i + _potonganKirim, f.length)),
+            ]),
+            f.length,
+            filename: 'foto.jpg',
+          ),
+        ),
+      );
+    }
+    // Lamanya tergantung jumlah foto dan sinyalnya, jadi yang dibatasi lama berhentinya.
+    final batal = CancelToken();
+    Timer? macet;
+    void maju(int terkirim, int total) {
+      macet?.cancel();
+      if (terkirim < total) {
+        macet = Timer(const Duration(seconds: 30), batal.cancel);
+      }
+      saatMaju(total == 0 ? 1 : terkirim / total);
+    }
+
+    maju(0, 1);
+    try {
+      final respons = await _minta(
+        'POST',
+        path,
+        isi: form,
+        // Backend mengecilkan semua foto dulu sebelum membalas.
+        batasBalasan: const Duration(seconds: 90),
+        batal: batal,
+        saatMaju: maju,
+      );
+      return baca(_badan(respons)['data']);
+    } finally {
+      macet?.cancel();
+    }
+  }
+
   /// [baca] menerima isi `data` dari balasan `{ success, message, data, meta }`.
   Future<T> _kirim<T>(
     String metode,
@@ -188,6 +244,9 @@ class KlienApi {
     ResponseType? sebagai,
     bool denganToken = true,
     Duration? batasKirim,
+    Duration? batasBalasan,
+    CancelToken? batal,
+    void Function(int terkirim, int total)? saatMaju,
   }) async {
     final tokenDipakai = denganToken ? token : null;
     try {
@@ -195,10 +254,13 @@ class KlienApi {
         path,
         data: isi,
         queryParameters: query,
+        cancelToken: batal,
+        onSendProgress: saatMaju,
         options: Options(
           method: metode,
           responseType: sebagai,
           sendTimeout: batasKirim,
+          receiveTimeout: batasBalasan,
           headers: {
             if (tokenDipakai != null) 'Authorization': 'Bearer $tokenDipakai',
           },

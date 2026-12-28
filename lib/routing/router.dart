@@ -21,6 +21,8 @@ import '../ui/guru/guru_screen.dart';
 import '../ui/guru/tindakan_screen.dart';
 import '../ui/kabar/detail_kegiatan_screen.dart';
 import '../ui/kabar/detail_pengumuman_screen.dart';
+import '../ui/kabar/isian_kegiatan_screen.dart';
+import '../ui/kabar/isian_kegiatan_view_model.dart';
 import '../ui/kabar/kabar_screen.dart';
 import '../ui/kelas/detail_murid_screen.dart';
 import '../ui/kelas/kelas_screen.dart';
@@ -37,9 +39,11 @@ import 'rute.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final perubahan = ValueNotifier(0);
+  final utama = GlobalKey<NavigatorState>();
   ref.listen(sesiProvider, (_, _) => perubahan.value++);
 
   final router = GoRouter(
+    navigatorKey: utama,
     initialLocation: Rute.pembuka,
     refreshListenable: perubahan,
     // Alamat yang tidak dikenal, misalnya dari aplikasi lain.
@@ -62,7 +66,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 turunan: [
                   GoRoute(
                     path: 'absen/riwayat',
-                    builder: (_, _) => const RiwayatAbsensiScreen(),
+                    builder: (_, keadaan) => RiwayatAbsensiScreen(
+                      bulan: _tanggal(
+                        '${keadaan.uri.queryParameters['bulan']}-01',
+                      ),
+                    ),
                   ),
                   for (final mode in ModeAbsen.values)
                     GoRoute(
@@ -107,10 +115,28 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'notifikasi',
                     builder: (_, _) => const NotifikasiScreen(),
                   ),
+                  // Formulirnya menutupi menu bawah, jadi keluarnya hanya lewat tombol kembali.
+                  GoRoute(
+                    path: 'kegiatan/tambah',
+                    parentNavigatorKey: utama,
+                    builder: (_, keadaan) => IsianKegiatanScreen(
+                      terputus: keadaan.extra as DrafKegiatan?,
+                    ),
+                  ),
                   _detail(
                     'kegiatan',
                     Rute.semuaKegiatan,
                     DetailKegiatanScreen.new,
+                    turunan: [
+                      GoRoute(
+                        path: 'ubah',
+                        parentNavigatorKey: utama,
+                        builder: (_, keadaan) => IsianKegiatanScreen(
+                          id: _id(keadaan),
+                          terputus: keadaan.extra as DrafKegiatan?,
+                        ),
+                      ),
+                    ],
                   ),
                   _detail(
                     'pengumuman',

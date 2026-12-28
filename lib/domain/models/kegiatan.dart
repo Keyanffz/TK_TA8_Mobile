@@ -1,11 +1,37 @@
+import '../../utils/format.dart';
+
 class Foto {
-  const Foto({required this.kunci, required this.url, required this.caption});
+  const Foto({
+    required this.kunci,
+    required this.url,
+    required this.caption,
+    this.id,
+  });
 
   /// Alamatnya berganti di setiap balasan, jadi foto dikenali dari kunci ini.
   final String kunci;
   final String url;
   final String? caption;
+
+  /// Untuk menghapusnya. Null untuk lampiran pengumuman.
+  final int? id;
 }
+
+/// Yang diisi guru di formulir kegiatan, selain kelas dan fotonya.
+typedef IsianKegiatan = ({
+  String judul,
+  String tema,
+  DateTime tanggal,
+  String cerita,
+});
+
+/// Isi kiriman ke backend. Yang kosong dikirim kosong, supaya bisa dihapus saat mengubah.
+Map<String, dynamic> kirimanKegiatan(IsianKegiatan isian) => {
+  'judul': isian.judul,
+  'tema': isian.tema,
+  'tanggal': tanggalApi(isian.tanggal),
+  'deskripsi': isian.cerita,
+};
 
 class Kegiatan {
   const Kegiatan({
@@ -16,6 +42,7 @@ class Kegiatan {
     required this.tanggal,
     required this.kelas,
     required this.guru,
+    required this.idGuru,
     required this.foto,
   });
 
@@ -27,12 +54,14 @@ class Kegiatan {
     tanggal: DateTime.parse(json['tanggal'] as String),
     kelas: (json['kelas'] as Map<String, dynamic>)['nama'] as String,
     guru: (json['guru'] as Map<String, dynamic>)['nama'] as String,
+    idGuru: (json['guru'] as Map<String, dynamic>)['id'] as int,
     foto: [
       for (final f in json['foto'] as List)
         Foto(
           kunci: 'kegiatan-${(f as Map<String, dynamic>)['id']}',
           url: f['url'] as String,
           caption: f['caption'] as String?,
+          id: f['id'] as int,
         ),
     ],
   );
@@ -44,5 +73,15 @@ class Kegiatan {
   final DateTime tanggal;
   final String kelas;
   final String guru;
+
+  /// Profil guru yang mencatatnya, bukan id akunnya.
+  final int idGuru;
   final List<Foto> foto;
+
+  IsianKegiatan get isian => (
+    judul: judul,
+    tema: tema ?? '',
+    tanggal: tanggal,
+    cerita: deskripsi ?? '',
+  );
 }

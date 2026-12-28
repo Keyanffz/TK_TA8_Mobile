@@ -2,6 +2,27 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Fase 9, kegiatan dan push untuk guru dan Kepala Sekolah
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/kabar/isian_kegiatan_screen.dart`, `isian_kegiatan_view_model.dart`, `isian_foto.dart` | baru | formulir kegiatan baru dan ubah, fotonya, pengiriman, draf selama kamera terbuka, hapus kegiatan |
+| `lib/ui/kabar/kabar_screen.dart`, `detail_kegiatan_screen.dart` | ubah | tombol Tambah Kegiatan; Ubah dan Hapus untuk yang mencatat dan Kepala Sekolah |
+| `lib/data/repositories/kabar_repository.dart`, `kelas_repository.dart` | ubah | tambah, ubah, hapus, dan cari kegiatan kembar; daftar kelas aktif |
+| `lib/data/services/klien_api.dart` | ubah | `kirimBanyakFoto` dengan kemajuan, putus kalau 30 detik tidak maju |
+| `lib/data/services/kamera_hp.dart` | ubah | beberapa foto sekaligus dari galeri, folder sendiri untuk foto kegiatan, alur yang tetap dilanjutkan kalau kamera dibatalkan |
+| `lib/domain/models/kegiatan.dart`, `pengguna.dart` | ubah | id foto, id guru pencatat, isian formulir, siapa yang bisa mengurus |
+| `lib/data/repositories/notifikasi_repository.dart`, `lib/ui/notifikasi/push_view_model.dart`, `tawaran_push.dart` | ubah | HP guru dan Kepala Sekolah didaftarkan lewat `PUT /perangkat`, tawaran menurut perannya |
+| `lib/routing/rute.dart`, `router.dart` | ubah | rute formulir di atas menu bawah; path web kelas, guru, dan riwayat per bulan |
+| `lib/ui/absensi/riwayat_absensi_screen.dart`, `absen_view_model.dart` | ubah | riwayat bisa dibuka di bulan tertentu; pemulihan foto pindah ke menu |
+| `lib/ui/menu/menu_utama.dart`, `lib/ui/sesi/sesi_view_model.dart` | ubah | melanjutkan formulir kegiatan, bertanya sebelum ketukan push membuang isian, foto kegiatan dihapus saat keluar |
+| `lib/ui/core/foto_sekolah.dart`, `form/kolom_ketuk.dart`, `form/aturan_isian.dart` | ubah | `petak`, `tahunDulu`, dan `paling` |
+| `test/ui/kabar/` | baru | ViewModel dan tiap keadaan halaman |
+| `test/data/`, `test/routing/rute_test.dart`, `test/ui/push_test.dart`, `absensi_test.dart`, `staf_test.dart`, `guru/guru_view_model_test.dart`, `testing/` | ubah | kiriman beberapa foto, kamera, rute, push per peran, dan alat tiruannya |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md`, `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | pola formulir kegiatan dan push staf |
+
+Tanpa paket dan izin Android baru. Butuh `PUT /perangkat` di repo `TK_TA8_BE`; tanpa itu app tetap jalan, hanya push staf yang diam.
+
 ## 2026-12-28: Fase 7b, formulir data anak untuk wali
 
 | File | Jenis | Ringkasan |

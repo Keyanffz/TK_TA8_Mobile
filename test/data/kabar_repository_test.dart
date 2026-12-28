@@ -85,6 +85,88 @@ void main() {
     });
   });
 
+  group('mencatat kegiatan', () {
+    final IsianKegiatan isian = (
+      judul: 'Membatik daun',
+      tema: 'Lingkunganku',
+      tanggal: DateTime(2026, 12, 18),
+      cerita: 'Anak-anak mencetak pola daun di kain.',
+    );
+
+    test('dikirim bersama fotonya, hasilnya id yang baru', () async {
+      final repo = KabarRepository(
+        klien((_) => balasanJson(sukses({'id': 9}), status: 201)),
+      );
+      final id = await repo.tambahKegiatan(1, isian, [
+        Uint8List(3),
+        Uint8List(4),
+      ], saatMaju: (_) {});
+      expect(id, 9);
+      final form = adaptor.permintaan.single.data as FormData;
+      expect(Map.fromEntries(form.fields), {
+        'kelas_id': '1',
+        'judul': 'Membatik daun',
+        'tema': 'Lingkunganku',
+        'tanggal': '2026-12-18',
+        'deskripsi': 'Anak-anak mencetak pola daun di kain.',
+      });
+      expect(form.files, hasLength(2));
+    });
+
+    test('mengubah mengirim yang dikosongkan, tanpa kelas dan foto', () async {
+      final repo = KabarRepository(klien((_) => balasanJson(sukses(null))));
+      await repo.ubahKegiatan(5, (
+        judul: 'Membatik',
+        tema: '',
+        tanggal: DateTime(2026, 12, 18),
+        cerita: '',
+      ));
+      final p = adaptor.permintaan.single;
+      expect((p.method, p.path), ('PUT', '/kegiatan/5'));
+      expect(p.data, {
+        'judul': 'Membatik',
+        'tema': '',
+        'tanggal': '2026-12-18',
+        'deskripsi': '',
+      });
+    });
+
+    test('kegiatan kembar harus sama isinya, gurunya, dan fotonya', () async {
+      final repo = KabarRepository(
+        klien((_) => balasanJson(sukses([kegiatanContoh(id: 8)]))),
+      );
+      Future<int?> cari(IsianKegiatan isian, {int guru = 3, int foto = 2}) =>
+          repo.cariKegiatan(1, isian, idGuru: guru, jumlahFoto: foto);
+
+      expect(await cari(isian), 8);
+      expect(await cari(isian, guru: 4), isNull);
+      expect(await cari(isian, foto: 1), isNull);
+      expect(
+        await cari((
+          judul: 'Lain',
+          tema: isian.tema,
+          tanggal: isian.tanggal,
+          cerita: isian.cerita,
+        )),
+        isNull,
+      );
+      expect(adaptor.permintaan.last.queryParameters, {
+        'filter[kelas_id]': 1,
+        'sort': '-created_at',
+        'per_page': 5,
+      });
+    });
+
+    test('foto yang sudah terhapus dianggap berhasil', () async {
+      final repo = KabarRepository(
+        klien((_) => balasanJson(gagal('NOT_FOUND'), status: 404)),
+      );
+      await repo.hapusFotoKegiatan(51);
+      adaptor.balas = (_) => balasanJson(gagal('FORBIDDEN'), status: 403);
+      expect(repo.hapusFotoKegiatan(51), throwsA(isA<GalatApi>()));
+    });
+  });
+
   group('gudang foto', () {
     late Directory folder;
     setUp(() async {

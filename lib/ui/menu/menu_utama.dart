@@ -16,6 +16,8 @@ import '../akun/versi_view_model.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/titik_penanda.dart';
 import '../guru/guru_view_model.dart';
+import '../kabar/isian_kegiatan_screen.dart';
+import '../kabar/isian_kegiatan_view_model.dart';
 import '../kelas/kelas_view_model.dart';
 import '../kelas/tinggalkan_isian.dart';
 import '../notifikasi/lonceng.dart';
@@ -65,7 +67,7 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(absensiHarianProvider)
           ..invalidate(rekapGuruProvider);
         ref.read(pushProvider.notifier).periksaLagi();
-        _lanjutkanAbsen();
+        _lanjutkanFoto();
       },
     );
     _ketukan = ref.read(pushHpProvider).ketukan.listen(_bukaDariPush);
@@ -77,17 +79,42 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
       tawarkanPush(context, ref);
     });
     if (ref.read(sesiProvider).value is StafMasuk) {
-      ref.read(kameraHpProvider).bersihkanSisa().then((_) => _lanjutkanAbsen());
+      ref
+          .read(kameraHpProvider)
+          .bersihkanSisa()
+          .then((_) => _lanjutkanFoto(baruDibuka: true));
     }
   }
 
   /// Android bisa mematikan app selama kamera terbuka. Fotonya tidak hilang, jadi alurnya dibuka lagi.
-  Future<void> _lanjutkanAbsen() async {
+  Future<void> _lanjutkanFoto({bool baruDibuka = false}) async {
     if (!mounted || ref.read(sesiProvider).value is! StafMasuk) return;
-    final terputus = await pulihkanAbsen(ref.read(kameraHpProvider));
-    if (terputus == null || !mounted) return;
-    final IsianAbsen(:mode, :idSusulan) = terputus.isian;
-    context.go(Rute.absen(mode, idSusulan), extra: terputus);
+    final kamera = ref.read(kameraHpProvider);
+    // Kalau kameranya dibatalkan, isian kegiatan dan foto lainnya tetap dilanjutkan. Hanya saat app baru dibuka: selama
+    // app hidup, formulirnya masih terbuka di belakang kamera.
+    final sisa = await kamera.tertinggal(
+      tanpaFoto: baruDibuka
+          ? (untuk) => DrafKegiatan.dariTeks(untuk) != null
+          : null,
+    );
+    if (sisa == null) return;
+    final (:untuk, :foto) = sisa;
+    if (untuk == untukLampiran) return kamera.buang();
+    if (DrafKegiatan.dariTeks(untuk) case final draf?) {
+      final lengkap = draf.ditambah(await kamera.simpanKegiatan(foto));
+      if (!mounted) return;
+      final id = draf.id;
+      return context.go(
+        id == null ? Rute.tambahKegiatan : Rute.ubahKegiatan(id),
+        extra: lengkap,
+      );
+    }
+    if (!mounted) return;
+    final isian = IsianAbsen.dariTeks(untuk);
+    context.go(
+      Rute.absen(isian.mode, isian.idSusulan),
+      extra: (isian: isian, foto: foto.last),
+    );
   }
 
   static const _cabangAkun = 3;
@@ -103,9 +130,10 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
     widget.cangkang.goBranch(cabang, initialLocation: diulang);
   }
 
-  void _bukaDariPush(KetukanPush ketukan) {
+  Future<void> _bukaDariPush(KetukanPush ketukan) async {
     final id = ketukan.id;
     if (id != null) ref.read(pushProvider.notifier).tandaiDibaca(id);
+    if (!await tinggalkanKegiatan(context, ref) || !mounted) return;
     context.go(ruteDariWeb(ketukan.url) ?? Rute.notifikasi);
   }
 

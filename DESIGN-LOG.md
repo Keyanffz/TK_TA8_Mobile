@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Formulir kegiatan dan fotonya
+- Perubahan: tombol "Tambah Kegiatan" di atas daftar kegiatan; satu formulir untuk kegiatan baru dan mengubahnya, menutupi menu bawah; foto dalam petak tiga kolom; kemajuan kiriman di tombolnya; "Ubah" dan "Hapus" di detail kegiatan
+- Alasan: menu bawah yang tetap ada berarti lima jalan keluar yang masing-masing harus bertanya, dan kiriman foto yang selesai saat guru di tab lain akan menarik halamannya. Dengan ditutupi, jalan keluarnya satu
+- Tidak dipakai: halaman terpisah untuk mengelola foto seperti di web, karena menambah satu langkah; bilah kemajuan sendiri, karena tombolnya sudah ada di tempat yang sedang dilihat; warna merah untuk Hapus, karena merah di app ini berarti terlambat atau galat; keterangan dan urutan foto, menunggu permintaan guru
+- Dampak: Kabar bagian Kegiatan dan detail kegiatan untuk guru dan Kepala Sekolah. Tampilan wali tidak berubah
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Formulir data anak per bagian
 - Perubahan: tombol "Lengkapi di Web" diganti formulir di app, satu bagian per layar dengan 1 sampai 11 isian; tiap bagian disimpan sendiri; kemajuannya di blok hijau; satu baris pengingat di Beranda wali, di bawah tagihan dan info sekolah. Isian tanggal dan daftar panjang jadi komponen bersama berupa tombol, bukan kolom teks yang dikunci
 - Alasan: wali mengisi dari HP sebentar-sebentar. Dengan simpan per bagian, yang hilang kalau terputus paling banyak satu layar, dan data keluarga tidak perlu disimpan di HP

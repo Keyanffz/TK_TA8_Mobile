@@ -53,6 +53,7 @@ class FotoSekolah extends ConsumerWidget {
     required this.label,
     this.fit = BoxFit.cover,
     this.latar = Warna.hijauLembut,
+    this.petak = false,
     super.key,
   });
 
@@ -62,6 +63,9 @@ class FotoSekolah extends ConsumerWidget {
   final String label;
   final BoxFit fit;
   final Color latar;
+
+  /// Petak kecil di grid tiga kolom: didekode sekecil itu, dan gagalnya cukup ikon.
+  final bool petak;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -76,27 +80,42 @@ class FotoSekolah extends ConsumerWidget {
           // Foto aslinya selebar 1600; didekode selebar layar supaya hemat memori.
           image: ResizeImage(
             _PenyediaFoto(foto, ref.watch(gudangFotoProvider)),
-            width: (media.size.width * media.devicePixelRatio).round(),
+            width: (media.size.width * media.devicePixelRatio / (petak ? 3 : 1))
+                .round(),
           ),
           fit: fit,
           excludeFromSemantics: true,
           gaplessPlayback: true,
           errorBuilder: (_, _, _) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                'Foto gagal dimuat. Tarik halaman ke bawah untuk memuat ulang.',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: latar == Warna.hijauLembut
-                      ? Warna.hijauTua
-                      : Colors.white,
-                ),
-              ),
-            ),
+            child: petak
+                ? const IkonFotoRusak()
+                : Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      'Foto gagal dimuat. Tarik halaman ke bawah untuk memuat ulang.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: latar == Warna.hijauLembut
+                            ? Warna.hijauTua
+                            : Colors.white,
+                      ),
+                    ),
+                  ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Pengganti foto yang petaknya terlalu kecil untuk tulisan.
+class IkonFotoRusak extends StatelessWidget {
+  const IkonFotoRusak({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Icon(
+    Icons.broken_image_outlined,
+    color: Warna.teksRedup,
+    semanticLabel: 'Foto tidak bisa ditampilkan',
+  );
 }

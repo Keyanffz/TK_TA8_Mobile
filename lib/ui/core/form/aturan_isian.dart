@@ -7,11 +7,13 @@ abstract final class AturanIsian {
       (nilai) {
         final isi = nilai?.trim() ?? '';
         if (isi.isEmpty) return '$nama wajib diisi.';
-        if (maksimal != null && isi.length > maksimal) {
-          return '$nama maksimal $maksimal karakter.';
-        }
-        return null;
+        return maksimal == null ? null : paling(nama, maksimal)(nilai);
       };
+
+  static String? Function(String?) paling(String nama, int maksimal) =>
+      (nilai) => (nilai?.trim().length ?? 0) > maksimal
+      ? '$nama maksimal $maksimal karakter.'
+      : null;
 
   static String? passwordBaru(String? nilai) {
     final isi = nilai ?? '';

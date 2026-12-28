@@ -54,17 +54,6 @@ typedef AbsenTerputus = ({IsianAbsen isian, File foto});
 /// Penanda foto lampiran koreksi, yang alurnya tidak dibuka lagi kalau app dimatikan Android.
 const untukLampiran = 'lampiran';
 
-/// Alur yang fotonya diambil sesaat sebelum app dimatikan Android, atau null.
-Future<AbsenTerputus?> pulihkanAbsen(KameraHp kamera) async {
-  final sisa = await kamera.tertinggal();
-  if (sisa == null) return null;
-  if (sisa.untuk == untukLampiran) {
-    await kamera.buang();
-    return null;
-  }
-  return (isian: IsianAbsen.dariTeks(sisa.untuk), foto: sisa.foto);
-}
-
 sealed class KeadaanLokasi {
   const KeadaanLokasi();
 }

@@ -12,7 +12,10 @@ import '../core/tema/warna.dart';
 import 'absensi_view_model.dart';
 
 class RiwayatAbsensiScreen extends ConsumerStatefulWidget {
-  const RiwayatAbsensiScreen({super.key});
+  const RiwayatAbsensiScreen({this.bulan, super.key});
+
+  /// Tanggal 1 bulan yang dibuka lewat notifikasi. Null untuk bulan ini.
+  final DateTime? bulan;
 
   @override
   ConsumerState<RiwayatAbsensiScreen> createState() =>
@@ -28,6 +31,18 @@ class _RiwayatAbsensiScreenState extends ConsumerState<RiwayatAbsensiScreen> {
     super.initState();
     final kini = sekarangDiSekolah();
     _bulan = _bulanIni = DateTime(kini.year, kini.month);
+    _ikutiAlamat();
+  }
+
+  @override
+  void didUpdateWidget(RiwayatAbsensiScreen lama) {
+    super.didUpdateWidget(lama);
+    if (widget.bulan != lama.bulan) _ikutiAlamat();
+  }
+
+  void _ikutiAlamat() {
+    final bulan = widget.bulan;
+    if (bulan != null && bulan.isBefore(_bulanIni)) _bulan = bulan;
   }
 
   @override

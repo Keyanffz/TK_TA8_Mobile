@@ -3,17 +3,25 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/push_hp.dart';
 import '../core/tema/warna.dart';
+import '../sesi/sesi_view_model.dart';
 import 'push_view_model.dart';
 
 /// Penjelasan sebelum pertanyaan izin dari Android, yang hanya boleh muncul dua kali.
 Future<void> tawarkanPush(BuildContext context, WidgetRef ref) async {
   final aksi = ref.read(pushProvider.notifier);
+  final yangDikabarkan = switch (ref.read(sesiProvider).value) {
+    StafMasuk(:final staf) when staf.kepalaSekolah =>
+      'pendaftar PPDB baru atau wali murid yang menautkan anaknya',
+    StafMasuk() =>
+      'pengumuman sekolah, absensi yang dikoreksi, atau akses absen susulan',
+    _ => 'tagihan baru, pembayaran yang dicatat, atau pengumuman sekolah',
+  };
   final mau = await showDialog<bool>(
     context: context,
     builder: (konteks) => AlertDialog(
       title: const Text('Nyalakan notifikasi?'),
-      content: const Text(
-        'Anda langsung tahu saat ada tagihan baru, pembayaran yang dicatat, atau pengumuman sekolah, tanpa membuka aplikasi.',
+      content: Text(
+        'Anda langsung tahu saat ada $yangDikabarkan, tanpa membuka aplikasi.',
       ),
       actions: [
         TextButton(

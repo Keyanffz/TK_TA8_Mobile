@@ -1,3 +1,5 @@
+import 'kegiatan.dart';
+
 enum StatusMurid {
   aktif('Aktif'),
   lulus('Lulus'),
@@ -58,6 +60,7 @@ class Staf extends Akun {
     required this.nama,
     required this.email,
     required this.kepalaSekolah,
+    this.idGuru,
   });
 
   factory Staf.fromJson(Map<String, dynamic> json) => Staf(
@@ -65,12 +68,20 @@ class Staf extends Akun {
     nama: json['name'] as String,
     email: json['email'] as String,
     kepalaSekolah: json['role'] == 'super_admin',
+    idGuru: (json['guru'] as Map<String, dynamic>?)?['id'] as int?,
   );
 
   final int id;
   final String nama;
   final String email;
   final bool kepalaSekolah;
+
+  /// Profil gurunya, yang disebut sebagai pencatat kegiatan kelas. Berbeda dari [id] akunnya.
+  final int? idGuru;
+
+  /// Guru hanya mengurus kegiatan yang dicatatnya sendiri, Kepala Sekolah semuanya.
+  bool bisaMengurus(Kegiatan kegiatan) =>
+      kepalaSekolah || kegiatan.idGuru == idGuru;
 
   String get jabatan => kepalaSekolah ? 'Kepala Sekolah' : 'Guru';
 }

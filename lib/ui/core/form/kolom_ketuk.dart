@@ -85,7 +85,7 @@ class _KolomKetukState extends State<_KolomKetuk> {
   );
 }
 
-/// Satu tanggal, dipilih dari tahunnya dulu. Untuk tanggal lahir.
+/// Satu tanggal. Untuk tanggal lahir, tahunnya dipilih dulu.
 class KolomTanggal extends StatelessWidget {
   const KolomTanggal({
     required this.label,
@@ -93,6 +93,7 @@ class KolomTanggal extends StatelessWidget {
     required this.palingAwal,
     required this.palingAkhir,
     required this.saatDipilih,
+    this.tahunDulu = true,
     this.nilai,
     this.validator,
     this.galat,
@@ -100,6 +101,7 @@ class KolomTanggal extends StatelessWidget {
   });
 
   final String label;
+  final bool tahunDulu;
 
   /// Tanggal yang terbuka selama belum ada yang dipilih.
   final DateTime bukaDi;
@@ -124,7 +126,9 @@ class KolomTanggal extends StatelessWidget {
       final pilihan = await showDatePicker(
         context: context,
         helpText: label,
-        initialDatePickerMode: DatePickerMode.year,
+        initialDatePickerMode: tahunDulu
+            ? DatePickerMode.year
+            : DatePickerMode.day,
         firstDate: palingAwal,
         initialDate: nilai ?? bukaDi,
         lastDate: palingAkhir,

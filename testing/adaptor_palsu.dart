@@ -10,6 +10,9 @@ class AdaptorPalsu implements HttpClientAdapter {
   ResponseBody Function(RequestOptions) balas;
   final List<RequestOptions> permintaan = [];
 
+  /// Selama belum selesai, kiriman selain GET belum dibalas.
+  Future<void>? tahan;
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -17,6 +20,8 @@ class AdaptorPalsu implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     permintaan.add(options);
+    if (options.onSendProgress != null) await requestStream?.drain<void>();
+    if (options.method != 'GET') await tahan;
     return balas(options);
   }
 

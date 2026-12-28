@@ -56,6 +56,11 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Yang bisa dilakukan untuk satu orang ditaruh di halaman detailnya sebagai baris bergaris, sesudah foto dan rinciannya. Yang tidak bisa dilakukan tidak ditampilkan.
 - Formulir panjang dibagi per bagian, satu bagian per layar, dan tiap bagian disimpan sendiri supaya bisa dilanjutkan kapan saja. Yang sudah terisi tidak ditanyakan lagi, dan bagian yang lengkap dilewati. "Bagian 2 dari 6" dan bilahnya di blok hijau, lewat `bawah`, supaya tetap terlihat saat digulir.
 - Tombol utamanya "Simpan dan Lanjut", dan "Simpan" di bagian terakhir. Di bawahnya "Isi Nanti", atau "Isi Sisanya Nanti" kalau sebagian sudah diisi: yang sudah diisi disimpan, yang wajib menyusul. Bagian yang semuanya boleh kosong memakai "Lewati".
+- Formulir yang membuat atau mengubah satu benda (kegiatan) menutupi menu bawah, jadi keluarnya hanya lewat tombol kembali, dan papan ketik serta fotonya dapat tempat lebih. Yang sudah pasti tidak ditanyakan: kelas yang cuma satu ditulis sebagai kalimat.
+- Foto di formulir: petak tiga kolom dengan tombol hapus di pojoknya, urutannya sama dengan yang dilihat wali. Tombol "Ambil Foto" dan "Pilih dari Galeri" di bawahnya, dan diganti keterangan saat batasnya tercapai.
+- Kiriman yang bisa lama (beberapa foto) menyebut kemajuannya di tombol: "Mengirim foto 36%", lalu "Menyimpan...". Isiannya terkunci selama itu.
+- Yang mencatat sesuatu bisa mengurusnya dari halaman detailnya, lewat tombol teks "Ubah" dan "Hapus" di bawah isinya, sebelum fotonya. Orang lain tidak melihat tombolnya.
+- Tombol untuk menambah ada di atas daftarnya dan ikut bergulir. Tetap tampil selama datanya dimuat, supaya daftarnya tidak melompat turun.
 - Isian wajib tidak diberi tanda; yang boleh kosong berlabel "(opsional)". Kalau satu bagian semuanya opsional, cukup satu kalimat di atasnya.
 - Isian yang bergantung pada jawaban lain muncul tepat di bawahnya, tidak ditampilkan dulu dalam keadaan mati.
 - Akibat yang tidak bisa dibatalkan disebut di form tepat di atas tombol kirim, hanya saat pilihan itu dipilih. Tanpa dialog tambahan. Dialog hanya untuk tindakan yang tidak punya form, misalnya mencabut akses.
@@ -121,12 +126,12 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `Grup` | `lib/ui/core/kartu.dart` | kotak yang dibaca sendiri-sendiri: tagihan, pembayaran, pengumuman, notifikasi, agenda | rincian dan menu |
 | `Grup.menyatu` | `lib/ui/core/kartu.dart` | satu kotak bergaris: rincian, daftar anak, menu Akun | isi yang panjangnya berbeda-beda |
 | `BarisTautan`, `BarisRincian` | `lib/ui/core/baris.dart` | baris di dalam `Grup`: membuka halaman lain (boleh dengan `lencana` status), atau label dan nilainya | di luar `Grup` |
-| `FotoSekolah` | `lib/ui/core/foto_sekolah.dart` | foto kegiatan dan pengumuman, disimpan sementara di HP; wajib diberi nama untuk pembaca layar | gambar dari `assets/`, foto absensi (pakai `FotoAbsensi`) |
+| `FotoSekolah` | `lib/ui/core/foto_sekolah.dart` | foto kegiatan dan pengumuman, disimpan sementara di HP; wajib diberi nama untuk pembaca layar; `petak` untuk grid tiga kolom | gambar dari `assets/`, foto absensi (pakai `FotoAbsensi`) |
 | `TombolBukaPdf` | `lib/ui/core/buka_pdf.dart` | kwitansi dan lampiran | tautan web |
 | `TombolMuatLagi` | `lib/ui/core/daftar_bertahap.dart` | akhir daftar yang dipaginasi | memuat ulang (cukup ditarik) |
 | `KotakCatatan` | `lib/ui/core/kartu.dart` | catatan berikon di dalam `KartuUtama`: cara bayar, lokasi | galat form (pakai `PesanGalat`) |
 | `PilihanRadio` | `lib/ui/core/form/pilihan_radio.dart` | satu pilihan wajib, paling banyak empat dan pendek | pilihan yang banyak atau boleh dikosongkan (pakai `KolomPilihan`) |
-| `KolomPilihan`, `KolomTanggal` | `lib/ui/core/form/kolom_ketuk.dart` | satu dari daftar panjang yang terbuka dari bawah layar, dan tanggal lahir | tanggal di atas daftar (pakai `PemilihTanggal`) |
+| `KolomPilihan`, `KolomTanggal` | `lib/ui/core/form/kolom_ketuk.dart` | satu dari daftar panjang yang terbuka dari bawah layar, dan tanggal di dalam form; `tahunDulu: false` untuk selain tanggal lahir | tanggal di atas daftar (pakai `PemilihTanggal`) |
 | `IsianAnak` | `lib/ui/akun/isian_anak.dart` | satu isian formulir data anak menurut nama field-nya di API | form lain |
 | `PemilihBulan`, `PemilihTanggal` | `lib/ui/core/pemilih_bulan.dart` | daftar per bulan (agenda, riwayat, rekap) atau per tanggal sampai hari ini (absensi murid) | tanggal lahir (pakai `KolomTanggal`) |
 | `HalamanBagian` | `lib/ui/core/pil_bagian.dart` | tab dengan beberapa bagian sejajar; bagian yang terbuka tercatat di alamat halaman | satu bagian saja (pakai `Halaman`) |
@@ -134,7 +139,8 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `RekapBulanan` | `lib/ui/core/rekap_bulanan.dart` | jumlah tiap status per orang dalam satu bulan | rincian per tanggal |
 | `FotoAbsensi` | `lib/ui/guru/foto_absensi.dart` | swafoto dan lampiran orang lain, utuh dan hanya di memori | foto kegiatan (pakai `FotoSekolah`) |
 | `bukaFotoPenuh` | `lib/ui/core/foto_penuh.dart` | memperbesar foto selayar penuh | - |
-| `PratinjauFoto` | `lib/ui/core/pratinjau_foto.dart` | foto dari HP sebelum dikirim | foto dari backend |
+| `PratinjauFoto` | `lib/ui/core/pratinjau_foto.dart` | satu foto dari HP sebelum dikirim | foto dari backend, beberapa foto (pakai `IsianFoto`) |
+| `IsianFoto` | `lib/ui/kabar/isian_foto.dart` | beberapa foto di formulir kegiatan, yang tersimpan dan yang baru | swafoto dan lampiran |
 | `TombolPilih` | `lib/ui/core/tombol_pilih.dart` | yang sedang ditampilkan di pojok kanan atas: anak, kelas | pilihan di dalam isi halaman |
 | `KepalaNama` | `lib/ui/core/kartu.dart` | orang yang punya halaman ini, di `KartuUtama` | baris daftar |
 | `KotakKosong` | `lib/ui/core/kartu.dart` | satu kalimat pengganti daftar yang kosong atau terkunci | galat memuat (pakai `TampilanGalat`) |
