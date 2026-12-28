@@ -46,7 +46,7 @@ class _IsiHtmlState extends ConsumerState<IsiHtml> {
     final papan = ScaffoldMessenger.of(context);
     if (await ref.read(pembukaTautanProvider).buka(uri)) return;
     papan.showSnackBar(
-      SnackBar(content: Text('Tautan tidak bisa dibuka di HP ini: $uri')),
+      SnackBar(content: Text('Tautan tidak dapat dibuka di HP ini: $uri')),
     );
   }
 

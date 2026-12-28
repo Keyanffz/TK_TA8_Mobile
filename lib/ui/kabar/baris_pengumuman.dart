@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/pengumuman.dart';
+import '../core/kartu.dart';
 import '../core/tema/warna.dart';
 
 /// Satu pengumuman di dalam `Grup`.
@@ -24,8 +25,7 @@ class BarisPengumuman extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: saatDiketuk,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        child: IsiKotak(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -37,13 +37,13 @@ class BarisPengumuman extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-              Text(p.judul, style: huruf.titleLarge),
+              Text(p.judul, style: huruf.titleMedium),
               const SizedBox(height: 4),
               Text(
                 p.cuplikan,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: huruf.bodyMedium,
+                style: huruf.bodyLarge,
               ),
               const SizedBox(height: 8),
               Wrap(

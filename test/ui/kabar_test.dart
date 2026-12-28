@@ -1,6 +1,7 @@
 import 'package:app/data/services/klien_api.dart';
 import 'package:app/ui/beranda/pemilih_anak.dart';
 import 'package:app/ui/core/kartu.dart';
+import 'package:app/ui/core/tema/ukuran.dart';
 import 'package:app/ui/kabar/baris_pengumuman.dart';
 import 'package:app/utils/format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -77,7 +78,7 @@ void main() {
     final kotak = find.byType(BarisPengumuman);
     expect(
       tester.getTopLeft(kotak.at(1)).dy - tester.getBottomLeft(kotak.first).dy,
-      12,
+      Ukuran.antarKotak,
     );
   });
 

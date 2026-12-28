@@ -159,7 +159,7 @@ class IsianAnak extends StatelessWidget {
       'jumlah_saudara_angkat' => _angka(
         2,
         AturanIsian.antara(0, 20),
-        contoh: '0 kalau tidak ada',
+        contoh: '0 jika tidak ada',
       ),
       'jarak_rumah_km' => _desimal(2, AturanIsian.antara(0, 999)),
       'tinggi_badan' => _desimal(1, AturanIsian.antara(30, 200)),

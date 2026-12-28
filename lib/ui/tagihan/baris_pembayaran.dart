@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/tagihan.dart';
 import '../../utils/format.dart';
+import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/petak_tanggal.dart';
 import '../core/tema/warna.dart';
@@ -21,8 +22,7 @@ class BarisPembayaran extends StatelessWidget {
     final alasan = p.alasan;
     final tanggal = formatTanggal(p.tanggal);
 
-    return Padding(
-      padding: const EdgeInsets.all(12),
+    return IsiKotak(
       child: Row(
         children: [
           if (tagihan == null)
@@ -50,11 +50,11 @@ class BarisPembayaran extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(formatRupiah(p.jumlah), style: huruf.titleLarge),
+                        Text(formatRupiah(p.jumlah), style: huruf.titleMedium),
                         Text(
                           tagihan == null ? '${p.cara}, $tanggal' : p.cara,
                           semanticsLabel: '${p.cara}, $tanggal',
-                          style: huruf.bodyMedium?.copyWith(
+                          style: huruf.bodyLarge?.copyWith(
                             color: Warna.teksRedup,
                           ),
                         ),
@@ -67,7 +67,7 @@ class BarisPembayaran extends StatelessWidget {
                   ],
                 ),
                 if (alasan != null)
-                  Text('Alasan: $alasan', style: huruf.bodyMedium),
+                  Text('Alasan: $alasan', style: huruf.bodyLarge),
               ],
             ),
           ),

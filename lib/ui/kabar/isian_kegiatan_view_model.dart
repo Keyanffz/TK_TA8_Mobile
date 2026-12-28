@@ -199,7 +199,7 @@ class IsianKegiatanViewModel extends Notifier<KeadaanFoto> {
         galeri: galeri,
       );
     } on PlatformException catch (_) {
-      galat = galeri ? 'Ada foto yang tidak bisa dibuka. Pilih foto lain.' : 'Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakai kamera, lalu coba lagi.';
+      galat = galeri ? 'Ada foto yang tidak dapat dibuka. Pilih foto lain.' : 'Kamera tidak dapat dibuka. Tutup aplikasi lain yang menggunakan kamera, lalu coba lagi.';
     }
     if (!ref.mounted) {
       await kamera.buangKegiatan();
@@ -292,7 +292,7 @@ class IsianKegiatanViewModel extends Notifier<KeadaanFoto> {
     ];
     if (ada.length < state.baru.length) {
       const pesan =
-          'Ada foto yang sudah tidak ada di HP. Tambahkan lagi fotonya, lalu simpan.';
+          'Ada foto yang sudah tidak ada di HP. Tambahkan foto itu kembali, lalu simpan.';
       _ubah(baru: ada);
       throw const GalatApi(KodeGalat.isianSalah, pesan);
     }

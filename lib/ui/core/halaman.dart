@@ -1,11 +1,12 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/galat_api.dart';
+import 'bilah_status.dart';
 import 'gerak.dart';
 import 'kartu.dart';
 import 'tampilan_galat.dart';
+import 'tema/ukuran.dart';
 import 'tema/warna.dart';
 
 /// Kerangka halaman di dalam menu: judul di blok hijau yang diam, isi bergulir di bawahnya.
@@ -64,13 +65,10 @@ class Halaman extends StatelessWidget {
             ],
           );
     final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 13;
-    return AnnotatedRegion(
-      value: SystemUiOverlayStyle.light.copyWith(
-        systemNavigationBarIconBrightness: Brightness.dark,
-      ),
-      child: Scaffold(
-        backgroundColor: Warna.latarMenu,
-        body: Column(
+    return Scaffold(
+      backgroundColor: Warna.latarMenu,
+      body: BilahStatus(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ColoredBox(
@@ -124,13 +122,7 @@ class Halaman extends StatelessWidget {
                   ),
                 ),
               ),
-            Expanded(
-              child: MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                child: isi,
-              ),
-            ),
+            Expanded(child: isi),
           ],
         ),
       ),
@@ -160,7 +152,10 @@ class GulirHalaman extends StatelessWidget {
     padding: EdgeInsets.fromLTRB(20, jarakAtas, 20, 24),
     children: [
       ?kepala,
-      if (utama != null) ...[utama!, const SizedBox(height: 24)],
+      if (utama != null) ...[
+        utama!,
+        const SizedBox(height: Ukuran.antarBagian),
+      ],
       ...lainnya,
     ],
   );

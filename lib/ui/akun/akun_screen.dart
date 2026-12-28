@@ -6,6 +6,7 @@ import '../../routing/rute.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../staf/akun_staf_screen.dart';
 import '../sesi/sesi_view_model.dart';
 import '../sesi/tombol_keluar.dart';
@@ -16,7 +17,6 @@ class AkunScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final huruf = Theme.of(context).textTheme;
     final sesi = ref.watch(sesiProvider).value;
     if (sesi is StafMasuk) return AkunStafScreen(sesi.staf);
     if (sesi is! WaliMasuk) return const SizedBox.shrink();
@@ -32,9 +32,8 @@ class AkunScreen extends ConsumerWidget {
           ),
         ),
         lainnya: [
-          Text('Anak', style: huruf.titleLarge),
-          const SizedBox(height: 8),
-          Grup.menyatu([
+          const JudulBagian('Anak'),
+          Grup([
             for (final anak in pengguna.anak)
               BarisTautan(
                 kiri: Bulatan.inisial(anak.namaPanggilan),
@@ -47,8 +46,8 @@ class AkunScreen extends ConsumerWidget {
               saatDiketuk: () => context.go(Rute.tambahAnak),
             ),
           ]),
-          const SizedBox(height: 24),
-          Grup.menyatu([
+          const SizedBox(height: Ukuran.antarBagian),
+          Grup([
             BarisTautan(
               judul: 'Profil Saya',
               saatDiketuk: () => context.go(Rute.profil),
@@ -58,7 +57,7 @@ class AkunScreen extends ConsumerWidget {
               saatDiketuk: () => context.go(Rute.password),
             ),
             const BarisVersi(),
-            const TombolKeluar(padding: EdgeInsets.all(16)),
+            const TombolKeluar(baris: true),
           ]),
         ],
       ),

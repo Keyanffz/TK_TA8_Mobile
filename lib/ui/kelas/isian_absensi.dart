@@ -12,12 +12,13 @@ import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/pemilih_bulan.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import 'kelas_view_model.dart';
 import 'tinggalkan_isian.dart';
 
 const kelasTanpaMurid =
-    'Belum ada murid di kelas ini. Kepala Sekolah yang menempatkan murid ke kelas.';
+    'Belum ada murid di kelas ini. Penempatan murid ke kelas dilakukan oleh Kepala Sekolah.';
 
 /// Absensi satu kelas di satu tanggal. Semua murid bawaannya hadir, guru hanya mengubah yang tidak masuk.
 class IsianAbsensi extends ConsumerStatefulWidget {
@@ -122,12 +123,12 @@ class _IsianAbsensiState extends ConsumerState<IsianAbsensi> {
     }
     return [
       if (alasan == null) _Status(absensi) else KotakKosong(alasan),
-      const SizedBox(height: 16),
+      const SizedBox(height: Ukuran.keIsi),
       // Tanpa catatan, daftar di tanggal yang terkunci hanya akan terbaca seolah semuanya hadir.
       if (alasan == null || absensi.tercatat)
         IgnorePointer(
           ignoring: ref.watch(simpanAbsensiProvider).mengirim,
-          child: Grup.menyatu([
+          child: Grup([
             for (final m in absensi.murid)
               _BarisMurid(
                 m,
@@ -176,9 +177,9 @@ class _Status extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             !tercatat
-                ? 'Semua murid dianggap hadir. Ketuk nama yang tidak masuk, lalu simpan.'
+                ? 'Semua murid dianggap hadir. Ketuk nama murid yang tidak masuk, lalu simpan.'
                 : belumDicatat > 0
-                ? '$belumDicatat murid belum ikut dicatat. Simpan lagi supaya lengkap.'
+                ? '$belumDicatat murid belum tercatat. Simpan lagi agar lengkap.'
                 : berubah
                 ? 'Ada perubahan yang belum disimpan.'
                 : absensi.ringkasan,
@@ -313,37 +314,33 @@ class _BarisMuridState extends State<_BarisMurid> {
             style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           )
         : LencanaStatus.absensiMurid(isian.status);
-    final kepala = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 68),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
-        child: Row(
-          children: [
-            Expanded(
-              child: hurufBesar
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [teks, const SizedBox(height: 4), status],
-                    )
-                  : Row(
-                      children: [
-                        Expanded(child: teks),
-                        const SizedBox(width: 12),
-                        status,
-                      ],
-                    ),
+    final kepala = IsiKotak(
+      child: Row(
+        children: [
+          Expanded(
+            child: hurufBesar
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [teks, const SizedBox(height: 4), status],
+                  )
+                : Row(
+                    children: [
+                      Expanded(child: teks),
+                      const SizedBox(width: 12),
+                      status,
+                    ],
+                  ),
+          ),
+          if (widget.saatDiketuk != null) ...[
+            const SizedBox(width: 4),
+            Icon(
+              widget.terbuka
+                  ? Icons.expand_less_rounded
+                  : Icons.expand_more_rounded,
+              color: Warna.hijauTua,
             ),
-            if (widget.saatDiketuk != null) ...[
-              const SizedBox(width: 4),
-              Icon(
-                widget.terbuka
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
-                color: Warna.hijauTua,
-              ),
-            ],
           ],
-        ),
+        ],
       ),
     );
     final pilihan = widget.terbuka
@@ -378,7 +375,7 @@ class _BarisMuridState extends State<_BarisMurid> {
   }
 
   Widget _pilihan(CatatanMurid isian, {required bool hurufBesar}) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    padding: const EdgeInsets.fromLTRB(Ukuran.isi, 0, Ukuran.isi, Ukuran.isi),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

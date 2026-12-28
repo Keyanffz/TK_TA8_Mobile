@@ -153,7 +153,7 @@ class AbsenViewModel extends Notifier<KeadaanAbsen> {
     try {
       foto = await kamera.ambil(untuk: isian.keTeks(), galeri: galeri);
     } on PlatformException catch (_) {
-      galat = galeri ? 'Foto itu tidak bisa dibuka. Pilih foto lain.' : 'Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakai kamera, lalu coba lagi.';
+      galat = galeri ? 'Foto itu tidak dapat dibuka. Pilih foto lain.' : 'Kamera tidak dapat dibuka. Tutup aplikasi lain yang menggunakan kamera, lalu coba lagi.';
     }
     if (!ref.mounted) {
       // Halamannya sudah tertutup selama kamera terbuka, misalnya karena jam absennya tutup.
@@ -167,7 +167,7 @@ class AbsenViewModel extends Notifier<KeadaanAbsen> {
   Future<String> kirim(IsianAbsen isian) async {
     final foto = state.foto;
     if (foto == null || !foto.existsSync()) {
-      const pesan = 'Foto tadi sudah tidak ada di HP. Ambil foto lagi.';
+      const pesan = 'Foto sebelumnya sudah tidak ada di HP. Ambil foto lagi.';
       pakaiFoto(null, galat: pesan);
       throw const GalatApi(KodeGalat.isianSalah, pesan);
     }

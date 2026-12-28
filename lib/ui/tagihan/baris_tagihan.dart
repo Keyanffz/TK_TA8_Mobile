@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/tagihan.dart';
 import '../../utils/format.dart';
+import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/tema/warna.dart';
 
@@ -15,7 +16,7 @@ class BarisTagihan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
-    final redup = huruf.bodyMedium?.copyWith(color: Warna.teksRedup);
+    final redup = huruf.bodyLarge?.copyWith(color: Warna.teksRedup);
     final t = tagihan;
     final lunasPada = t.lunasPada;
     final terlambat = t.status == StatusTagihan.terlambat;
@@ -26,8 +27,7 @@ class BarisTagihan extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: saatDiketuk,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        child: IsiKotak(
           child: Row(
             children: [
               IkonStatus.tagihan(t.status),
@@ -40,17 +40,17 @@ class BarisTagihan extends StatelessWidget {
                       alignment: WrapAlignment.spaceBetween,
                       spacing: 12,
                       children: [
-                        Text(t.nama, style: huruf.labelLarge),
+                        Text(t.nama, style: huruf.titleMedium),
                         Text(
                           formatRupiah(t.terbuka ? t.sisa : t.total),
-                          style: huruf.labelLarge,
+                          style: huruf.titleMedium,
                         ),
                       ],
                     ),
                     Text(
                       lunasPada != null
                           ? 'Dibayar ${formatTanggal(lunasPada)}'
-                          : '${terlambat ? 'Lewat jatuh' : 'Jatuh'} tempo ${formatTanggal(t.jatuhTempo)}',
+                          : '${terlambat ? 'Melewati jatuh' : 'Jatuh'} tempo ${formatTanggal(t.jatuhTempo)}',
                       style: terlambat
                           ? redup?.copyWith(color: Warna.bahaya)
                           : redup,

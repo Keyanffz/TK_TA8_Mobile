@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'tema/tema.dart';
+import 'tema/ukuran.dart';
 import 'tema/warna.dart';
 
 /// Hal terpenting di halaman. Satu-satunya yang berbayangan, supaya terbaca lebih dulu.
@@ -28,46 +30,127 @@ class KartuUtama extends StatelessWidget {
     child: Material(
       type: MaterialType.transparency,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(20, 20, 20, diakhiriTombolTeks ? 8 : 20),
+        // Isinya sejajar dengan isi kotak `Grup` di bawahnya.
+        padding: EdgeInsets.fromLTRB(
+          Ukuran.isi,
+          Ukuran.isi,
+          Ukuran.isi,
+          diakhiriTombolTeks ? 6 : Ukuran.isi,
+        ),
         child: child,
       ),
     ),
   );
 }
 
-/// Kotak-kotak yang dibaca sendiri-sendiri: tagihan, pembayaran, pengumuman, notifikasi, agenda.
+/// Satu kotak untuk tiap baris yang berdiri sendiri atau bisa ditekan: kelas, murid, tagihan, menu.
 class Grup extends StatelessWidget {
-  const Grup(this.baris, {super.key}) : _menyatu = false;
+  const Grup(this.baris, {super.key}) : _menyatu = false, foto = null;
 
-  /// Satu kotak dengan garis tipis antarbaris, untuk rincian dan menu.
-  const Grup.menyatu(this.baris, {super.key}) : _menyatu = true;
+  /// Rincian satu benda di satu kotak, dipisahkan jarak: `BarisRincian` atau `BarisJumlah`.
+  const Grup.menyatu(this.baris, {this.foto, super.key}) : _menyatu = true;
 
   final List<Widget> baris;
+
+  /// Di atas rinciannya, selebar kotak.
+  final Widget? foto;
   final bool _menyatu;
 
   static Widget _kotak(Widget isi) => Material(
     color: Warna.kartu,
     clipBehavior: Clip.antiAlias,
-    borderRadius: BorderRadius.circular(20),
+    borderRadius: BorderRadius.circular(Ukuran.sudut),
     child: isi,
   );
 
   @override
   Widget build(BuildContext context) {
-    final isi = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (i, b) in baris.indexed) ...[
-          if (i > 0)
-            _menyatu
-                ? const Divider(height: 1, indent: 16, endIndent: 16)
-                : const SizedBox(height: 12),
-          _menyatu ? b : _kotak(b),
+    if (!_menyatu) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Ukuran.antarKotak,
+        children: [for (final b in baris) _kotak(b)],
+      );
+    }
+    return _kotak(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ?foto,
+          if (baris.isNotEmpty)
+            Padding(
+              // Ditambah jarak tiap barisnya sendiri, jadinya sama dengan jarak ke tepi kiri.
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: baris,
+              ),
+            ),
         ],
-      ],
+      ),
     );
-    return _menyatu ? _kotak(isi) : isi;
   }
+}
+
+/// Isi satu kotak di `Grup`: jarak ke tepinya dan tinggi minimalnya sama di semua daftar.
+class IsiKotak extends StatelessWidget {
+  const IsiKotak({
+    required this.child,
+    this.diakhiriTombolTeks = false,
+    super.key,
+  });
+
+  final Widget child;
+
+  /// Lihat [KartuUtama.diakhiriTombolTeks].
+  final bool diakhiriTombolTeks;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: Ukuran.tinggiBaris),
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(
+        Ukuran.isi,
+        12,
+        Ukuran.isi,
+        diakhiriTombolTeks ? 2 : 12,
+      ),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        heightFactor: 1,
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// Judul bagian di atas daftarnya, dengan tautan ke daftar lengkapnya kalau ada.
+class JudulBagian extends StatelessWidget {
+  const JudulBagian(this.judul, {this.saatSemua, super.key});
+
+  final String judul;
+  final VoidCallback? saatSemua;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    // Setinggi tautannya, supaya jarak judul ke isinya sama dengan atau tanpa tautan.
+    constraints: const BoxConstraints(minHeight: 48),
+    child: Wrap(
+      spacing: 12,
+      alignment: WrapAlignment.spaceBetween,
+      runAlignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(judul, style: Theme.of(context).textTheme.titleLarge),
+        if (saatSemua != null)
+          TextButton(
+            onPressed: saatSemua,
+            style: tombolTeksRata,
+            child: Text('Lihat Semua', semanticsLabel: 'Lihat semua $judul'),
+          ),
+      ],
+    ),
+  );
 }
 
 /// Satu kalimat pengganti daftar yang kosong atau tidak bisa ditampilkan.
@@ -92,10 +175,7 @@ class KotakKosong extends StatelessWidget {
     final ikon = this.ikon;
     return Grup([
       if (ikon == null)
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(teks, style: huruf.bodyLarge),
-        )
+        IsiKotak(child: Text(teks, style: huruf.bodyLarge))
       else
         ConstrainedBox(
           constraints: BoxConstraints(
@@ -147,7 +227,7 @@ class KepalaNama extends StatelessWidget {
                 Text(nama, style: huruf.titleLarge),
                 Text(
                   keterangan,
-                  style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                  style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
                 ),
               ],
             ),
@@ -183,7 +263,7 @@ class KotakCatatan extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(teks, style: Theme.of(context).textTheme.bodyMedium),
+                Text(teks, style: Theme.of(context).textTheme.bodyLarge),
                 ?tombol,
               ],
             ),

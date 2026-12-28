@@ -235,7 +235,7 @@ void main() {
       expect(find.text('Tidak ada absensi hari ini'), findsOneWidget);
       await ketuk(tester, 'Guru');
       expect(
-        find.text('Tanggal ini libur sekolah, jadi tidak ada absensi.'),
+        find.text('Tanggal ini libur sekolah sehingga tidak ada absensi.'),
         findsOneWidget,
       );
       expect(find.byType(LencanaStatus), findsNothing);
@@ -257,7 +257,7 @@ void main() {
       await mundurSehari(tester);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       layar.adaptor.balas = balas;
       await ketuk(tester, 'Coba Lagi');
       expect(find.text('Semua guru sudah tercatat'), findsOneWidget);
@@ -329,11 +329,11 @@ void main() {
       await ketuk(tester, 'Ani Contoh');
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       expect(find.text('06.58'), findsOneWidget);
       putus = false;
       await ketuk(tester, 'Coba Lagi');
-      expect(find.textContaining('Tidak bisa terhubung'), findsNothing);
+      expect(find.textContaining('Tidak dapat terhubung'), findsNothing);
     });
 
     testWidgets('yang belum absen bisa langsung dihubungi', (tester) async {
@@ -467,7 +467,7 @@ void main() {
       expect(find.text('Catat Absen Masuk'), findsOneWidget);
       expect(find.text('Beri Akses Susulan'), findsNothing);
       await ketuk(tester, 'Catat Absen Masuk');
-      expect(find.textContaining('Guru ikut membaca'), findsNothing);
+      expect(find.textContaining('Guru juga dapat membaca'), findsNothing);
     });
   });
 
@@ -478,7 +478,7 @@ void main() {
       await mundurSehari(tester);
       await ketuk(tester, 'Ani Contoh');
       await ketuk(tester, 'Koreksi Status');
-      expect(find.textContaining('Sekarang tercatat Hadir'), findsOneWidget);
+      expect(find.textContaining('Status saat ini Hadir'), findsOneWidget);
       expect(find.text('Hadir'), findsNothing);
       expect(find.textContaining('ikut dihapus'), findsNothing);
 
@@ -486,7 +486,7 @@ void main() {
       expect(getar.last, getarPilihan);
       expect(
         find.text(
-          'Absen pulang pukul 11.20 di tanggal ini ikut dihapus bersama fotonya, dan tidak bisa dikembalikan.',
+          'Absen pulang pukul 11.20 di tanggal ini ikut dihapus beserta fotonya dan tidak dapat dikembalikan.',
         ),
         findsOneWidget,
       );
@@ -551,7 +551,7 @@ void main() {
       await ketuk(tester, 'Koreksi Status');
       await tulisCatatan(tester, 'GPS bermasalah');
       await ketuk(tester, 'Simpan Koreksi');
-      expect(find.text('Pilih statusnya.'), findsOneWidget);
+      expect(find.text('Pilih status.'), findsOneWidget);
       expect(kiriman(), isEmpty);
     });
 
@@ -565,7 +565,7 @@ void main() {
       await tulisCatatan(tester, 'GPS bermasalah');
       putus = true;
       await ketuk(tester, 'Simpan Koreksi');
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       expect(find.text('GPS bermasalah'), findsOneWidget);
 
       putus = false;
@@ -625,7 +625,7 @@ void main() {
       await ketuk(tester, 'Koreksi Status');
       await ketuk(tester, 'Lampirkan Foto Surat');
       expect(
-        find.text('Foto itu tidak bisa dibuka. Pilih foto lain.'),
+        find.text('Foto itu tidak dapat dibuka. Pilih foto lain.'),
         findsOneWidget,
       );
     });
@@ -671,7 +671,7 @@ void main() {
       await buka(tester);
       await ketuk(tester, 'Budi Contoh');
       await ketuk(tester, 'Beri Akses Susulan');
-      expect(find.textContaining('Berlaku sekali'), findsOneWidget);
+      expect(find.textContaining('Akses ini berlaku sekali'), findsOneWidget);
       expect(find.text('Lampirkan Foto Surat'), findsNothing);
       await tulisCatatan(tester, 'Wi-Fi mati');
       await ketuk(tester, 'Beri Akses');
@@ -693,7 +693,7 @@ void main() {
       await ketuk(tester, 'Ani Contoh');
       await ketuk(tester, 'Beri Akses Susulan');
       expect(
-        find.textContaining('guru mengirim absen pulang sendiri'),
+        find.textContaining('guru mengirim sendiri absen pulang'),
         findsOneWidget,
       );
       expect(find.text('Untuk absen'), findsNothing);
@@ -718,7 +718,7 @@ void main() {
         ),
       ]);
       await buka(tester);
-      expect(find.text('Akses masuk susulan belum dipakai'), findsOneWidget);
+      expect(find.text('Akses masuk susulan belum digunakan'), findsOneWidget);
       await ketuk(tester, 'Budi Contoh');
       expect(find.text('Cabut Akses'), findsOneWidget);
       await ketuk(tester, 'Cabut Akses');

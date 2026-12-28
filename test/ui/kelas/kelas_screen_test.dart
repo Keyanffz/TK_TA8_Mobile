@@ -200,14 +200,14 @@ void main() {
       await ketuk(tester, 'Izin');
       putus = true;
       await ketuk(tester, 'Simpan Absensi');
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       expect(find.text('2 hadir, 1 izin'), findsOneWidget);
       expect(find.text('Belum Dicatat'), findsOneWidget);
 
       putus = false;
       await ketuk(tester, 'Simpan Absensi');
       expect(find.text('Sudah Dicatat'), findsOneWidget);
-      expect(find.textContaining('Tidak bisa terhubung'), findsNothing);
+      expect(find.textContaining('Tidak dapat terhubung'), findsNothing);
       expect(tersimpan[iso(hariIni)]![3], ('izin', null));
     });
 

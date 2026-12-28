@@ -72,7 +72,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 500));
       }
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
 
       adaptor.balas = sudahMasuk();
       await ketuk(tester, 'Coba Lagi');
@@ -174,7 +174,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Sesi Anda sudah berakhir. Silakan masuk lagi.'),
+        find.text('Sesi Anda sudah berakhir. Silakan masuk kembali.'),
         findsOneWidget,
       );
     });

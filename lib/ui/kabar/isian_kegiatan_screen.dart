@@ -72,7 +72,7 @@ class IsianKegiatanScreen extends ConsumerWidget {
                 lainnya: (kelas) => [
                   if (kelas.isEmpty)
                     const KotakKosong(
-                      'Belum ada kelas di tahun ajaran ini, jadi kegiatannya belum bisa dicatat.',
+                      'Belum ada kelas di tahun ajaran ini sehingga kegiatan belum dapat dicatat.',
                     )
                   else
                     _Form(kelas: kelas, terputus: terputus),
@@ -228,7 +228,7 @@ class _FormState extends ConsumerState<_Form> {
                   label: 'Kelas',
                   pilihan: {for (final k in widget.kelas) '${k.id}': k.nama},
                   nilai: _kelas == null ? null : '$_kelas',
-                  validator: (_) => _kelas == null ? 'Pilih kelasnya.' : null,
+                  validator: (_) => _kelas == null ? 'Pilih kelas.' : null,
                   galat: form.pesanIsian('kelas_id'),
                   saatDipilih: (id) {
                     setState(() => _kelas = int.parse(id!));
@@ -237,7 +237,7 @@ class _FormState extends ConsumerState<_Form> {
                 )
               else
                 Text(
-                  'Untuk $namaKelas. Wali murid kelas ini bisa melihatnya.',
+                  'Untuk $namaKelas. Wali murid kelas ini dapat melihatnya.',
                   style: huruf.bodyLarge,
                 ),
               const SizedBox(height: 16),
@@ -290,7 +290,7 @@ class _FormState extends ConsumerState<_Form> {
                 forceErrorText: form.pesanIsian('deskripsi'),
                 decoration: const InputDecoration(
                   labelText: 'Cerita (opsional)',
-                  helperText: 'Apa yang dilakukan anak-anak.',
+                  helperText: 'Kegiatan yang dilakukan anak-anak.',
                   alignLabelWithHint: true,
                 ),
               ),

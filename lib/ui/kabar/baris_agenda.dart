@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/agenda.dart';
 import '../../utils/format.dart';
+import '../core/kartu.dart';
 import '../core/petak_tanggal.dart';
 import '../core/tema/warna.dart';
 
@@ -18,8 +19,7 @@ class BarisAgenda extends StatelessWidget {
     final a = agenda;
     final deskripsi = a.deskripsi;
     return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
+      child: IsiKotak(
         child: Row(
           children: [
             PetakTanggal(hari: a.mulai.day, keterangan: singkatBulan(a.mulai)),
@@ -28,16 +28,16 @@ class BarisAgenda extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(a.judul, style: huruf.labelLarge),
+                  Text(a.judul, style: huruf.titleMedium),
                   Text(
                     a.mulai == a.selesai
                         ? formatHari(a.mulai)
                         : 'Sampai ${formatHari(a.selesai)}, ${formatTanggal(a.selesai)}',
                     semanticsLabel: formatRentang(a.mulai, a.selesai),
-                    style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                    style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
                   ),
                   if (denganDeskripsi && deskripsi != null)
-                    Text(deskripsi, style: huruf.bodyMedium),
+                    Text(deskripsi, style: huruf.bodyLarge),
                 ],
               ),
             ),

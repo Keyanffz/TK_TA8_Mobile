@@ -43,7 +43,7 @@ class VersiScreen extends ConsumerWidget {
                   AsyncValue(:final value?) when value.kode > terpasang.kode =>
                     _Update(value),
                   AsyncValue(hasValue: true) => Text(
-                    'Aplikasi ini sudah versi terbaru.',
+                    'Aplikasi ini sudah menggunakan versi terbaru.',
                     style: huruf.bodyLarge,
                   ),
                   AsyncError(:final error, isLoading: false) => TampilanGalat(
@@ -78,7 +78,7 @@ class _Update extends ConsumerWidget {
           liveRegion: true,
           child: Text(
             keadaan.dibuka
-                ? 'Lanjutkan di layar dari Android. Kalau layarnya tertutup, tekan Update Aplikasi lagi.'
+                ? 'Lanjutkan di layar yang ditampilkan Android. Jika layar itu tertutup, tekan Update Aplikasi lagi.'
                 : 'Versi ${versi.nama} sudah tersedia (${formatUkuran(versi.ukuran)}).',
             style: huruf.bodyLarge,
           ),
@@ -102,7 +102,7 @@ class _Update extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(
             'Mengunduh $persen%. Biarkan aplikasi ini tetap terbuka.',
-            style: huruf.bodyMedium,
+            style: huruf.bodyLarge,
           ),
         ],
       ],

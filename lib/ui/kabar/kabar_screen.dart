@@ -9,6 +9,7 @@ import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/pemilih_bulan.dart';
 import '../core/pil_bagian.dart';
+import '../core/tema/ukuran.dart';
 import '../notifikasi/lonceng.dart';
 import '../sesi/sesi_view_model.dart';
 import 'baris_agenda.dart';
@@ -66,7 +67,7 @@ class _Kegiatan extends ConsumerWidget {
             onPressed: () => context.go(Rute.tambahKegiatan),
             child: const Text('Tambah Kegiatan'),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: Ukuran.keIsi),
         ],
         if (data.isi.isEmpty)
           KotakKosong.sehalaman(
@@ -75,7 +76,7 @@ class _Kegiatan extends ConsumerWidget {
           ),
         for (final k in data.isi)
           Padding(
-            padding: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.only(bottom: Ukuran.antarKotak),
             child: KartuKegiatan(
               k,
               saatDiketuk: () => context.go(Rute.detailKegiatan(k.id)),
@@ -110,7 +111,7 @@ class _Pengumuman extends ConsumerWidget {
             ),
         ]),
       if (data.masihAda) ...[
-        const SizedBox(height: 16),
+        const SizedBox(height: Ukuran.keIsi),
         TombolMuatLagi(ref.read(daftarPengumumanProvider.notifier).muatLagi),
       ],
     ],

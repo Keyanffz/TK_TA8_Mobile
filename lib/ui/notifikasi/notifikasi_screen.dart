@@ -10,6 +10,7 @@ import '../../utils/format.dart';
 import '../core/daftar_bertahap.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import 'notifikasi_view_model.dart';
@@ -21,7 +22,6 @@ class NotifikasiScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final huruf = Theme.of(context).textTheme;
     final aksi = ref.read(daftarNotifikasiProvider.notifier);
     return Halaman(
       judul: 'Notifikasi',
@@ -35,7 +35,7 @@ class NotifikasiScreen extends ConsumerWidget {
         lainnya: (data) => [
           if (ref.watch(pushProvider).value == IzinPush.mati) ...const [
             Grup([KotakPushMati()]),
-            SizedBox(height: 12),
+            SizedBox(height: Ukuran.antarKotak),
           ],
           if (data.isi.any((n) => !n.dibaca))
             Align(
@@ -48,24 +48,22 @@ class NotifikasiScreen extends ConsumerWidget {
                 child: const Text('Tandai Semua Dibaca'),
               ),
             ),
-          Grup([
-            if (data.isi.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  'Belum ada notifikasi. ${switch (ref.watch(sesiProvider).value) {
-                    StafMasuk(:final staf) when staf.kepalaSekolah => 'Pendaftar PPDB, wali murid yang menautkan anaknya, dan rapor yang diajukan',
-                    StafMasuk() => 'Kabar absensi dan pengumuman',
-                    _ => 'Kabar tagihan, pembayaran, dan pengumuman',
-                  }} akan muncul di sini.',
-                  style: huruf.bodyLarge,
-                ),
-              ),
-            for (final n in data.isi)
-              _Baris(n, saatDiketuk: () => _buka(context, aksi, n)),
-          ]),
+          if (data.isi.isEmpty)
+            KotakKosong.sehalaman(
+              'Belum ada notifikasi. ${switch (ref.watch(sesiProvider).value) {
+                StafMasuk(:final staf) when staf.kepalaSekolah => 'Pendaftar PPDB, wali murid yang menautkan anaknya, dan rapor yang diajukan',
+                StafMasuk() => 'Kabar absensi dan pengumuman',
+                _ => 'Kabar tagihan, pembayaran, dan pengumuman',
+              }} akan muncul di sini.',
+              ikon: Icons.notifications_outlined,
+            )
+          else
+            Grup([
+              for (final n in data.isi)
+                _Baris(n, saatDiketuk: () => _buka(context, aksi, n)),
+            ]),
           if (data.masihAda) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: Ukuran.keIsi),
             TombolMuatLagi(aksi.muatLagi),
           ],
         ],
@@ -105,8 +103,7 @@ class _Baris extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: saatDiketuk,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        child: IsiKotak(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -116,9 +113,13 @@ class _Baris extends StatelessWidget {
                   children: [
                     Text(
                       n.judul,
-                      style: n.dibaca ? huruf.bodyLarge : huruf.labelLarge,
+                      style: n.dibaca
+                          ? huruf.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w400,
+                            )
+                          : huruf.titleMedium,
                     ),
-                    Text(n.pesan, style: huruf.bodyMedium),
+                    Text(n.pesan, style: huruf.bodyLarge),
                     const SizedBox(height: 4),
                     Text(
                       formatWaktu(n.waktu, sekarangDiSekolah()),

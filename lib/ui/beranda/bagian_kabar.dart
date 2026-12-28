@@ -8,6 +8,7 @@ import '../../domain/models/pengumuman.dart';
 import '../../routing/rute.dart';
 import '../core/baris.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../kabar/baris_agenda.dart';
 import '../kabar/baris_pengumuman.dart';
 import '../kabar/kartu_kegiatan.dart';
@@ -22,7 +23,7 @@ class BarisBelumDibaca extends ConsumerWidget {
     final jumlah = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
     if (jumlah == 0) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.only(bottom: Ukuran.antarBagian),
       child: Grup([
         BarisTautan(
           judul: '$jumlah notifikasi belum dibaca',
@@ -43,15 +44,21 @@ List<Widget> bagianKabar(
   final terbaru = kegiatan.firstOrNull;
   return [
     if (terbaru != null) ...[
-      _Judul('Kegiatan kelas', saatSemua: () => context.go(Rute.semuaKegiatan)),
+      JudulBagian(
+        'Kegiatan kelas',
+        saatSemua: () => context.go(Rute.semuaKegiatan),
+      ),
       KartuKegiatan(
         terbaru,
         saatDiketuk: () => context.go(Rute.detailKegiatan(terbaru.id)),
       ),
-      const SizedBox(height: 24),
+      const SizedBox(height: Ukuran.antarBagian),
     ],
     if (pengumuman.isNotEmpty) ...[
-      _Judul('Pengumuman', saatSemua: () => context.go(Rute.semuaPengumuman)),
+      JudulBagian(
+        'Pengumuman',
+        saatSemua: () => context.go(Rute.semuaPengumuman),
+      ),
       Grup([
         for (final p in pengumuman.take(2))
           BarisPengumuman(
@@ -59,42 +66,15 @@ List<Widget> bagianKabar(
             saatDiketuk: () => context.go(Rute.detailPengumuman(p.id)),
           ),
       ]),
-      const SizedBox(height: 24),
+      const SizedBox(height: Ukuran.antarBagian),
     ],
-    _Judul('Agenda sekolah', saatSemua: () => context.go(Rute.semuaAgenda)),
-    Grup([
-      if (agenda.isEmpty)
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(
-            'Belum ada agenda dalam waktu dekat.',
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-        ),
-      for (final a in agenda.take(3)) BarisAgenda(a),
-    ]),
+    JudulBagian(
+      'Agenda sekolah',
+      saatSemua: () => context.go(Rute.semuaAgenda),
+    ),
+    if (agenda.isEmpty)
+      const KotakKosong('Belum ada agenda dalam waktu dekat.')
+    else
+      Grup([for (final a in agenda.take(3)) BarisAgenda(a)]),
   ];
-}
-
-/// Judul bagian dengan tautan ke daftar lengkapnya.
-class _Judul extends StatelessWidget {
-  const _Judul(this.judul, {required this.saatSemua});
-
-  final String judul;
-  final VoidCallback saatSemua;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.spaceBetween,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: [
-      Text(judul, style: Theme.of(context).textTheme.titleLarge),
-      TextButton(
-        onPressed: saatSemua,
-        // Rata dengan tepi kanan kartu di bawahnya.
-        style: TextButton.styleFrom(padding: const EdgeInsets.only(left: 12)),
-        child: Text('Lihat Semua', semanticsLabel: 'Lihat semua $judul'),
-      ),
-    ],
-  );
 }

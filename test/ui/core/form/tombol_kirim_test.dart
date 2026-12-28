@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../testing/gerak_uji.dart';
 
-const _galat = GalatApi(KodeGalat.jaringan, 'Tidak bisa terhubung.');
+const _galat = GalatApi(KodeGalat.jaringan, 'Tidak dapat terhubung.');
 const _mengirim = KeadaanForm(mengirim: true);
 const _berhasil = KeadaanForm(mengirim: true, berhasil: true);
 
@@ -227,7 +227,7 @@ void main() {
       expect(turun.first, awal);
       expect(turun, orderedEquals([...turun]..sort()));
       expect(turun.toSet().length, greaterThan(3));
-      expect(find.text('Tidak bisa terhubung.'), findsOneWidget);
+      expect(find.text('Tidak dapat terhubung.'), findsOneWidget);
       expect(getar, [getarGalat]);
 
       await pasang(tester, const KeadaanForm());
@@ -235,7 +235,7 @@ void main() {
       expect(tester.getTopLeft(tombol).dy, inExclusiveRange(awal, turun.last));
       await tester.pumpAndSettle();
       expect(tester.getTopLeft(tombol).dy, awal);
-      expect(find.text('Tidak bisa terhubung.'), findsNothing);
+      expect(find.text('Tidak dapat terhubung.'), findsNothing);
       expect(getar, [getarGalat]);
     });
 
@@ -244,7 +244,7 @@ void main() {
     ) async {
       final getar = catatGetar(tester);
       await pasang(tester, const KeadaanForm(galat: _galat));
-      expect(find.text('Tidak bisa terhubung.'), findsOneWidget);
+      expect(find.text('Tidak dapat terhubung.'), findsOneWidget);
       expect(getar, isEmpty);
     });
 
@@ -254,8 +254,8 @@ void main() {
       await pasang(tester, const KeadaanForm(galat: _galat));
       await tester.pumpAndSettle();
       expect(
-        tester.getSemantics(find.text('Tidak bisa terhubung.')),
-        isSemantics(label: 'Tidak bisa terhubung.', isLiveRegion: true),
+        tester.getSemantics(find.text('Tidak dapat terhubung.')),
+        isSemantics(label: 'Tidak dapat terhubung.', isLiveRegion: true),
       );
       semantik.dispose();
     });
@@ -279,7 +279,7 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(tester.getBottomLeft(tombol).dy, moreOrLessEquals(640));
-          expect(find.text('Tidak bisa terhubung.'), findsOneWidget);
+          expect(find.text('Tidak dapat terhubung.'), findsOneWidget);
         },
       );
     }

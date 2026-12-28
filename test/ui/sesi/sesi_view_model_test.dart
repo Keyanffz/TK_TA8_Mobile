@@ -85,7 +85,7 @@ void main() {
 
     final sesi = await wadah.read(sesiProvider.future) as BelumMasuk;
 
-    expect(sesi.pesan, 'Sesi Anda sudah berakhir. Silakan masuk lagi.');
+    expect(sesi.pesan, 'Sesi Anda sudah berakhir. Silakan masuk kembali.');
     expect(simpanan.isi, isEmpty);
     expect(klien.token, isNull);
   });

@@ -16,7 +16,7 @@ class LengkapiProfilScreen extends ConsumerWidget {
     return KerangkaLembar(
       langkah: 'Langkah terakhir',
       judul: 'Lengkapi profil Anda',
-      keterangan: 'Data ini dipakai guru dan sekolah untuk menghubungi Anda.',
+      keterangan: 'Data ini digunakan guru dan sekolah untuk menghubungi Anda.',
       isi: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

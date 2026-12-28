@@ -37,7 +37,7 @@ class KotakLokasi extends ConsumerWidget {
 
     final isi = switch (lokasi) {
       LokasiDicari() => const KotakCatatan(
-        'Mencari lokasi Anda, untuk memastikan Anda di sekolah.',
+        'Mencari lokasi Anda untuk memastikan Anda berada di sekolah.',
         ikon: SizedBox.square(
           dimension: 24,
           child: Padding(
@@ -56,21 +56,21 @@ class KotakLokasi extends ConsumerWidget {
               aturan != null &&
               (aturan.kurangTepat(posisi) || aturan.diLuarArea(posisi)) =>
         KotakCatatan(
-          'Kalau Anda sudah di sekolah, cari lokasinya lagi.',
+          'Jika Anda sudah berada di sekolah, cari lokasi Anda lagi.',
           ikon: _masalah,
           tombol: tombol('Cari Lagi', aksi.cariLokasi),
         ),
       LokasiTerbaca(:final posisi)
           when aturan != null && aturan.kurangTepat(posisi) =>
         KotakCatatan(
-          'Lokasi yang terbaca bisa meleset ${posisi.akurasi.ceil()} m. Pindah ke tempat terbuka, lalu cari lagi.',
+          'Lokasi yang terbaca dapat meleset ${posisi.akurasi.ceil()} m. Pindahlah ke tempat terbuka, lalu cari lagi.',
           ikon: _masalah,
           tombol: tombol('Cari Lagi', aksi.cariLokasi),
         ),
       LokasiTerbaca(:final posisi)
           when aturan != null && aturan.diLuarArea(posisi) =>
         KotakCatatan(
-          'Anda terbaca ${aturan.jarak(posisi)} m dari sekolah. Absen diterima paling jauh ${aturan.radius} m.',
+          'Anda terbaca ${aturan.jarak(posisi)} m dari sekolah. Absen diterima dalam jarak paling jauh ${aturan.radius} m.',
           ikon: _masalah,
           tombol: tombol('Cari Lagi', aksi.cariLokasi),
         ),

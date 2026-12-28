@@ -121,8 +121,8 @@ class IsianFoto extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
               baru.length == IsianKegiatanViewModel.maksimalSekaliKirim
-                  ? 'Sudah ${IsianKegiatanViewModel.maksimalSekaliKirim} foto. Foto lain bisa ditambah sesudah disimpan.'
-                  : 'Sudah ${IsianKegiatanViewModel.maksimalPerKegiatan} foto, batas satu kegiatan.',
+                  ? 'Sudah ${IsianKegiatanViewModel.maksimalSekaliKirim} foto. Foto lain dapat ditambahkan setelah kegiatan ini disimpan.'
+                  : 'Sudah ${IsianKegiatanViewModel.maksimalPerKegiatan} foto, batas untuk satu kegiatan.',
               style: huruf.bodyMedium,
             ),
           ),

@@ -2,6 +2,12 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Kotak terpisah, bagian jam bawaan HP, dan bahasa formal
+- Perubahan: satu kotak per baris (sudut 16, jarak 10, tinggi minimal 76, isi 18) menggantikan satu kotak bergaris; rincian tetap satu kotak tanpa garis; judul baris 18 dan kalimat 16 di semua halaman; jam dan baterai mengikuti tema HP; "Halo," jadi "Selamat datang," dan bahasanya baku
+- Alasan: sesudah mencoba 1.1.0 di HP, Key menilai baris yang menyatu mengganggu, hijaunya tidak ada batas dengan bagian jam, ukurannya belum seragam, dan bahasanya kurang formal. Key memilih gambar B dari tiga rancangan
+- Dampak: semua halaman. Ukurannya pindah ke `Ukuran`; komponen baru `IsiKotak`, `JudulBagian`, dan `BilahStatus`
+- Status: aktif
+
 ## 2026-12-28: Penanda anak yang tagihannya terlambat
 - Perubahan: titik merah di panah `PemilihAnak` kalau anak yang sedang tidak tampil punya tagihan terlambat; di menunya, anak yang terlambat diberi keterangan "Tagihan terlambat"
 - Alasan: Beranda dan tab Tagihan hanya menampilkan satu anak, jadi tunggakan anak yang lain tidak terlihat sampai diganti. Disetujui Key

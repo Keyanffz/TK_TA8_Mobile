@@ -118,11 +118,11 @@ class _FormState extends ConsumerState<_Form> {
     final hari = formatHariTanggal(_peserta.hari.tanggal);
     return switch (_tindakan) {
       TindakanAbsen.koreksi =>
-        '$hari. Sekarang tercatat ${widget.peserta.status?.label}.',
+        '$hari. Status saat ini ${widget.peserta.status?.label}.',
       TindakanAbsen.catatMasuk ||
-      TindakanAbsen.catatPulang => '$hari. Absennya tercatat tanpa jam.',
+      TindakanAbsen.catatPulang => '$hari. Absen ini tercatat tanpa jam.',
       TindakanAbsen.susulan =>
-        '$hari. Dengan akses ini, guru mengirim absen${_jenisSusulan.length == 1 ? ' ${_jenisSusulan.single.name}' : ''} sendiri memakai swafoto. Lokasi dan jamnya tidak diperiksa. Berlaku sekali, sampai pukul 23.59 hari ini.',
+        '$hari. Dengan akses ini, guru mengirim sendiri absen${_jenisSusulan.length == 1 ? ' ${_jenisSusulan.single.name}' : ''} dengan swafoto. Lokasi dan jam tidak diperiksa. Akses ini berlaku sekali, sampai pukul 23.59 hari ini.',
     };
   }
 
@@ -149,7 +149,7 @@ class _FormState extends ConsumerState<_Form> {
       final waktu? => ' pukul ${formatJam(waktu)}',
       null => '',
     };
-    return 'Absen pulang$jam di tanggal ini ikut dihapus${pulang.adaFoto ? ' bersama fotonya' : ''}, dan tidak bisa dikembalikan.';
+    return 'Absen pulang$jam di tanggal ini ikut dihapus${pulang.adaFoto ? ' beserta fotonya' : ''} dan tidak dapat dikembalikan.';
   }
 
   @override
@@ -174,7 +174,7 @@ class _FormState extends ConsumerState<_Form> {
                   ? 'Status baru'
                   : 'Status',
               pilihan: {for (final s in _pilihanStatus) s: s.label},
-              pesanKosong: 'Pilih statusnya.',
+              pesanKosong: 'Pilih status.',
               galat: form.pesanIsian('status'),
               saatBerubah: (s) {
                 setState(() => _status = s);
@@ -220,7 +220,7 @@ class _FormState extends ConsumerState<_Form> {
                     'Misalnya lupa absen atau HP mati.',
                   TindakanAbsen.susulan => 'Misalnya Wi-Fi sekolah mati.',
                 },
-                if (!widget.diriSendiri) 'Guru ikut membaca catatan ini.',
+                if (!widget.diriSendiri) 'Guru juga dapat membaca catatan ini.',
               ].join(' '),
               alignLabelWithHint: true,
             ),

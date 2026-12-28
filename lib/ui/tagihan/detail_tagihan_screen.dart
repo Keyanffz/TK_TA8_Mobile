@@ -8,6 +8,7 @@ import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/tema/tema.dart';
+import '../core/tema/ukuran.dart';
 import 'baris_pembayaran.dart';
 import 'ringkasan_tagihan.dart';
 import 'tagihan_view_model.dart';
@@ -27,7 +28,7 @@ class DetailTagihanScreen extends ConsumerWidget {
         nilai: nilai,
         muatUlang: () => ref.refresh(detailTagihanProvider(id).future),
         utama: _utama,
-        lainnya: (t) => _lainnya(context, t),
+        lainnya: _lainnya,
       ),
     );
   }
@@ -47,7 +48,7 @@ class DetailTagihanScreen extends ConsumerWidget {
     ),
   );
 
-  List<Widget> _lainnya(BuildContext context, Tagihan t) {
+  List<Widget> _lainnya(Tagihan t) {
     final lunasPada = t.lunasPada;
     final catatan = t.catatan;
     return [
@@ -69,9 +70,8 @@ class DetailTagihanScreen extends ConsumerWidget {
         BarisRincian('Nomor tagihan', t.kode, gaya: hurufKode),
       ]),
       if (t.pembayaran.isNotEmpty) ...[
-        const SizedBox(height: 24),
-        Text('Pembayaran', style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 8),
+        const SizedBox(height: Ukuran.antarBagian),
+        const JudulBagian('Pembayaran'),
         Grup([for (final p in t.pembayaran) BarisPembayaran(p)]),
       ],
     ];

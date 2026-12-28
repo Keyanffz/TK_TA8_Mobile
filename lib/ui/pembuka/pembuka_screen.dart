@@ -24,7 +24,7 @@ class PembukaScreen extends ConsumerWidget {
     }
     return const KerangkaLembar(
       denganMerek: true,
-      judul: 'Sebentar, ya',
+      judul: 'Mohon tunggu',
       isi: _Memuat(),
     );
   }

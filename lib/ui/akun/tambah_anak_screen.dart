@@ -83,7 +83,7 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Untuk kakak atau adik yang sudah bersekolah di sini. Setelah ditambahkan, semua anak bisa dilihat dari akun ini.',
+                  'Untuk kakak atau adik yang sudah bersekolah di sini. Setelah ditambahkan, semua anak dapat dilihat dari akun ini.',
                   style: huruf.bodyLarge,
                 ),
                 const SizedBox(height: 16),

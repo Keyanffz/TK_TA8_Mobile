@@ -8,6 +8,7 @@ import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/pemilih_bulan.dart';
 import '../core/petak_tanggal.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import 'absensi_view_model.dart';
 
@@ -81,7 +82,7 @@ class _RiwayatAbsensiScreenState extends ConsumerState<RiwayatAbsensiScreen> {
                           color: Warna.teksRedup,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: Ukuran.keIsi),
                       Grup([for (final h in hari) _BarisHari(h)]),
                     ],
             ),
@@ -103,8 +104,7 @@ class _BarisHari extends StatelessWidget {
     final HariAbsensi(:tanggal, :masuk, :pulang, :jam) = hari;
     final status = masuk?.status;
     return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
+      child: IsiKotak(
         child: Row(
           children: [
             PetakTanggal(hari: tanggal.day, keterangan: singkatHari(tanggal)),
@@ -119,23 +119,23 @@ class _BarisHari extends StatelessWidget {
                         ? null
                         : LencanaStatus.absensi(status),
                   ),
-                  if (jam != null) Text(jam, style: huruf.labelLarge),
+                  if (jam != null) Text(jam, style: huruf.titleMedium),
                   if (masuk?.susulan ?? false)
-                    Text('Absen masuk susulan', style: huruf.bodyMedium),
+                    Text('Absen masuk susulan', style: huruf.bodyLarge),
                   if (pulang?.susulan ?? false)
-                    Text('Absen pulang susulan', style: huruf.bodyMedium),
+                    Text('Absen pulang susulan', style: huruf.bodyLarge),
                   if (pulang?.pulangAwal ?? false)
                     Text(
                       'Pulang lebih awal: ${pulang?.keterangan}',
-                      style: huruf.bodyMedium,
+                      style: huruf.bodyLarge,
                     ),
                   if (masuk?.keterangan case final keterangan?)
-                    Text(keterangan, style: huruf.bodyMedium),
+                    Text(keterangan, style: huruf.bodyLarge),
                   for (final a in [masuk, pulang])
                     if (a?.catatanKoreksi case final catatan?)
                       Text(
                         'Catatan ${a?.pengoreksi ?? 'sekolah'}: $catatan',
-                        style: huruf.bodyMedium?.copyWith(
+                        style: huruf.bodyLarge?.copyWith(
                           color: Warna.teksRedup,
                         ),
                       ),

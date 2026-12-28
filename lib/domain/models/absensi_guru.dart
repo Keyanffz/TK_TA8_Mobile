@@ -4,8 +4,8 @@ import 'absensi.dart';
 /// Yang bisa dilakukan Kepala Sekolah di absensi satu orang pada satu tanggal.
 enum TindakanAbsen {
   koreksi('koreksi', 'Koreksi Status', 'Mengganti status yang tercatat'),
-  catatMasuk('catat-masuk', 'Catat Absen Masuk', 'Anda yang mencatatnya'),
-  catatPulang('catat-pulang', 'Catat Absen Pulang', 'Anda yang mencatatnya'),
+  catatMasuk('catat-masuk', 'Catat Absen Masuk', 'Dicatat oleh Anda'),
+  catatPulang('catat-pulang', 'Catat Absen Pulang', 'Dicatat oleh Anda'),
   susulan(
     'susulan',
     'Beri Akses Susulan',
@@ -83,7 +83,8 @@ class PesertaAbsensi {
       if (datang && pulang == null && tanggal.isBefore(hariIniDiSekolah()))
         'tidak absen pulang',
       if (!datang) ?masuk?.keterangan,
-      for (final a in aksesAktif) 'akses ${a.jenis.name} susulan belum dipakai',
+      for (final a in aksesAktif)
+        'akses ${a.jenis.name} susulan belum digunakan',
     ].join(', ');
     if (bagian.isEmpty) return null;
     return bagian[0].toUpperCase() + bagian.substring(1);
@@ -122,9 +123,9 @@ class AbsensiHarian {
       _ => null,
     };
     final alasan = json['tanggal_libur'] as bool
-        ? 'Tanggal ini libur sekolah, jadi tidak ada absensi.'
+        ? 'Tanggal ini libur sekolah sehingga tidak ada absensi.'
         : !(json['hari_kerja'] as bool)
-        ? 'Tanggal ini bukan hari kerja, jadi tidak ada absensi.'
+        ? 'Tanggal ini bukan hari kerja sehingga tidak ada absensi.'
         : mulai != null && tanggal.isBefore(mulai)
         ? 'Absensi baru berlaku mulai ${formatTanggal(mulai)}.'
         : null;

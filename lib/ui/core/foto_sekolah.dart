@@ -116,6 +116,6 @@ class IkonFotoRusak extends StatelessWidget {
   Widget build(BuildContext context) => const Icon(
     Icons.broken_image_outlined,
     color: Warna.teksRedup,
-    semanticLabel: 'Foto tidak bisa ditampilkan',
+    semanticLabel: 'Foto tidak dapat ditampilkan',
   );
 }

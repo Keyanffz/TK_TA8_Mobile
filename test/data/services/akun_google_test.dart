@@ -9,8 +9,11 @@ void main() {
   });
 
   for (final (kode, pesan) in [
-    (GoogleSignInExceptionCode.canceled, 'Belum masuk.'),
-    (GoogleSignInExceptionCode.clientConfigurationError, 'belum siap'),
+    (GoogleSignInExceptionCode.canceled, 'Anda belum masuk.'),
+    (
+      GoogleSignInExceptionCode.clientConfigurationError,
+      'belum dapat digunakan',
+    ),
     (GoogleSignInExceptionCode.unknownError, 'Pengaturan HP'),
     (GoogleSignInExceptionCode.interrupted, 'Pengaturan HP'),
   ]) {

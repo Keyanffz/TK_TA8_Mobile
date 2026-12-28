@@ -32,7 +32,7 @@ class PratinjauFoto extends StatelessWidget {
           cacheHeight: (tinggi * MediaQuery.devicePixelRatioOf(context))
               .round(),
           errorBuilder: (_, _, _) => Text(
-            'Foto ini tidak bisa ditampilkan. Ganti fotonya.',
+            'Foto ini tidak dapat ditampilkan. Pilih foto lain.',
             style: Theme.of(context).textTheme.bodyLarge
                 ?.copyWith(color: Warna.bahaya),
           ),

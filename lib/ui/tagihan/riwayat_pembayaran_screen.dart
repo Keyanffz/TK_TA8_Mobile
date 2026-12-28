@@ -5,6 +5,7 @@ import '../../domain/models/tagihan.dart';
 import '../../utils/format.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import 'baris_pembayaran.dart';
 import 'tagihan_view_model.dart';
 
@@ -19,23 +20,18 @@ class RiwayatPembayaranScreen extends ConsumerWidget {
       isi: IsiDariBackend(
         nilai: ref.watch(riwayatPembayaranProvider),
         muatUlang: () => ref.refresh(riwayatPembayaranProvider.future),
-        lainnya: (semua) => _perBulan(Theme.of(context).textTheme, semua),
+        lainnya: _perBulan,
       ),
     );
   }
 
-  List<Widget> _perBulan(TextTheme huruf, List<Pembayaran> semua) {
+  List<Widget> _perBulan(List<Pembayaran> semua) {
     if (semua.isEmpty) {
-      return [
-        Grup([
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              'Belum ada pembayaran. Setelah sekolah mencatat pembayaran Anda, kwitansinya muncul di sini.',
-              style: huruf.bodyLarge,
-            ),
-          ),
-        ]),
+      return const [
+        KotakKosong.sehalaman(
+          'Belum ada pembayaran. Setelah sekolah mencatat pembayaran Anda, kwitansinya akan muncul di sini.',
+          ikon: Icons.receipt_long_outlined,
+        ),
       ];
     }
     final perBulan = <String, List<Pembayaran>>{};
@@ -44,10 +40,9 @@ class RiwayatPembayaranScreen extends ConsumerWidget {
     }
     return [
       for (final MapEntry(key: bulan, value: isi) in perBulan.entries) ...[
-        Text(bulan, style: huruf.titleLarge),
-        const SizedBox(height: 8),
+        JudulBagian(bulan),
         Grup([for (final p in isi) BarisPembayaran(p)]),
-        const SizedBox(height: 24),
+        const SizedBox(height: Ukuran.antarBagian),
       ],
     ];
   }

@@ -128,7 +128,10 @@ void main() {
   ) async {
     await bukaVersi(tester, situs(kode: 1));
     expect(find.text('1.0.0'), findsOneWidget);
-    expect(find.text('Aplikasi ini sudah versi terbaru.'), findsOneWidget);
+    expect(
+      find.text('Aplikasi ini sudah menggunakan versi terbaru.'),
+      findsOneWidget,
+    );
     expect(find.text('Update Aplikasi'), findsNothing);
   });
 
@@ -170,7 +173,7 @@ void main() {
   ) async {
     final layar = await bukaVersi(tester, situs());
     await tekanUpdate(tester);
-    expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+    expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
     expect(find.text('Update Aplikasi'), findsOneWidget);
     expect(layar.pembuka.dipasang, isEmpty);
   });

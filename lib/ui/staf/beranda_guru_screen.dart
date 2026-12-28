@@ -9,6 +9,7 @@ import '../beranda/beranda_view_model.dart';
 import '../core/baris.dart';
 import '../core/kartu.dart';
 import '../core/lencana_status.dart';
+import '../core/tema/ukuran.dart';
 import '../kelas/kelas_view_model.dart';
 import '../kelas/tinggalkan_isian.dart';
 import 'beranda_staf.dart';
@@ -20,25 +21,18 @@ class BerandaGuruScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
     return BerandaStaf(
       staf,
       ringkasan: berandaGuruProvider,
       bagian: (beranda) => [
-        Text('Kelas yang Anda ampu', style: huruf.titleLarge),
-        const SizedBox(height: 8),
-        Grup.menyatu([
-          if (beranda.kelas.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                'Belum ada di tahun ajaran ini. Kepala Sekolah yang menentukan wali kelas dan guru pendamping.',
-                style: huruf.bodyLarge,
-              ),
-            ),
-          for (final k in beranda.kelas) _BarisKelas(k),
-        ]),
-        const SizedBox(height: 24),
+        const JudulBagian('Kelas yang Anda ampu'),
+        if (beranda.kelas.isEmpty)
+          const KotakKosong(
+            'Belum ada kelas untuk Anda di tahun ajaran ini. Wali kelas dan guru pendamping ditentukan oleh Kepala Sekolah.',
+          )
+        else
+          Grup([for (final k in beranda.kelas) _BarisKelas(k)]),
+        const SizedBox(height: Ukuran.antarBagian),
         ...bagianKabar(
           context,
           kegiatan: beranda.kegiatan,

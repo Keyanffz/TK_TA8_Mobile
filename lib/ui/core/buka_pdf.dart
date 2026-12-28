@@ -39,7 +39,7 @@ class _TombolBukaPdfState extends ConsumerState<TombolBukaPdf> {
           .bukaPdf(widget.namaBerkas, isi);
       if (!terbuka) {
         beriTahu(
-          'HP ini belum punya aplikasi pembaca PDF. Pasang satu dari Play Store, lalu coba lagi.',
+          'HP ini belum memiliki aplikasi pembaca PDF. Pasang aplikasinya dari Play Store, lalu coba lagi.',
         );
       }
     } on GalatApi catch (galat) {

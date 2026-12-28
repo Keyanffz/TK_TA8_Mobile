@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'kartu.dart';
+import 'tema/ukuran.dart';
 import 'tema/warna.dart';
 import 'titik_penanda.dart';
 
-/// Baris di dalam `Grup` yang membuka halaman lain.
+/// Baris di dalam `Grup` yang membuka halaman lain. Hurufnya besar di semua daftar, supaya terbaca guru yang sudah sepuh.
 class BarisTautan extends StatelessWidget {
   const BarisTautan({
     required this.judul,
@@ -17,8 +18,7 @@ class BarisTautan extends StatelessWidget {
     super.key,
   }) : _orang = false;
 
-  /// Nama orang di daftar murid dan guru: barisnya tinggi dan hurufnya besar, supaya terbaca guru yang sudah sepuh.
-  /// Statusnya di bawah nama, jadi nama panjang tetap utuh.
+  /// Nama orang di daftar murid dan guru. Statusnya di bawah nama, jadi nama panjang tetap utuh.
   const BarisTautan.orang({
     required this.judul,
     required this.saatDiketuk,
@@ -59,11 +59,7 @@ class BarisTautan extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: saatDiketuk,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: _orang ? 18 : 16,
-          ),
+        child: IsiKotak(
           child: Row(
             children: [
               if (kiri != null) ...[kiri, const SizedBox(width: 12)],
@@ -73,14 +69,12 @@ class BarisTautan extends StatelessWidget {
                   children: [
                     Text(
                       judul,
-                      style: (_orang ? huruf.titleMedium : huruf.labelLarge)
-                          ?.copyWith(
-                            color:
-                                tindakan ??
-                                    (keterangan == null && lencana == null)
-                                ? Warna.hijauTua
-                                : Warna.teks,
-                          ),
+                      style: huruf.titleMedium?.copyWith(
+                        color:
+                            tindakan ?? (keterangan == null && lencana == null)
+                            ? Warna.hijauTua
+                            : Warna.teks,
+                      ),
                     ),
                     if (lencana != null && _orang) ...[
                       const SizedBox(height: 6),
@@ -94,8 +88,9 @@ class BarisTautan extends StatelessWidget {
                         overflow: lencana == null
                             ? null
                             : TextOverflow.ellipsis,
-                        style: (_orang ? huruf.bodyLarge : huruf.bodyMedium)
-                            ?.copyWith(color: Warna.teksRedup),
+                        style: huruf.bodyLarge?.copyWith(
+                          color: Warna.teksRedup,
+                        ),
                       ),
                     if (lencana != null && lencanaDiBawah && !_orang) ...[
                       const SizedBox(height: 4),
@@ -122,7 +117,7 @@ class BarisTautan extends StatelessWidget {
   }
 }
 
-/// Satu jumlah di dalam `Grup`: labelnya selebar baris, angkanya rata kanan supaya mudah dibandingkan.
+/// Satu jumlah di dalam `Grup.menyatu`: labelnya selebar baris, angkanya rata kanan supaya mudah dibandingkan.
 class BarisJumlah extends StatelessWidget {
   const BarisJumlah(this.label, this.jumlah, {super.key});
 
@@ -133,7 +128,7 @@ class BarisJumlah extends StatelessWidget {
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: Ukuran.isi, vertical: 8),
       child: MergeSemantics(
         child: Row(
           children: [
@@ -147,7 +142,7 @@ class BarisJumlah extends StatelessWidget {
   }
 }
 
-/// Label dan nilainya, di dalam `Grup`.
+/// Label dan nilainya, di dalam `Grup.menyatu`.
 class BarisRincian extends StatelessWidget {
   const BarisRincian(this.label, this.nilai, {this.gaya, super.key});
 
@@ -159,7 +154,7 @@ class BarisRincian extends StatelessWidget {
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: Ukuran.isi, vertical: 8),
       child: MergeSemantics(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

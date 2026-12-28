@@ -15,13 +15,15 @@ import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/tema/tema.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import '../core/tombol_hubungi.dart';
 import '../sesi/sesi_view_model.dart';
 import 'foto_absensi.dart';
 import 'guru_view_model.dart';
 
-const tidakAdaDiTanggalItu = 'Akun ini tidak punya absensi di tanggal itu.';
+const tidakAdaDiTanggalItu =
+    'Akun ini tidak memiliki absensi di tanggal tersebut.';
 
 /// Absen satu orang di satu tanggal: foto, jam, dan yang bisa dilakukan Kepala Sekolah.
 class DetailAbsensiScreen extends ConsumerWidget {
@@ -50,14 +52,13 @@ class DetailAbsensiScreen extends ConsumerWidget {
           return [
             _Kepala(peserta, noHp: nomor),
             for (final a in peserta.aksesAktif) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: Ukuran.antarKotak),
               _AksesAktif(a, peserta.nama, key: ValueKey(a.id)),
             ],
-            for (final a in [?masuk, ?pulang])
-              ..._satuAbsen(context, a, peserta.nama),
+            for (final a in [?masuk, ?pulang]) ..._satuAbsen(a, peserta.nama),
             if (tindakan.isNotEmpty) ...[
-              const SizedBox(height: 24),
-              Grup.menyatu([
+              const SizedBox(height: Ukuran.antarBagian),
+              Grup([
                 for (final t in tindakan)
                   BarisTautan(
                     judul: t.judul,
@@ -68,7 +69,7 @@ class DetailAbsensiScreen extends ConsumerWidget {
                   ),
               ]),
             ],
-            const SizedBox(height: 24),
+            const SizedBox(height: Ukuran.antarBagian),
             _Bulanan(id, tanggal),
           ];
         },
@@ -132,10 +133,9 @@ class _Bulanan extends ConsumerWidget {
           muatUlang: () => ref.invalidate(provider),
         ),
         if (lainnya.isNotEmpty) ...[
-          const SizedBox(height: 24),
-          Text('Hari lainnya', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
-          Grup.menyatu([
+          const SizedBox(height: Ukuran.antarBagian),
+          const JudulBagian('Hari lainnya'),
+          Grup([
             for (final h in lainnya)
               BarisTautan(
                 judul: formatHariTanggal(h.tanggal),
@@ -164,7 +164,7 @@ class _AksesAktif extends ConsumerWidget {
       builder: (konteks) => AlertDialog(
         title: const Text('Cabut akses susulan?'),
         content: Text(
-          '$nama tidak bisa lagi mengirim absen ${akses.jenis.name} susulan untuk ${formatHariTanggal(akses.tanggal)}.',
+          '$nama tidak dapat lagi mengirim absen ${akses.jenis.name} susulan untuk ${formatHariTanggal(akses.tanggal)}.',
         ),
         actions: [
           TextButton(
@@ -188,8 +188,8 @@ class _AksesAktif extends ConsumerWidget {
     final huruf = Theme.of(context).textTheme;
     final mencabut = ref.watch(cabutSusulanProvider).mengirim;
     return Grup([
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      IsiKotak(
+        diakhiriTombolTeks: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -198,12 +198,12 @@ class _AksesAktif extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Akses absen ${akses.jenis.name} susulan belum dipakai',
-                    style: huruf.labelLarge,
+                    'Akses absen ${akses.jenis.name} susulan belum digunakan',
+                    style: huruf.titleMedium,
                   ),
                   Text(
                     'Berlaku sampai pukul ${formatJam(akses.berlakuSampai)} hari ini. Catatan: ${akses.catatan}',
-                    style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                    style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
                   ),
                 ],
               ),
@@ -226,18 +226,19 @@ class _AksesAktif extends ConsumerWidget {
 }
 
 /// Judul dan rincian satu absen. Kosong untuk tidak hadir dari scheduler, yang tidak punya rincian.
-List<Widget> _satuAbsen(BuildContext context, Absensi a, String nama) {
+List<Widget> _satuAbsen(Absensi a, String nama) {
   final pengoreksi = [
     ?a.pengoreksi,
     if (a.dikoreksiPada case final pada?)
       '${formatTanggal(pada)} pukul ${formatJam(pada)}',
   ].join(', ');
+  final foto = a.adaFoto
+      ? FotoAbsensi(
+          swafotoProvider(a.id),
+          label: 'Foto absen ${a.jenis.name} $nama',
+        )
+      : null;
   final baris = [
-    if (a.adaFoto)
-      FotoAbsensi(
-        swafotoProvider(a.id),
-        label: 'Foto absen ${a.jenis.name} $nama',
-      ),
     if (a.waktu case final waktu?)
       BarisRincian('Jam', formatJam(waktu))
     else if (a.status != StatusAbsensi.tidakHadir)
@@ -259,15 +260,11 @@ List<Widget> _satuAbsen(BuildContext context, Absensi a, String nama) {
     if (a.lampiran case final lampiran?)
       _Lampiran(a.id, lampiran, key: ValueKey(a.dikoreksiPada)),
   ];
-  if (baris.isEmpty) return const [];
+  if (foto == null && baris.isEmpty) return const [];
   return [
-    const SizedBox(height: 24),
-    Text(
-      a.jenis == JenisAbsen.masuk ? 'Absen masuk' : 'Absen pulang',
-      style: Theme.of(context).textTheme.titleLarge,
-    ),
-    const SizedBox(height: 8),
-    Grup.menyatu(baris),
+    const SizedBox(height: Ukuran.antarBagian),
+    JudulBagian(a.jenis == JenisAbsen.masuk ? 'Absen masuk' : 'Absen pulang'),
+    Grup.menyatu(baris, foto: foto),
   ];
 }
 
@@ -303,7 +300,7 @@ class _LampiranState extends ConsumerState<_Lampiran> {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.symmetric(horizontal: Ukuran.isi, vertical: 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

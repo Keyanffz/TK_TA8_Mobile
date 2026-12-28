@@ -212,7 +212,7 @@ void main() {
       ),
       (
         satu(akses: [susulanContoh(berlakuSampai: depan)]),
-        'Akses masuk susulan belum dipakai',
+        'Akses masuk susulan belum digunakan',
       ),
     ]) {
       expect(peserta.keterangan, hasil);

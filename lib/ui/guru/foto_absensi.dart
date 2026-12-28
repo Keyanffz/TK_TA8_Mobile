@@ -61,7 +61,7 @@ class FotoAbsensi extends ConsumerWidget {
           child: ColoredBox(
             color: Warna.netralLembut,
             child: Text(
-              'Foto ini tidak bisa ditampilkan.',
+              'Foto ini tidak dapat ditampilkan.',
               style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),

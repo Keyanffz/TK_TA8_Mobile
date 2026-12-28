@@ -53,7 +53,7 @@ class _KelasScreenState extends ConsumerState<KelasScreen> {
           muatUlang: () => ref.refresh(berandaGuruProvider.future),
           lainnya: (_) => const [
             KotakKosong.sehalaman(
-              'Anda belum mengampu kelas di tahun ajaran ini. Kepala Sekolah yang menentukan wali kelas dan guru pendamping.',
+              'Anda belum mengampu kelas di tahun ajaran ini. Wali kelas dan guru pendamping ditentukan oleh Kepala Sekolah.',
               ikon: Icons.groups_outlined,
             ),
           ],
@@ -136,7 +136,7 @@ class _DaftarMurid extends ConsumerWidget {
           ikon: Icons.groups_outlined,
         )
       else
-        Grup.menyatu([
+        Grup([
           for (final m in murid)
             BarisTautan.orang(
               judul: m.nama,

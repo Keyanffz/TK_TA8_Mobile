@@ -162,7 +162,7 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
                 children: [
                   if (susulan != null) ...[
                     Text(
-                      'Absen ${susulan.jenis.name} untuk ${formatHari(susulan.tanggal)}, ${formatTanggal(susulan.tanggal)}. Cukup swafoto, tanpa lokasi.',
+                      'Absen ${susulan.jenis.name} untuk ${formatHari(susulan.tanggal)}, ${formatTanggal(susulan.tanggal)}. Absen ini hanya memerlukan swafoto, tanpa lokasi.',
                       style: huruf.bodyLarge,
                     ),
                     const SizedBox(height: 16),
@@ -224,7 +224,7 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
                       isi: [
                         if (_bolehGaleri) ...[
                           Text(
-                            'Swafoto, atau foto surat kalau ada.',
+                            'Swafoto, atau foto surat jika ada.',
                             textAlign: TextAlign.center,
                             style: huruf.bodyLarge,
                           ),

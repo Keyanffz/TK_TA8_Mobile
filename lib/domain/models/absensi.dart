@@ -290,7 +290,7 @@ class AbsensiHariIni {
     LangkahAbsen belum(String sebab) => (jenis: null, keterangan: sebab);
     final koreksi = kepalaSekolah
         ? ''
-        : ' Hubungi Kepala Sekolah kalau perlu koreksi.';
+        : ' Hubungi Kepala Sekolah jika perlu koreksi.';
     final status = masuk.absensi?.status;
     final datang = status?.datang ?? false;
     final jam = _menit(waktuServer);
@@ -298,8 +298,8 @@ class AbsensiHariIni {
     if (!hariKerja) {
       return belum(
         libur
-            ? 'Hari ini libur sekolah, jadi tidak ada absensi.'
-            : 'Hari ini bukan hari kerja, jadi tidak ada absensi.',
+            ? 'Hari ini libur sekolah sehingga tidak ada absensi.'
+            : 'Hari ini bukan hari kerja sehingga tidak ada absensi.',
       );
     }
     if (tanggalMulai case final mulai? when tanggal.isBefore(mulai)) {
@@ -307,7 +307,7 @@ class AbsensiHariIni {
     }
     if (lokasi == null) {
       return belum(
-        'Lokasi sekolah belum diatur, jadi absen belum bisa dilakukan.'
+        'Lokasi sekolah belum diatur sehingga absen belum dapat dilakukan.'
         '${kepalaSekolah ? '' : ' Minta Kepala Sekolah mengisinya.'}',
       );
     }
@@ -315,7 +315,7 @@ class AbsensiHariIni {
       return (
         jenis: JenisAbsen.masuk,
         keterangan:
-            'Absen masuk sampai pukul ${_tulis(masuk.tutup)}. Lewat pukul ${_tulis(batasTerlambat)} tercatat terlambat.',
+            'Absen masuk sampai pukul ${_tulis(masuk.tutup)}. Setelah pukul ${_tulis(batasTerlambat)} tercatat terlambat.',
       );
     }
     if (pulang.terbuka && pulang.absensi == null && datang) {
@@ -328,7 +328,7 @@ class AbsensiHariIni {
       return belum(
         jam.compareTo(masuk.buka) < 0
             ? 'Absen masuk dibuka pukul ${_tulis(masuk.buka)}.'
-            : 'Jam absen masuk sudah tutup pukul ${_tulis(masuk.tutup)} dan Anda belum absen.$koreksi',
+            : 'Absen masuk sudah ditutup pukul ${_tulis(masuk.tutup)} dan Anda belum absen.$koreksi',
       );
     }
     if (!datang) {
@@ -341,7 +341,7 @@ class AbsensiHariIni {
     return belum(
       jam.compareTo(pulang.buka) < 0
           ? 'Absen pulang dibuka pukul ${_tulis(pulang.buka)}.'
-          : 'Jam absen pulang sudah tutup pukul ${_tulis(pulang.tutup)}.$koreksi',
+          : 'Absen pulang sudah ditutup pukul ${_tulis(pulang.tutup)}.$koreksi',
     );
   }
 

@@ -58,7 +58,7 @@ class UpdateViewModel extends Notifier<KeadaanUpdate> {
       state = asli
           ? const KeadaanUpdate(dibuka: true)
           : const KeadaanUpdate(
-              galat: 'File update ini tidak cocok dengan aplikasi sekolah, jadi tidak dipasang. Beri tahu sekolah.',
+              galat: 'File update ini tidak cocok dengan aplikasi sekolah sehingga tidak dipasang. Beri tahu sekolah.',
             );
     } on GalatApi catch (galat) {
       state = KeadaanUpdate(galat: galat.pesan);

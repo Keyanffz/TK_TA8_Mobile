@@ -81,7 +81,7 @@ class LampiranViewModel extends Notifier<FotoDilampirkan> {
     try {
       foto = await kamera.ambil(untuk: untukLampiran, galeri: true);
     } on PlatformException catch (_) {
-      galat = 'Foto itu tidak bisa dibuka. Pilih foto lain.';
+      galat = 'Foto itu tidak dapat dibuka. Pilih foto lain.';
     }
     if (!ref.mounted) {
       await kamera.buang();
@@ -99,7 +99,7 @@ class LampiranViewModel extends Notifier<FotoDilampirkan> {
     lepas();
     throw const GalatApi(
       KodeGalat.isianSalah,
-      'Foto tadi sudah tidak ada di HP. Pilih fotonya lagi.',
+      'Foto sebelumnya sudah tidak ada di HP. Pilih foto itu lagi.',
     );
   }
 }

@@ -8,6 +8,7 @@ import '../../routing/rute.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import 'isian_anak.dart';
 import 'lengkapi_data_anak_view_model.dart';
@@ -74,7 +75,7 @@ class DataAnakScreen extends ConsumerWidget {
                   _ => b.judul.toLowerCase(),
                 },
           };
-    return 'Yang masih kosong: ${_daftar(yang)}.';
+    return 'Data yang masih kosong: ${_daftar(yang)}.';
   }
 
   static String _daftar(Iterable<String> isi) => switch (isi.toList()) {
@@ -92,7 +93,7 @@ class DataAnakScreen extends ConsumerWidget {
       if (a.aktif &&
           a.lengkap &&
           a.formulir.adaYangKosong(BagianFormulir.kesehatan)) ...[
-        const SizedBox(height: 12),
+        const SizedBox(height: Ukuran.antarKotak),
         Grup([
           BarisTautan(
             judul: 'Tambah Data Kesehatan',
@@ -102,19 +103,18 @@ class DataAnakScreen extends ConsumerWidget {
         ]),
       ],
       if (a.ayah != null || a.ibu != null) ...[
-        const SizedBox(height: 24),
-        Text('Orang tua', style: huruf.titleLarge),
-        const SizedBox(height: 8),
+        const SizedBox(height: Ukuran.antarBagian),
+        const JudulBagian('Orang tua'),
         Grup.menyatu([
           for (final (sebutan, orang) in [('Ayah', a.ayah), ('Ibu', a.ibu)])
             if (orang != null)
               BarisRincian(sebutan, [orang.nama, ?orang.noHp].join('\n')),
         ]),
       ],
-      const SizedBox(height: 16),
+      const SizedBox(height: Ukuran.antarBagian),
       Text(
         'Ada data yang salah? Hubungi sekolah untuk mengubahnya.',
-        style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+        style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
       ),
     ];
   }

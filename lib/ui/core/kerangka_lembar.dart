@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/konfigurasi.dart';
+import 'bilah_status.dart';
 import 'tema/warna.dart';
 
 /// Lembar krem setinggi isinya menempel di bawah layar, blok hijau mengisi sisanya.
@@ -56,13 +56,10 @@ class KerangkaLembar extends StatelessWidget {
       ),
     );
 
-    return AnnotatedRegion(
-      value: SystemUiOverlayStyle.light.copyWith(
-        systemNavigationBarIconBrightness: Brightness.dark,
-      ),
-      child: Scaffold(
-        backgroundColor: Warna.hijau,
-        body: CustomScrollView(
+    return Scaffold(
+      backgroundColor: Warna.hijau,
+      body: BilahStatus(
+        child: CustomScrollView(
           // Kalau layar tidak cukup, yang terpotong logonya, bukan isiannya.
           reverse: denganMerek,
           slivers: [

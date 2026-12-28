@@ -90,7 +90,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             forceErrorText: keadaan.pesanIsian('nama'),
             decoration: InputDecoration(
               labelText: 'Nama Anda',
-              helperText: widget.pengguna.profilLengkap ? null : 'Nama dari sekolah bisa masih sementara. Tulis nama lengkap Anda, misalnya Budi Santoso.',
+              helperText: widget.pengguna.profilLengkap ? null : 'Nama dari sekolah mungkin masih sementara. Tulis nama lengkap Anda, misalnya Budi Santoso.',
             ),
           ),
           const SizedBox(height: 16),
@@ -105,7 +105,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             decoration: const InputDecoration(
               labelText: 'Nomor HP',
               hintText: '08xxxxxxxxxx',
-              helperText: 'Pakai nomor yang aktif di WhatsApp.',
+              helperText: 'Gunakan nomor yang aktif di WhatsApp.',
             ),
           ),
           const SizedBox(height: 16),

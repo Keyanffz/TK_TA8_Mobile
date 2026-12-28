@@ -123,7 +123,7 @@ void main() {
       ),
     );
     await ketuk(tester, 'Masuk dengan Google');
-    expect(find.textContaining('Belum masuk.'), findsOneWidget);
+    expect(find.textContaining('Anda belum masuk.'), findsOneWidget);
     expect(jumlah('/auth/staff/google'), 0);
   });
 
@@ -230,7 +230,7 @@ void main() {
     await tulis(tester, 'NIS anak atau email', 'guru@gmail.com');
     await tulis(tester, 'Password', 'apa saja');
     await ketuk(tester, 'Masuk');
-    expect(find.textContaining('Kalau Anda guru'), findsOneWidget);
+    expect(find.textContaining('Jika Anda guru'), findsOneWidget);
   });
 
   testWidgets('keluar kembali ke halaman masuk yang sama', (tester) async {
@@ -259,7 +259,7 @@ void main() {
       balas: backend(isi(beranda: berandaGuruContoh(kelas: const []))),
     );
     expect(
-      find.textContaining('Kepala Sekolah yang menentukan wali kelas'),
+      find.textContaining('ditentukan oleh Kepala Sekolah'),
       findsOneWidget,
     );
   });

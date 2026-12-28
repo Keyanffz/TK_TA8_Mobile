@@ -111,7 +111,7 @@ void main() {
       );
       expect(
         find.text(
-          'Jam absen masuk sudah tutup pukul 09.00 dan Anda belum absen.',
+          'Absen masuk sudah ditutup pukul 09.00 dan Anda belum absen.',
         ),
         findsOneWidget,
       );
@@ -189,7 +189,7 @@ void main() {
       kamera.galat = PlatformException(code: 'no_available_camera');
       await buka(tester);
       await ketuk(tester, 'Absen Masuk');
-      expect(find.textContaining('Kamera tidak bisa dibuka'), findsOneWidget);
+      expect(find.textContaining('Kamera tidak dapat dibuka'), findsOneWidget);
       expect(find.text('Ambil Swafoto'), findsOneWidget);
     });
 
@@ -229,7 +229,7 @@ void main() {
       await buka(tester);
       await ketuk(tester, 'Absen Masuk');
       await ketuk(tester, 'Kirim Absen');
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
 
       kiriman = (_) => balasanJson(
         gagal(
@@ -260,7 +260,7 @@ void main() {
       await tester.enterText(find.byType(KolomTeks), 'Demam');
       await ketuk(tester, 'Ambil Foto');
       await ketuk(tester, 'Kirim Keterangan');
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       expect(find.text('Kirim Keterangan').hitTestable(), findsOneWidget);
     });
 
@@ -272,7 +272,7 @@ void main() {
       data['/absensi/hari-ini'] = absensiHariIniContoh(jam: '09:01');
       await tester.pump(const Duration(minutes: 2));
       await tester.pumpAndSettle();
-      expect(find.textContaining('sudah tutup pukul 09.00'), findsOneWidget);
+      expect(find.textContaining('sudah ditutup pukul 09.00'), findsOneWidget);
       expect(find.text('Kirim Absen'), findsNothing);
       expect(kali('POST', '/absensi'), 0);
     });
@@ -424,7 +424,7 @@ void main() {
       expect(find.text('Kirim Absen'), findsNothing);
       lokasi.posisi = (latitude: -6.9902, longitude: 110.4229, akurasi: 250.4);
       await ketuk(tester, 'Cari Lagi');
-      expect(find.textContaining('bisa meleset 251 m'), findsOneWidget);
+      expect(find.textContaining('dapat meleset 251 m'), findsOneWidget);
       // Peringatan tidak menahan kiriman; yang memutuskan backend.
       expect(find.text('Kirim Absen'), findsOneWidget);
     });
@@ -509,7 +509,10 @@ void main() {
     await ketuk(tester, 'Absen masuk susulan, Sabtu 26 Desember 2026');
     expect(lokasi.diperiksa, isEmpty);
     expect(kamera.dibuka, hasLength(1));
-    expect(find.textContaining('Cukup swafoto, tanpa lokasi.'), findsOneWidget);
+    expect(
+      find.textContaining('hanya memerlukan swafoto, tanpa lokasi.'),
+      findsOneWidget,
+    );
     await ketuk(tester, 'Kirim Absen');
     expect(kali('POST', '/absensi/susulan/5/absen'), 1);
   });

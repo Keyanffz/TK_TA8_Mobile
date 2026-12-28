@@ -20,7 +20,7 @@ class TombolHubungi extends ConsumerWidget {
     final papan = ScaffoldMessenger.of(context);
     if (await ref.read(pembukaTautanProvider).buka(alamat)) return;
     papan.showSnackBar(
-      SnackBar(content: Text('$aplikasi tidak bisa dibuka di HP ini.')),
+      SnackBar(content: Text('$aplikasi tidak dapat dibuka di HP ini.')),
     );
   }
 

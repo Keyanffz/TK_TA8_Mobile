@@ -115,7 +115,7 @@ class TautanSusulan extends StatelessWidget {
         judul:
             'Absen ${a.jenis.name} susulan, ${formatHari(a.tanggal)} ${formatTanggal(a.tanggal)}',
         keterangan:
-            'Bisa dikirim sampai pukul ${formatJam(a.berlakuSampai)} hari ini. Catatan: ${a.catatan}',
+            'Dapat dikirim sampai pukul ${formatJam(a.berlakuSampai)} hari ini. Catatan: ${a.catatan}',
         saatDiketuk: () => context.go(Rute.absen(ModeAbsen.susulan, a.id)),
       ),
   ]);

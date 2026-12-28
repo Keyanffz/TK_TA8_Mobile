@@ -8,6 +8,7 @@ import '../beranda/bagian_kabar.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tampilan_galat.dart';
+import '../core/tema/ukuran.dart';
 
 /// Kerangka beranda guru dan Kepala Sekolah: absen paling atas, lalu [bagian] dari ringkasan masing-masing.
 /// Keduanya dimuat terpisah, supaya absen tetap bisa dibuka saat ringkasannya gagal.
@@ -31,7 +32,7 @@ class BerandaStaf<T> extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isi = ref.watch(ringkasan);
     return Halaman(
-      sapaan: 'Halo,',
+      sapaan: 'Selamat datang,',
       judul: staf.nama,
       isi: IsiDariBackend(
         nilai: ref.watch(absensiHariIniProvider),
@@ -47,15 +48,14 @@ class BerandaStaf<T> extends ConsumerWidget {
         lainnya: (hariIni) => [
           if (hariIni.susulan.isNotEmpty) ...[
             TautanSusulan(hariIni.susulan),
-            const SizedBox(height: 24),
+            const SizedBox(height: Ukuran.antarBagian),
           ],
           const BarisBelumDibaca(),
           ...switch (isi) {
             AsyncValue(:final value, hasValue: true) => bagian(value as T),
             AsyncError(:final error, isLoading: false) => [
               Grup([
-                Padding(
-                  padding: const EdgeInsets.all(16),
+                IsiKotak(
                   child: TampilanGalat(
                     galat: error,
                     cobaLagi: () => ref.invalidate(ringkasan),

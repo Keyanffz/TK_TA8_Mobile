@@ -8,6 +8,7 @@ import '../core/buka_pdf.dart';
 import '../core/foto_sekolah.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import 'isi_html.dart';
 import 'kabar_view_model.dart';
@@ -28,7 +29,7 @@ class DetailPengumumanScreen extends ConsumerWidget {
       lainnya: (p) => [
         if (p.fotoLampiran case final foto?)
           ClipRRect(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(Ukuran.sudut),
             child: FotoSekolah(
               foto,
               label: 'Lampiran ${p.lampiran!.nama}',
@@ -51,7 +52,7 @@ class DetailPengumumanScreen extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             '${p.tanggalTerbit}, dari ${p.penulis}',
-            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           ),
           const SizedBox(height: 16),
           IsiHtml(p.isi),
@@ -70,8 +71,7 @@ class _LampiranPdf extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final huruf = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.all(12),
+    return IsiKotak(
       child: Row(
         children: [
           const Bulatan(
@@ -89,10 +89,10 @@ class _LampiranPdf extends ConsumerWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(lampiran.nama, style: huruf.labelLarge),
+                    Text(lampiran.nama, style: huruf.titleMedium),
                     Text(
                       'PDF, ${formatUkuran(lampiran.ukuran)}',
-                      style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                      style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
                     ),
                   ],
                 ),

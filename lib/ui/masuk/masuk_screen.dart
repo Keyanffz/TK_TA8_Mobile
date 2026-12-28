@@ -84,8 +84,8 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
     if (_lewatGoogle) return keadaan.pesanIsian('credential') ?? galat.pesan;
     if (galat.kode != KodeGalat.isianSalah) return galat.pesan;
     return _denganEmail
-        ? 'Email atau password salah. Kalau Anda guru, masuk dengan Google.'
-        : 'NIS anak atau password salah. Lupa password? Minta Kepala Sekolah mengembalikannya ke password awal.';
+        ? 'Email atau password salah. Jika Anda guru, masuk dengan Google.'
+        : 'NIS anak atau password salah. Jika lupa password, minta Kepala Sekolah mengembalikannya ke password awal.';
   }
 
   @override

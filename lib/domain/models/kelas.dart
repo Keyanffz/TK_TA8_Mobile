@@ -85,7 +85,7 @@ class AbsensiKelas {
     alasan: json['bisa_dicatat'] as bool
         ? null
         : json['alasan'] as String? ??
-              'Absensi tanggal ini tidak bisa dicatat.',
+              'Absensi tanggal ini tidak dapat dicatat.',
     murid: [
       for (final baris in (json['murid'] as List).cast<Map<String, dynamic>>())
         _baris(baris, idAktif),

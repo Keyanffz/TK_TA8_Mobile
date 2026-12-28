@@ -140,7 +140,7 @@ void main() {
     kamera.galat = PlatformException(code: 'no_available_camera');
     await vm().tambah(draf, tersimpan: 0);
     expect(keadaan().baru, hasLength(1));
-    expect(keadaan().galat, contains('Kamera tidak bisa dibuka'));
+    expect(keadaan().galat, contains('Kamera tidak dapat dibuka'));
   });
 
   test('foto dibuang dari HP saat formulirnya ditutup', () async {

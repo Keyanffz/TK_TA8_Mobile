@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/push_hp.dart';
+import '../core/kartu.dart';
 import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
@@ -22,7 +23,7 @@ Future<void> tawarkanPush(BuildContext context, WidgetRef ref) async {
     builder: (konteks) => AlertDialog(
       title: const Text('Nyalakan notifikasi?'),
       content: Text(
-        'Anda langsung tahu saat ada $yangDikabarkan, tanpa membuka aplikasi.',
+        'Anda akan diberi tahu saat ada $yangDikabarkan, tanpa harus membuka aplikasi.',
       ),
       actions: [
         TextButton(
@@ -50,7 +51,7 @@ class KotakPushMati extends ConsumerWidget {
     papan.showSnackBar(
       const SnackBar(
         content: Text(
-          'Izinkan lewat Pengaturan HP, di bagian notifikasi untuk aplikasi ini.',
+          'Izinkan melalui Pengaturan HP, di bagian notifikasi untuk aplikasi ini.',
         ),
       ),
     );
@@ -59,15 +60,15 @@ class KotakPushMati extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final huruf = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+    return IsiKotak(
+      diakhiriTombolTeks: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Notifikasi di HP ini belum menyala', style: huruf.labelLarge),
+          Text('Notifikasi di HP ini belum menyala', style: huruf.titleMedium),
           Text(
             'Kabar baru hanya terlihat saat Anda membuka aplikasi.',
-            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           ),
           TextButton(
             onPressed: () => _nyalakan(context, ref),

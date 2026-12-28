@@ -23,7 +23,7 @@ class KeadaanForm {
   /// Ditampilkan di atas tombol kirim. Isian yang salah bisa berada di luar layar.
   String? get pesanUmum => (galat?.isian.isEmpty ?? true)
       ? galat?.pesan
-      : 'Ada isian yang belum benar. Periksa yang ditandai di atas.';
+      : 'Ada isian yang belum benar. Periksa isian yang ditandai di atas.';
 
   String? pesanIsian(String nama) => galat?.isian[nama];
 }

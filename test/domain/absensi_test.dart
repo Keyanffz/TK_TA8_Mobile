@@ -7,7 +7,7 @@ void main() {
   AbsensiHariIni status(Map<String, dynamic> json) =>
       AbsensiHariIni.fromJson(json);
 
-  const hubungi = ' Hubungi Kepala Sekolah kalau perlu koreksi.';
+  const hubungi = ' Hubungi Kepala Sekolah jika perlu koreksi.';
 
   group('langkah absen', () {
     for (final (nama, json, jenis, keterangan, denganKoreksi) in [
@@ -15,14 +15,14 @@ void main() {
         'libur sekolah',
         absensiHariIniContoh(hariKerja: false, libur: true),
         null,
-        'Hari ini libur sekolah, jadi tidak ada absensi.',
+        'Hari ini libur sekolah sehingga tidak ada absensi.',
         '',
       ),
       (
         'bukan hari kerja',
         absensiHariIniContoh(hariKerja: false),
         null,
-        'Hari ini bukan hari kerja, jadi tidak ada absensi.',
+        'Hari ini bukan hari kerja sehingga tidak ada absensi.',
         '',
       ),
       (
@@ -36,7 +36,7 @@ void main() {
         'lokasi sekolah belum diatur',
         absensiHariIniContoh(lokasi: null),
         null,
-        'Lokasi sekolah belum diatur, jadi absen belum bisa dilakukan.',
+        'Lokasi sekolah belum diatur sehingga absen belum dapat dilakukan.',
         ' Minta Kepala Sekolah mengisinya.',
       ),
       (
@@ -50,14 +50,14 @@ void main() {
         'absen masuk dibuka',
         absensiHariIniContoh(jam: '06:30'),
         JenisAbsen.masuk,
-        'Absen masuk sampai pukul 09.00. Lewat pukul 07.15 tercatat terlambat.',
+        'Absen masuk sampai pukul 09.00. Setelah pukul 07.15 tercatat terlambat.',
         '',
       ),
       (
         'absen masuk tutup',
         absensiHariIniContoh(jam: '09:01'),
         null,
-        'Jam absen masuk sudah tutup pukul 09.00 dan Anda belum absen.',
+        'Absen masuk sudah ditutup pukul 09.00 dan Anda belum absen.',
         hubungi,
       ),
       (
@@ -81,7 +81,7 @@ void main() {
         'absen pulang tutup',
         absensiHariIniContoh(jam: '15:01', masuk: absensiContoh()),
         null,
-        'Jam absen pulang sudah tutup pukul 15.00.',
+        'Absen pulang sudah ditutup pukul 15.00.',
         hubungi,
       ),
       (

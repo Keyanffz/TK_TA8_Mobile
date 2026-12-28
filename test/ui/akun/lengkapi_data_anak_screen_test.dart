@@ -31,7 +31,7 @@ void main() {
       await buka(tester, dataAnakKosongContoh(), keFormulir: false);
       expect(
         find.text(
-          'Yang masih kosong: data anak, alamat anak, data ayah, data ibu, dan kontak utama.',
+          'Data yang masih kosong: data anak, alamat anak, data ayah, data ibu, dan kontak utama.',
         ),
         findsOneWidget,
       );
@@ -44,7 +44,7 @@ void main() {
         keFormulir: false,
       );
       expect(
-        find.text('Yang masih kosong: NIK anak dan pekerjaan ibu.'),
+        find.text('Data yang masih kosong: NIK anak dan pekerjaan ibu.'),
         findsOneWidget,
       );
     });

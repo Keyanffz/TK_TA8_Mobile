@@ -5,6 +5,7 @@ import '../../utils/format.dart';
 import 'halaman.dart';
 import 'kartu.dart';
 import 'pemilih_bulan.dart';
+import 'tema/ukuran.dart';
 import 'tema/warna.dart';
 
 /// Jumlah tiap status absensi per orang dalam satu bulan.
@@ -84,18 +85,16 @@ class _RekapBulananState<T> extends ConsumerState<RekapBulanan<T>> {
           textAlign: TextAlign.center,
           style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: Ukuran.keIsi),
       ],
-      Grup.menyatu([
+      Grup([
         for (final b in baris)
-          Padding(
-            padding: const EdgeInsets.all(16),
+          IsiKotak(
             child: MergeSemantics(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(b.nama, style: huruf.titleMedium),
-                  const SizedBox(height: 4),
                   Text(
                     b.ringkasan.isEmpty ? 'Belum dicatat' : b.ringkasan,
                     style: huruf.bodyLarge,

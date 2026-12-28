@@ -56,7 +56,7 @@ class GalatApi implements Exception {
   const GalatApi.jaringan()
     : this(
         KodeGalat.jaringan,
-        'Tidak bisa terhubung ke server sekolah. Periksa koneksi internet HP, lalu coba lagi.',
+        'Tidak dapat terhubung ke server sekolah. Periksa koneksi internet HP, lalu coba lagi.',
       );
 
   const GalatApi.server() : this(KodeGalat.server, _pesanServer);
@@ -72,7 +72,7 @@ class GalatApi implements Exception {
   }
 
   static const _pesanServer =
-      'Server sekolah sedang bermasalah. Coba lagi beberapa menit lagi.';
+      'Server sekolah sedang bermasalah. Coba lagi dalam beberapa menit.';
 
   final KodeGalat kode;
   final String pesan;

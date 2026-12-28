@@ -145,13 +145,13 @@ void main() {
       await bukaTambah(tester);
       await tulis(tester, 'Judul', 'Menanam');
       await ketuk(tester, 'Simpan Kegiatan');
-      expect(find.text('Pilih kelasnya.'), findsOneWidget);
+      expect(find.text('Pilih kelas.'), findsOneWidget);
       expect(kiriman(), isEmpty);
 
       await tester.tap(find.byType(KolomPilihan));
       await tester.pumpAndSettle();
       await ketuk(tester, 'TK A2');
-      expect(find.text('Pilih kelasnya.'), findsNothing);
+      expect(find.text('Pilih kelas.'), findsNothing);
       await ketuk(tester, 'Simpan Kegiatan');
       expect(
         terkirim().fields.firstWhere((f) => f.key == 'kelas_id').value,
@@ -188,7 +188,7 @@ void main() {
       await tulis(tester, 'Judul', 'Menanam');
       await ketuk(tester, 'Ambil Foto');
       await ketuk(tester, 'Simpan Kegiatan');
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       expect(find.text('Menanam'), findsOneWidget);
       expect(petak(), findsOneWidget);
 
@@ -445,7 +445,7 @@ void main() {
       await bukaDetail(tester);
       await ketuk(tester, 'Hapus');
       expect(
-        find.textContaining('Kegiatan dan fotonya juga hilang'),
+        find.textContaining('Kegiatan ini beserta fotonya juga akan hilang'),
         findsOneWidget,
       );
       await ketuk(tester, 'Batal');
@@ -468,7 +468,7 @@ void main() {
       await ketuk(tester, 'Hapus');
       await tester.tap(find.text('Hapus').last);
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
+      expect(find.textContaining('Tidak dapat terhubung'), findsOneWidget);
       expect(find.text('Hapus'), findsOneWidget);
     });
   });

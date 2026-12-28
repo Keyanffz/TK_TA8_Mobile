@@ -11,7 +11,7 @@ final lokasiHpProvider = Provider<LokasiHp>((_) => LokasiHp());
 /// Sebab lokasi tidak bisa dibaca, dan tombol yang memperbaikinya.
 enum HalanganLokasi {
   ditolak(
-    'Lokasi belum diizinkan, jadi absen ini belum bisa dikirim.',
+    'Lokasi belum diizinkan sehingga absen ini belum dapat dikirim.',
     'Izinkan Lokasi',
   ),
 
@@ -21,12 +21,12 @@ enum HalanganLokasi {
     'Buka Pengaturan',
   ),
   perkiraan(
-    'Yang diizinkan baru lokasi perkiraan. Di Pengaturan HP, buka Izin, Lokasi, lalu nyalakan lokasi akurat.',
+    'Baru lokasi perkiraan yang diizinkan. Di Pengaturan HP, buka Izin, pilih Lokasi, lalu nyalakan lokasi akurat.',
     'Buka Pengaturan',
   ),
   mati('Lokasi di HP ini sedang mati.', 'Nyalakan Lokasi'),
   tidakTerbaca(
-    'Lokasi Anda belum terbaca. Pindah ke tempat terbuka atau dekat jendela.',
+    'Lokasi Anda belum terbaca. Pindahlah ke tempat terbuka atau ke dekat jendela.',
     'Cari Lagi',
   );
 

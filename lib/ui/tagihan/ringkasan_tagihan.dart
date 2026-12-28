@@ -46,7 +46,7 @@ class RingkasanTagihan extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             tunggal ? pertama.nama : '${tagihan.length} tagihan',
-            style: huruf.labelLarge,
+            style: huruf.titleMedium,
           ),
           Text(
             tunggal
@@ -134,7 +134,7 @@ class BilahCicilan extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           'Sudah dibayar ${formatRupiah(t.terbayar)} dari ${formatRupiah(t.total)}',
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.bodyLarge,
         ),
       ],
     );
@@ -146,7 +146,7 @@ class CaraBayar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const KotakCatatan(
-    'Bayar tunai di sekolah, ke wali kelas atau petugas keuangan. Boleh dicicil.',
+    'Bayar tunai di sekolah kepada wali kelas atau petugas keuangan. Dapat dicicil.',
     ikon: Icon(Icons.payments_outlined, color: Warna.hijauTua),
   );
 }

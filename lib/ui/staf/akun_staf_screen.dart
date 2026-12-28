@@ -11,6 +11,7 @@ import '../akun/baris_versi.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../sesi/tombol_keluar.dart';
 
 class AkunStafScreen extends ConsumerWidget {
@@ -42,11 +43,8 @@ class AkunStafScreen extends ConsumerWidget {
               saatDiketuk: () => context.go(Rute.riwayatAbsensi),
             ),
           ),
-          const SizedBox(height: 24),
-          Grup.menyatu(const [
-            BarisVersi(),
-            TombolKeluar(padding: EdgeInsets.all(16)),
-          ]),
+          const SizedBox(height: Ukuran.antarBagian),
+          const Grup([BarisVersi(), TombolKeluar(baris: true)]),
         ],
       ),
     );

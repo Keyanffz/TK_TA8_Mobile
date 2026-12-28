@@ -135,7 +135,7 @@ void main() {
     expect(adaptor.permintaan.where((p) => p.method == 'PATCH'), isEmpty);
     expect(
       wadah.read(tindakanProvider).galat?.pesan,
-      contains('Pilih fotonya lagi'),
+      contains('Pilih foto itu lagi'),
     );
     expect(wadah.read(lampiranProvider).foto, isNull);
   });

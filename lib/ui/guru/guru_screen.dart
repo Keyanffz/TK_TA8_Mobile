@@ -13,6 +13,7 @@ import '../core/lencana_status.dart';
 import '../core/pemilih_bulan.dart';
 import '../core/pil_bagian.dart';
 import '../core/rekap_bulanan.dart';
+import '../core/tema/ukuran.dart';
 import '../sesi/sesi_view_model.dart';
 import 'guru_view_model.dart';
 
@@ -107,13 +108,12 @@ class _Harian extends ConsumerWidget {
           ),
         ),
       if (guru.isNotEmpty) ...[
-        const SizedBox(height: 16),
-        Grup.menyatu([for (final p in guru) _BarisGuru(p)]),
+        const SizedBox(height: Ukuran.keIsi),
+        Grup([for (final p in guru) _BarisGuru(p)]),
       ],
       if (sendiri != null) ...[
-        const SizedBox(height: 24),
-        Text('Absensi Anda', style: huruf.titleLarge),
-        const SizedBox(height: 8),
+        const SizedBox(height: Ukuran.antarBagian),
+        const JudulBagian('Absensi Anda'),
         Grup([_BarisGuru(sendiri)]),
       ],
     ];

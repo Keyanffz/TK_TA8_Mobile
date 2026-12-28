@@ -11,6 +11,7 @@ import '../beranda/bagian_kabar.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/baris.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../guru/guru_view_model.dart';
 import 'beranda_staf.dart';
 
@@ -26,10 +27,10 @@ class BerandaKepalaSekolahScreen extends ConsumerWidget {
     saatDitarik: () => ref.invalidate(absensiHarianProvider),
     bagian: (beranda) => [
       Grup([_BarisAbsensiGuru(staf.id)]),
-      const SizedBox(height: 24),
+      const SizedBox(height: Ukuran.antarBagian),
       if (beranda.belumSelesai.isNotEmpty) ...[
-        ..._hitungan(context, 'Belum selesai', beranda.belumSelesai),
-        const SizedBox(height: 24),
+        ..._hitungan('Belum selesai', beranda.belumSelesai),
+        const SizedBox(height: Ukuran.antarBagian),
       ],
       ...bagianKabar(
         context,
@@ -37,19 +38,14 @@ class BerandaKepalaSekolahScreen extends ConsumerWidget {
         pengumuman: beranda.pengumuman,
         agenda: beranda.agenda,
       ),
-      const SizedBox(height: 24),
+      const SizedBox(height: Ukuran.antarBagian),
       // Jarang berubah, jadi paling bawah.
-      ..._hitungan(context, 'Sekolah', beranda.sekolah),
+      ..._hitungan('Sekolah', beranda.sekolah),
     ],
   );
 
-  static List<Widget> _hitungan(
-    BuildContext context,
-    String judul,
-    List<Hitungan> isi,
-  ) => [
-    Text(judul, style: Theme.of(context).textTheme.titleLarge),
-    const SizedBox(height: 8),
+  static List<Widget> _hitungan(String judul, List<Hitungan> isi) => [
+    JudulBagian(judul),
     Grup.menyatu([for (final h in isi) BarisJumlah(h.label, h.jumlah)]),
   ];
 }
@@ -70,7 +66,7 @@ class _BarisAbsensiGuru extends ConsumerWidget {
           [] => 'Belum ada guru yang akunnya aktif',
           final guru => sebutBelumAbsen(guru),
         },
-        AsyncError(isLoading: false) => 'Belum bisa dimuat',
+        AsyncError(isLoading: false) => 'Belum dapat dimuat',
         _ => 'Memuat...',
       },
       keterangan: 'Absensi guru hari ini',

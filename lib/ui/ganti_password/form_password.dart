@@ -82,7 +82,7 @@ class _FormPasswordState extends ConsumerState<FormPassword> {
               pengendali: _lama,
               autofill: AutofillHints.password,
               keterangan: widget.awal
-                  ? 'Kode 8 karakter di kartu akun, huruf kecil semua.'
+                  ? 'Kode 8 karakter di kartu akun, semuanya huruf kecil.'
                   : null,
               validator: (nilai) => (nilai ?? '').isEmpty
                   ? 'Password ${widget.awal ? 'awal' : 'sekarang'} wajib diisi.'

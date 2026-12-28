@@ -219,7 +219,10 @@ void main() {
       expect(find.text('Rp\u00A0350.000'), findsOneWidget);
       expect(find.text('2 tagihan'), findsOneWidget);
       expect(find.text('1 terlambat'), findsOneWidget);
-      expect(find.text('Lewat jatuh tempo 10 September 2026'), findsOneWidget);
+      expect(
+        find.text('Melewati jatuh tempo 10 September 2026'),
+        findsOneWidget,
+      );
       expect(find.text('Sudah selesai'), findsOneWidget);
     });
 
@@ -268,7 +271,7 @@ void main() {
       (
         'HP tanpa pembaca PDF',
         () async => false,
-        'belum punya aplikasi pembaca PDF',
+        'belum memiliki aplikasi pembaca PDF',
       ),
       (
         'penyimpanan HP penuh',

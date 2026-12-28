@@ -2,6 +2,30 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Kotak terpisah, bagian jam, dan bahasa formal (1.1.1)
+
+Masukan Key sesudah mencoba 1.1.0 di HP. Rancangannya dipilih dari `anti-slop/gambar-pilihan-daftar/`, hasilnya di `anti-slop/gambar-rapi-1-1-1/`.
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/tema/ukuran.dart` | baru | sudut, tinggi baris, dan jarak yang sama untuk semua halaman |
+| `lib/ui/core/bilah_status.dart` | baru | latar jam dan baterai mengikuti tema HP, juga saat temanya diganti selagi app terbuka |
+| `lib/ui/core/halaman.dart`, `kerangka_lembar.dart` | ubah | memakai `BilahStatus`, blok hijau mulai di bawahnya |
+| `lib/ui/core/kartu.dart`, `baris.dart` | ubah | `Grup` satu kotak per baris, `Grup.menyatu` tanpa garis dan boleh berfoto; `IsiKotak` dan `JudulBagian` menggantikan jarak yang ditulis di tiap halaman |
+| `lib/ui/staf/`, `kelas/`, `guru/`, `absensi/`, `akun/`, `tagihan/`, `kabar/`, `notifikasi/`, `beranda/` | ubah | kotak terpisah, judul baris 18, kalimat 16; riwayat pembayaran dan notifikasi yang kosong memakai `KotakKosong.sehalaman` |
+| `lib/ui/sesi/tombol_keluar.dart` | ubah | `baris: true` untuk menu Akun |
+| `lib/` (semua teks UI) | ubah | bahasa resmi dan baku, padanannya di Voice & Content `DESIGN.md` |
+| `testing/tulisan_app.dart` | baru | pembaca teks di kode, dipakai dua penjaga di bawah |
+| `test/bahasa_formal_test.dart` | baru | gagal kalau kata yang tidak formal muncul lagi |
+| `test/ajakan_ke_web_test.dart` | ubah | memakai `tulisan_app.dart`, isinya sama |
+| `test/ui/core/bilah_status_test.dart`, `kartu_test.dart` | baru | warna bagian jam di tema terang dan gelap, ukuran kotak, jarak judul |
+| `test/` lainnya | ubah | menyesuaikan kalimat dan jarak yang baru |
+| `pubspec.yaml` | ubah | versi 1.1.1+5 |
+| `docs/rilis.md` | ubah | perintah dan catatan rilis 1.1.1, uji update dari 1.1.0, uji bagian jam, pesan ke guru dan wali |
+| `DESIGN.md`, `DESIGN-LOG.md` | ubah | tabel ukuran, tabel padanan kata, pola kotak |
+
+Tidak ada paket, izin Android, atau kontrak API yang berubah.
+
 ## 2026-12-28: Menyiapkan rilis 1.1.0
 
 | File | Jenis | Ringkasan |

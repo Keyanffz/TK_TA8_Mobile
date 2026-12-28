@@ -9,6 +9,7 @@ import '../core/foto_sekolah.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/tema.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import 'isian_kegiatan_view_model.dart';
@@ -61,11 +62,11 @@ class DetailKegiatanScreen extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             '${k.kelas}, ${formatTanggal(k.tanggal)}',
-            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           ),
           Text(
             [if (tema != null) 'Tema $tema', 'dari ${k.guru}'].join(', '),
-            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           ),
           if (deskripsi != null) ...[
             const SizedBox(height: 12),
@@ -91,7 +92,7 @@ class _Urus extends ConsumerWidget {
       builder: (konteks) => AlertDialog(
         title: const Text('Hapus kegiatan ini?'),
         content: Text(
-          '${kegiatan.foto.isEmpty ? 'Kegiatannya' : 'Kegiatan dan fotonya'} juga hilang untuk wali murid, dan tidak bisa dikembalikan.',
+          'Kegiatan ini${kegiatan.foto.isEmpty ? '' : ' beserta fotonya'} juga akan hilang bagi wali murid dan tidak dapat dikembalikan.',
         ),
         actions: [
           TextButton(
@@ -158,7 +159,7 @@ class _FotoDanCaption extends StatelessWidget {
         Semantics(
           button: true,
           child: Material(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(Ukuran.sudut),
             clipBehavior: Clip.antiAlias,
             child: Stack(
               children: [
@@ -180,7 +181,7 @@ class _FotoDanCaption extends StatelessWidget {
           const SizedBox(height: 6),
           // Sudah dibacakan sebagai nama fotonya.
           ExcludeSemantics(
-            child: Text(caption, style: Theme.of(context).textTheme.bodyMedium),
+            child: Text(caption, style: Theme.of(context).textTheme.bodyLarge),
           ),
         ],
       ],

@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/kegiatan.dart';
 import '../../utils/format.dart';
 import '../core/foto_sekolah.dart';
+import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 
 /// Satu kegiatan kelas dengan foto pertamanya.
@@ -22,7 +24,7 @@ class KartuKegiatan extends StatelessWidget {
       button: true,
       child: Material(
         color: Warna.kartu,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(Ukuran.sudut),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: saatDiketuk,
@@ -64,16 +66,14 @@ class KartuKegiatan extends StatelessWidget {
                     ],
                   ),
                 ),
-              Padding(
-                padding: const EdgeInsets.all(16),
+              IsiKotak(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(k.judul, style: huruf.titleLarge),
-                    const SizedBox(height: 2),
+                    Text(k.judul, style: huruf.titleMedium),
                     Text(
                       '${k.kelas}, ${formatTanggal(k.tanggal)}',
-                      style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                      style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
                     ),
                   ],
                 ),

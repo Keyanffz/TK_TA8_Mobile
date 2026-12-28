@@ -32,7 +32,7 @@ Future<bool> tinggalkanFormulir(BuildContext context, WidgetRef ref) async {
       context,
       judul: 'Buang isian ini?',
       isi:
-          'Isian di bagian ${bagian.judul} belum disimpan. Bagian yang sudah disimpan tidak ikut hilang.',
+          'Isian di bagian ${bagian.judul} belum disimpan. Bagian yang sudah disimpan tidak akan hilang.',
     );
     if (!buang || !context.mounted) return false;
     ref.read(formulir.notifier).buang();
@@ -256,7 +256,7 @@ class _BagianState extends ConsumerState<_Bagian> {
             ),
           const SizedBox(height: 4),
           Text(
-            'Setelah disimpan, hanya sekolah yang bisa mengubahnya.',
+            'Setelah disimpan, hanya sekolah yang dapat mengubahnya.',
             style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
           ),
           const SizedBox(height: 12),

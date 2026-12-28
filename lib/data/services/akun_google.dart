@@ -36,14 +36,14 @@ class AkunGoogle {
 
   static const _belumMemilih = GalatApi(
     KodeGalat.aturanBisnis,
-    'Belum masuk. Tekan tombolnya lagi, lalu pilih akun Google Anda.',
+    'Anda belum masuk. Tekan Masuk dengan Google lagi, lalu pilih akun Anda.',
   );
   static const _belumSiap = GalatApi(
     KodeGalat.aturanBisnis,
-    'Login Google belum siap di aplikasi ini. Beri tahu Kepala Sekolah.',
+    'Masuk dengan Google belum dapat digunakan di aplikasi ini. Beri tahu Kepala Sekolah.',
   );
   static const _tidakBisa = GalatApi(
     KodeGalat.aturanBisnis,
-    'Akun Google tidak bisa dibuka di HP ini. Pastikan akun Anda sudah ada di Pengaturan HP dan internet menyala, lalu coba lagi.',
+    'Akun Google tidak dapat dibuka di HP ini. Pastikan akun Anda sudah terdaftar di Pengaturan HP dan internet menyala, lalu coba lagi.',
   );
 }

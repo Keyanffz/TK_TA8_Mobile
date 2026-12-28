@@ -55,7 +55,7 @@ final idStafProvider = Provider<int?>(
 );
 
 class SesiViewModel extends AsyncNotifier<Sesi> {
-  static const _sesiHabis = 'Sesi Anda sudah berakhir. Silakan masuk lagi.';
+  static const _sesiHabis = 'Sesi Anda sudah berakhir. Silakan masuk kembali.';
 
   KlienApi get _klien => ref.read(klienApiProvider);
   AuthRepository get _auth => ref.read(authRepositoryProvider);

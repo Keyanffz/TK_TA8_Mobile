@@ -11,6 +11,7 @@ import '../akun/lengkapi_data_anak_screen.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import '../staf/beranda_guru_screen.dart';
@@ -36,7 +37,7 @@ class BerandaScreen extends ConsumerWidget {
     final anak = sesi.anakAktif;
 
     return Halaman(
-      sapaan: 'Halo,',
+      sapaan: 'Selamat datang,',
       judul: sesi.pengguna.nama,
       aksi: PemilihAnak(sesi),
       isi: anak == null
@@ -82,7 +83,10 @@ class BerandaScreen extends ConsumerWidget {
     final info = beranda.info;
     return [
       const BarisBelumDibaca(),
-      if (info != null) ...[_Info(info), const SizedBox(height: 24)],
+      if (info != null) ...[
+        _Info(info),
+        const SizedBox(height: Ukuran.antarBagian),
+      ],
       if (!beranda.dataAnakLengkap && anak.status == StatusMurid.aktif) ...[
         Grup([
           BarisTautan(
@@ -90,7 +94,7 @@ class BerandaScreen extends ConsumerWidget {
             saatDiketuk: () => bukaFormulir(context, ref, anak.id),
           ),
         ]),
-        const SizedBox(height: 24),
+        const SizedBox(height: Ukuran.antarBagian),
       ],
       ...bagianKabar(
         context,
@@ -132,10 +136,10 @@ class _Info extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: latar,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(Ukuran.sudut),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(Ukuran.isi),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -147,7 +151,7 @@ class _Info extends StatelessWidget {
                   children: [
                     Text(
                       info.nada.label,
-                      style: huruf.bodyMedium?.copyWith(
+                      style: huruf.bodyLarge?.copyWith(
                         color: warna,
                         fontWeight: FontWeight.w700,
                       ),
@@ -159,7 +163,7 @@ class _Info extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         'Berlaku sampai ${formatTanggal(sampai)}',
-                        style: huruf.bodyMedium,
+                        style: huruf.bodyLarge,
                       ),
                     ],
                   ],
