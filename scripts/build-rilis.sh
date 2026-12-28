@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# APK rilis untuk HP wali, tersambung ke situs asli.
+# APK rilis untuk HP wali, guru, dan Kepala Sekolah, tersambung ke situs asli.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

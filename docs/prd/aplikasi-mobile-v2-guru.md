@@ -1,6 +1,6 @@
 # PRD: aplikasi mobile untuk guru dan Kepala Sekolah
 
-Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Semua fase selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), push dari server Firebase ke HP guru (menunggu backend di-deploy), dan mencobanya di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
+Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Semua fase selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), push dari server Firebase ke HP guru (backend-nya sudah di-deploy), dan mencobanya di HP sungguhan di sekolah. Versi 1.1.0 disiapkan, daftar ujinya di `docs/rilis.md` bagian 3. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
 
 ## Masalah dan scope
 

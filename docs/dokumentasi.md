@@ -2,6 +2,17 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Menyiapkan rilis 1.1.0
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `pubspec.yaml` | ubah | versi 1.1.0+4 |
+| `docs/rilis.md` | ubah | untuk wali, guru, dan Kepala Sekolah: sembilan langkah uji HP beserta hasil yang benar, pesan untuk guru, perintah dan catatan rilis 1.1.0, urutan deploy web |
+| `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | status: backend sudah di-deploy, 1.1.0 disiapkan |
+| `scripts/build-rilis.sh` | ubah | komentar saja |
+
+Kode app tidak berubah. Dibandingkan dengan `v1.0.2`: kunci simpanan token, paket penyimpanannya, dan jalur update tidak berubah, wali tetap mendaftar push lewat `PUT /wali/perangkat`, dan izin Android baru hanya lokasi untuk absen staf.
+
 ## 2026-12-28: Penanda anak yang tagihannya terlambat
 
 | File | Jenis | Ringkasan |
