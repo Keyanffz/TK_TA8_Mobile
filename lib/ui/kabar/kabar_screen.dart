@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,6 +42,7 @@ class _KabarScreenState extends State<KabarScreen>
   late final _pengendali = TabController(
     length: BagianKabar.values.length,
     initialIndex: widget.bagian?.index ?? 0,
+    animationDuration: const Duration(milliseconds: 250),
     vsync: this,
   );
 
@@ -68,6 +70,9 @@ class _KabarScreenState extends State<KabarScreen>
       aksi: const Lonceng(),
       bawah: TabBar(
         controller: _pengendali,
+        onTap: (_) {
+          if (_pengendali.indexIsChanging) HapticFeedback.selectionClick();
+        },
         isScrollable: hurufBesar,
         tabAlignment: hurufBesar ? TabAlignment.start : TabAlignment.fill,
         dividerColor: Colors.transparent,

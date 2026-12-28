@@ -76,16 +76,25 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
   }
 
   /// [nama] berisi NIS anak, atau email untuk Kepala Sekolah.
-  Future<void> masuk({required String nama, required String password}) async =>
-      _mulai(await _auth.masuk(nama: nama, password: password));
+  /// [saatDiterima] ditunggu sebelum sesinya berganti, karena pergantian itu yang menutup halamannya.
+  Future<void> masuk({
+    required String nama,
+    required String password,
+    Future<void> Function()? saatDiterima,
+  }) async =>
+      _mulai(await _auth.masuk(nama: nama, password: password), saatDiterima);
 
   Future<void> masukGoogle() async => _mulai(
     await _auth.masukGoogle(await ref.read(akunGoogleProvider).pilih()),
   );
 
-  Future<void> _mulai(({String token, Akun akun}) hasil) async {
+  Future<void> _mulai(
+    ({String token, Akun akun}) hasil, [
+    Future<void> Function()? saatDiterima,
+  ]) async {
     _klien.token = hasil.token;
     await _penyimpanan.tulis(KunciSimpan.token, hasil.token);
+    await saatDiterima?.call();
     state = AsyncData(_sesi(hasil.akun));
   }
 
@@ -98,8 +107,10 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     required String lama,
     required String baru,
     required String ulangi,
+    Future<void> Function()? saatDiterima,
   }) async {
     await _auth.gantiPassword(lama: lama, baru: baru, ulangi: ulangi);
+    await saatDiterima?.call();
     final sesi = state.value;
     if (sesi is WaliMasuk) _perbarui(sesi.pengguna.setelahGantiPassword());
   }
@@ -110,15 +121,18 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     required String alamat,
     required String pekerjaan,
     required String? nik,
-  }) async => _perbarui(
-    await _auth.simpanProfil(
+    Future<void> Function()? saatDiterima,
+  }) async {
+    final pengguna = await _auth.simpanProfil(
       nama: nama,
       noHp: noHp,
       alamat: alamat,
       pekerjaan: pekerjaan,
       nik: nik,
-    ),
-  );
+    );
+    await saatDiterima?.call();
+    _perbarui(pengguna);
+  }
 
   /// Menautkan anak lain ke akun ini, lalu menampilkan datanya.
   Future<void> tambahAnak({

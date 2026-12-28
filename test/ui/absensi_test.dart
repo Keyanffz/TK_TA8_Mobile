@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/data/services/lokasi_hp.dart';
+import 'package:app/ui/absensi/absen_screen.dart';
+import 'package:app/ui/absensi/kartu_absen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../testing/adaptor_palsu.dart';
 import '../../testing/data_contoh.dart';
+import '../../testing/gerak_uji.dart';
 import '../../testing/hp_palsu.dart';
 import '../../testing/layar_uji.dart';
 
@@ -297,6 +300,57 @@ void main() {
       expect(kali('POST', '/absensi'), 0);
       expect(find.text('Ambil Swafoto'), findsOneWidget);
       expect(find.textContaining('sudah tidak ada di HP'), findsOneWidget);
+    });
+  });
+
+  group('kartu di beranda berubah sesudah terkirim', () {
+    Future<void> kirim(WidgetTester tester) async {
+      await buka(tester);
+      await ketuk(tester, 'Absen Masuk');
+      data['/absensi/hari-ini'] = absensiHariIniContoh(
+        masuk: absensiContoh(jam: '07:00'),
+      );
+      await tester.tap(find.text('Kirim Absen'));
+      await tester.pump();
+    }
+
+    testWidgets('centang dulu, lalu kartunya menunggu halamannya tertutup', (
+      tester,
+    ) async {
+      await kirim(tester);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(AbsenScreen), findsOneWidget);
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      expect(find.text('Absen masuk tercatat pukul 07:00.'), findsNothing);
+
+      // Halaman absen sedang menutup di atas beranda yang datanya sudah baru.
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(AbsenScreen), findsOneWidget);
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      final kartu = find.byType(KartuAbsen);
+      Finder diKartu(String teks) =>
+          find.descendant(of: kartu, matching: find.text(teks));
+      expect(diKartu('Absen Masuk'), findsOneWidget);
+      expect(diKartu('Masuk 07.00'), findsNothing);
+
+      await tester.pumpAndSettle();
+      expect(find.byType(AbsenScreen), findsNothing);
+      expect(diKartu('Absen Masuk'), findsNothing);
+      expect(diKartu('Masuk 07.00'), findsOneWidget);
+    });
+
+    testWidgets('animasi HP mati: tanpa centang, langsung kembali', (
+      tester,
+    ) async {
+      matikanAnimasi(tester);
+      await kirim(tester);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      expect(find.byType(AbsenScreen), findsNothing);
+      expect(find.text('Masuk 07.00'), findsOneWidget);
     });
   });
 

@@ -127,7 +127,7 @@ void main() {
 
       adaptor.balas = sudahMasuk();
       await isi(tester, 'Password', 'wali2026');
-      await tester.pump();
+      await tester.pumpAndSettle();
       expect(find.textContaining('NIS anak atau password salah'), findsNothing);
       await ketuk(tester, 'Masuk');
 

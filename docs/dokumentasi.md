@@ -2,6 +2,28 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Animasi saat mengisi dan mengirim
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/gerak.dart` | baru | `lamaGerak` dan `GantiHalus`, pergantian isi yang dipakai bersama |
+| `lib/ui/core/form/form_view_model.dart` | ubah | `KeadaanForm.berhasil` dan `tandaiBerhasil()`, jeda centang 400 ms |
+| `lib/ui/core/form/tombol_kirim.dart` | ubah | putaran, centang, ukuran tetap; menerima `keadaan`; menjaga dirinya tetap di layar saat pesan galat terbuka |
+| `lib/ui/core/form/pesan_galat.dart` | ubah | terbuka dan tertutup halus, getar saat galat muncul |
+| `lib/ui/masuk/tombol_google.dart` | ubah | putaran di tempat logo selama memeriksa |
+| `lib/ui/core/form/pilihan_radio.dart`, `lib/ui/kabar/kabar_screen.dart` | ubah | getar saat memilih; geseran pil 300 jadi 250 ms |
+| `lib/ui/core/halaman.dart` | ubah | isi muncul halus sesudah pemuatan pertama |
+| `lib/ui/absensi/absen_screen.dart` | ubah | foto muncul halus; gulir ke tombol kirim pindah ke `TombolKirim`; selama lokasi dicari tombolnya abu-abu tanpa putaran, karena putarannya sudah ada di kotak lokasi |
+| `lib/ui/absensi/kotak_lokasi.dart`, `kartu_absen.dart` | ubah | berganti halus; kartu di beranda menunggu halaman absen tertutup |
+| `lib/ui/sesi/sesi_view_model.dart` | ubah | `saatDiterima` di `masuk`, `gantiPassword`, `simpanProfil`; token dan urutannya tidak berubah |
+| `lib/ui/masuk/masuk_screen.dart` | ubah | sebab sesi berakhir hilang begitu pengguna mencoba masuk, tidak muncul lagi saat mengetik |
+| `lib/ui/akun/form_profil.dart`, `tambah_anak_screen.dart`, `lib/ui/ganti_password/form_password.dart` | ubah | memakai centang; halaman yang sudah ditinggalkan tidak ditutup dua kali |
+| `test/ui/core/gerak_test.dart`, `test/ui/core/form/tombol_kirim_test.dart`, `testing/gerak_uji.dart` | baru | tiap keadaan tombol dan pesan galat, animasi mati, pembaca layar, isi tidak berkedip |
+| `test/ui/absensi_test.dart`, `kabar_test.dart`, `alur_masuk_test.dart` | ubah | urutan centang lalu kartu beranda, getar pil, pesan yang menutup bertahap |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md` | ubah | aturan Motion dan `GantiHalus` |
+
+Tanpa paket dan izin Android baru.
+
 ## 2026-12-28: Fase 7, absensi guru dan Kepala Sekolah
 
 | File | Jenis | Ringkasan |

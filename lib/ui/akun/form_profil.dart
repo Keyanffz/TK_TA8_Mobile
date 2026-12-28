@@ -53,7 +53,8 @@ class _FormProfilState extends ConsumerState<FormProfil> {
   void _kirim() {
     if (!periksaForm(_form)) return;
     final nik = _nik.text.trim();
-    ref.read(_formProvider.notifier).kirim(() async {
+    final form = ref.read(_formProvider.notifier);
+    form.kirim(() async {
       await ref
           .read(sesiProvider.notifier)
           .simpanProfil(
@@ -62,8 +63,9 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             alamat: _alamat.text.trim(),
             pekerjaan: _pekerjaan.text.trim(),
             nik: nik.isEmpty ? null : nik,
+            saatDiterima: form.tandaiBerhasil,
           );
-      widget.saatTersimpan?.call();
+      if (mounted) widget.saatTersimpan?.call();
     });
   }
 
@@ -151,8 +153,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
           TombolKirim(
             label: widget.labelSimpan,
             labelMengirim: 'Menyimpan...',
-            mengirim: keadaan.mengirim,
-            bolehLagiPada: keadaan.bolehLagiPada,
+            keadaan: keadaan,
             saatDitekan: _kirim,
           ),
         ],

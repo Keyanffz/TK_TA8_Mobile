@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../tema/warna.dart';
@@ -38,6 +39,7 @@ class PilihanRadio<T extends Object> extends StatelessWidget {
             groupValue: kolom.value,
             onChanged: (nilai) {
               if (nilai == null) return;
+              HapticFeedback.selectionClick();
               kolom.didChange(nilai);
               saatBerubah(nilai);
             },

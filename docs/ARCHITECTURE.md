@@ -23,6 +23,7 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - `arahkan()` di `lib/routing/rute.dart` menentukan halaman yang boleh dibuka, dengan urutan wajib dari backend: masuk, ganti password awal, lengkapi profil, beranda. Halaman tidak berpindah sendiri; cukup ubah sesi.
 - Halaman masuknya satu. `AuthRepository.masuk` mengirim isian yang berisi @ ke `/auth/staff/login`, selain itu ke `/auth/wali/login`. Tombol Google meminta ID token lewat `AkunGoogle`, lalu backend memeriksanya di `/auth/staff/google`.
 - `arahkan()` juga menahan guru dan Kepala Sekolah dari halaman yang hanya untuk wali, dan sebaliknya (`/absen/`).
+- Pergantian sesi langsung memindahkan halaman, jadi `masuk`, `gantiPassword`, dan `simpanProfil` menerima `saatDiterima`: ditunggu sesudah backend menerima dan sebelum sesinya berganti. Isinya `FormViewModel.tandaiBerhasil`, supaya centang di tombol sempat terlihat.
 - 401 dan `ACCOUNT_INACTIVE` dari endpoint mana pun mengeluarkan wali lewat `KlienApi.penolakanSesi`. Galat jaringan tidak pernah menghapus token.
 - Keluar selalu menghapus token di HP, walau server tidak terjangkau. Dalam keadaan itu token di server mati sendiri 30 hari sejak login.
 - Token dan id anak terpilih disimpan `flutter_secure_storage`, terenkripsi dengan Android Keystore.

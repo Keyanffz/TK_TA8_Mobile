@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/gerak.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
 import 'absen_view_model.dart';
@@ -33,54 +34,57 @@ class KotakLokasi extends ConsumerWidget {
       child: Text(label),
     );
 
+    final isi = switch (lokasi) {
+      LokasiDicari() => const KotakCatatan(
+        'Mencari lokasi Anda, untuk memastikan Anda di sekolah.',
+        ikon: SizedBox.square(
+          dimension: 24,
+          child: Padding(
+            padding: EdgeInsets.all(3),
+            child: CircularProgressIndicator(strokeWidth: 3),
+          ),
+        ),
+      ),
+      LokasiTerhalang(:final sebab) => KotakCatatan(
+        sebab.pesan,
+        ikon: _masalah,
+        tombol: tombol(sebab.tombol, () => aksi.atasi(sebab)),
+      ),
+      LokasiTerbaca(:final posisi)
+          when sudahDitolak &&
+              aturan != null &&
+              (aturan.kurangTepat(posisi) || aturan.diLuarArea(posisi)) =>
+        KotakCatatan(
+          'Kalau Anda sudah di sekolah, cari lokasinya lagi.',
+          ikon: _masalah,
+          tombol: tombol('Cari Lagi', aksi.cariLokasi),
+        ),
+      LokasiTerbaca(:final posisi)
+          when aturan != null && aturan.kurangTepat(posisi) =>
+        KotakCatatan(
+          'Lokasi yang terbaca bisa meleset ${posisi.akurasi.ceil()} m. Pindah ke tempat terbuka, lalu cari lagi.',
+          ikon: _masalah,
+          tombol: tombol('Cari Lagi', aksi.cariLokasi),
+        ),
+      LokasiTerbaca(:final posisi)
+          when aturan != null && aturan.diLuarArea(posisi) =>
+        KotakCatatan(
+          'Anda terbaca ${aturan.jarak(posisi)} m dari sekolah. Absen diterima paling jauh ${aturan.radius} m.',
+          ikon: _masalah,
+          tombol: tombol('Cari Lagi', aksi.cariLokasi),
+        ),
+      LokasiTerbaca(:final posisi) => KotakCatatan(switch (aturan?.jarak(
+        posisi,
+      )) {
+        final jarak? => 'Lokasi terbaca, $jarak m dari sekolah.',
+        null => 'Lokasi terbaca.',
+      }, ikon: _aman),
+    };
     return Semantics(
       liveRegion: true,
-      child: switch (lokasi) {
-        LokasiDicari() => const KotakCatatan(
-          'Mencari lokasi Anda, untuk memastikan Anda di sekolah.',
-          ikon: SizedBox.square(
-            dimension: 24,
-            child: Padding(
-              padding: EdgeInsets.all(3),
-              child: CircularProgressIndicator(strokeWidth: 3),
-            ),
-          ),
-        ),
-        LokasiTerhalang(:final sebab) => KotakCatatan(
-          sebab.pesan,
-          ikon: _masalah,
-          tombol: tombol(sebab.tombol, () => aksi.atasi(sebab)),
-        ),
-        LokasiTerbaca(:final posisi)
-            when sudahDitolak &&
-                aturan != null &&
-                (aturan.kurangTepat(posisi) || aturan.diLuarArea(posisi)) =>
-          KotakCatatan(
-            'Kalau Anda sudah di sekolah, cari lokasinya lagi.',
-            ikon: _masalah,
-            tombol: tombol('Cari Lagi', aksi.cariLokasi),
-          ),
-        LokasiTerbaca(:final posisi)
-            when aturan != null && aturan.kurangTepat(posisi) =>
-          KotakCatatan(
-            'Lokasi yang terbaca bisa meleset ${posisi.akurasi.ceil()} m. Pindah ke tempat terbuka, lalu cari lagi.',
-            ikon: _masalah,
-            tombol: tombol('Cari Lagi', aksi.cariLokasi),
-          ),
-        LokasiTerbaca(:final posisi)
-            when aturan != null && aturan.diLuarArea(posisi) =>
-          KotakCatatan(
-            'Anda terbaca ${aturan.jarak(posisi)} m dari sekolah. Absen diterima paling jauh ${aturan.radius} m.',
-            ikon: _masalah,
-            tombol: tombol('Cari Lagi', aksi.cariLokasi),
-          ),
-        LokasiTerbaca(:final posisi) => KotakCatatan(switch (aturan?.jarak(
-          posisi,
-        )) {
-          final jarak? => 'Lokasi terbaca, $jarak m dari sekolah.',
-          null => 'Lokasi terbaca.',
-        }, ikon: _aman),
-      },
+      child: GantiHalus(
+        child: KeyedSubtree(key: ValueKey(isi.teks), child: isi),
+      ),
     );
   }
 }

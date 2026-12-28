@@ -44,16 +44,18 @@ class _FormPasswordState extends ConsumerState<FormPassword> {
 
   void _kirim() {
     if (!periksaForm(_form)) return;
-    ref.read(_formProvider.notifier).kirim(() async {
+    final form = ref.read(_formProvider.notifier);
+    form.kirim(() async {
       await ref
           .read(sesiProvider.notifier)
           .gantiPassword(
             lama: _lama.text,
             baru: _baru.text,
             ulangi: _ulangi.text,
+            saatDiterima: form.tandaiBerhasil,
           );
       TextInput.finishAutofillContext();
-      widget.saatTersimpan?.call();
+      if (mounted) widget.saatTersimpan?.call();
     });
   }
 
@@ -113,8 +115,7 @@ class _FormPasswordState extends ConsumerState<FormPassword> {
             TombolKirim(
               label: 'Simpan Password Baru',
               labelMengirim: 'Menyimpan...',
-              mengirim: keadaan.mengirim,
-              bolehLagiPada: keadaan.bolehLagiPada,
+              keadaan: keadaan,
               saatDitekan: _kirim,
             ),
           ],

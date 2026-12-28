@@ -51,7 +51,7 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Kotak yang isinya terpotong (pengumuman) diberi penanda "Lihat Detail", dan seluruh kotaknya bisa dipencet.
 - Beranda guru dan Kepala Sekolah: kartu utamanya absen hari ini, dengan satu tombol sesuai jamnya. Yang jarang dipakai (Izin atau Sakit, Pulang Lebih Awal) jadi `TextButton` di bawahnya.
 - Alur absen satu halaman tanpa nomor langkah. Yang tidak butuh isian langsung membuka kamera, jadi sisanya tinggal Kirim. Tombol Kirim baru ada setelah ada foto.
-- Kalau pesan galat mendorong tombol kirim ke luar layar, halaman bergulir ke tombolnya.
+- Kalau pesan galat mendorong tombol kirim ke luar layar, halaman ikut bergulir supaya tombolnya tetap terlihat. `TombolKirim` yang mengurusnya, di semua form.
 - Tagihan tunggal lengkap di kartu utama dan tidak diulang di daftar. Di beranda, beberapa tagihan cukup jumlahnya, supaya info dari sekolah tidak terdorong ke luar layar.
 - Keadaan memuat dan galat menempati kartu utama, supaya halaman tidak melompat saat datanya datang.
 - Teks dan tombol yang sebaris memakai `Wrap`, supaya tombolnya turun saat huruf HP dibesarkan. Judul yang panjangnya berubah-ubah ditaruh di baris sendiri di atasnya.
@@ -71,8 +71,15 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 ## Motion
 
 - Pindah halaman sebelum beranda tanpa animasi, supaya blok hijau dan logo tampak diam.
-- Bilah cicilan terisi sekali saat tampil, supaya wali melihat pembayarannya sudah masuk. Mati kalau HP mengurangi animasi.
-- Memilih anak memberi getar pendek. Selain itu bawaan Material.
+- Bilah cicilan terisi sekali saat tampil, supaya wali melihat pembayarannya sudah masuk. Satu-satunya yang lebih lama (600 ms), karena yang dibaca adalah geraknya.
+- Animasi hanya untuk menjawab yang baru dilakukan pengguna atau menunjukkan yang baru berubah. Lamanya `lamaGerak` (200 ms), sekali jalan, tanpa pantulan, dan tidak ada yang masuk berurutan. Yang berputar hanya proses yang benar-benar berjalan.
+- Isi yang berganti di tempatnya memakai `GantiHalus`: yang lama memudar keluar, yang baru masuk, tingginya menyusul. Yang datanya sama tidak berkedip.
+- Tombol kirim: putaran dan teks selama mengirim, lalu centang 400 ms sebelum halamannya tertutup. Ukurannya tidak berubah dan tetap hijau, karena sedang bekerja, bukan mati. Tombol Google berputar di tempat logonya, tanpa centang.
+- Pesan galat terbuka dan tertutup halus, dengan satu getar (`mediumImpact`) saat muncul.
+- Kartu absen di beranda berganti sesudah halaman absen selesai tertutup, supaya perubahannya terlihat.
+- Isi halaman muncul halus sekali sesudah pemuatan pertama, bukan setiap dimuat ulang.
+- Getar pendek (`selectionClick`) saat memilih: anak, radio, dan pil di Kabar.
+- Semuanya mati kalau HP mengurangi animasi, termasuk putaran di tombol dan jeda centang. Getar tetap, karena punya pengaturannya sendiri di HP.
 
 ## Voice & Content
 
@@ -92,7 +99,8 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 |---|---|---|---|
 | `KerangkaLembar` | `lib/ui/core/kerangka_lembar.dart` | halaman tanpa menu: pembuka, masuk, ganti password, lengkapi profil | halaman di dalam menu utama |
 | `KolomPassword` | `lib/ui/core/form/kolom_password.dart` | semua isian password, dengan tombol tampilkan | isian lain (pakai `TextFormField`) |
-| `TombolKirim` | `lib/ui/core/form/tombol_kirim.dart` | mengirim form, menghitung mundur setelah 429 | tombol yang tidak memanggil backend |
+| `TombolKirim` | `lib/ui/core/form/tombol_kirim.dart` | mengirim form: putaran, centang, dan hitung mundur setelah 429 dari `KeadaanForm` | tombol yang tidak memanggil backend |
+| `GantiHalus` | `lib/ui/core/gerak.dart` | isi yang berganti di tempatnya: status, keterangan, memuat ke isi | animasi masuk tiap kartu; di `KerangkaLembar` tanpa `tinggiTetap` |
 | `TombolGoogle` | `lib/ui/masuk/tombol_google.dart` | halaman masuk | tombol lain |
 | `PesanGalat` | `lib/ui/core/form/pesan_galat.dart` | galat form dan sebab sesi berakhir | galat satu isian (pakai `forceErrorText`) |
 | `Halaman` | `lib/ui/core/halaman.dart` | semua halaman di dalam menu bawah | halaman sebelum beranda (pakai `KerangkaLembar`) |
@@ -135,5 +143,5 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 1. Buat `lib/ui/<fitur>/<fitur>_screen.dart` dan `<fitur>_view_model.dart`.
 2. Ambil data lewat repository atau `KlienApi`, bukan `dio` langsung.
 3. Di dalam menu, pakai `Halaman` dan `IsiDariBackend`; keadaan memuat, galat, dan muat ulang sudah termasuk. Isi kosong punya kalimatnya sendiri.
-4. Form: `FormViewModel` untuk pengiriman, `periksaForm` untuk memeriksa isian dan menggulir ke yang salah.
+4. Form: `FormViewModel` untuk pengiriman, `periksaForm` untuk memeriksa isian dan menggulir ke yang salah. Di dalam aksi `kirim`, panggil `tandaiBerhasil()` tepat sebelum menutup halaman; jangan dipanggil kalau halamannya tetap terbuka.
 5. Tulis widget test untuk tiap keadaan, ditambah kontras, ukuran sentuh, dan huruf dua kali lipat (contoh: `test/ui/tagihan_test.dart`).

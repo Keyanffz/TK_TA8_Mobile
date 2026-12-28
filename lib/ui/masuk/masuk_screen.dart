@@ -33,6 +33,9 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
   /// Cara yang terakhir dicoba, supaya pesan dan tombolnya cocok.
   bool _lewatGoogle = false;
 
+  /// Sebab sesi berakhir tidak perlu lagi sesudah pengguna mencoba masuk.
+  bool _sudahMencoba = false;
+
   @override
   void dispose() {
     _nama.dispose();
@@ -45,17 +48,28 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
     final nama = _denganEmail
         ? _nama.text.trim()
         : AturanIsian.rapikanNis(_nama.text);
-    setState(() => _lewatGoogle = false);
-    ref.read(masukFormProvider.notifier).kirim(() async {
+    setState(() {
+      _lewatGoogle = false;
+      _sudahMencoba = true;
+    });
+    final form = ref.read(masukFormProvider.notifier);
+    form.kirim(() async {
       await ref
           .read(sesiProvider.notifier)
-          .masuk(nama: nama, password: _password.text);
+          .masuk(
+            nama: nama,
+            password: _password.text,
+            saatDiterima: form.tandaiBerhasil,
+          );
       TextInput.finishAutofillContext();
     });
   }
 
   void _kirimGoogle() {
-    setState(() => _lewatGoogle = true);
+    setState(() {
+      _lewatGoogle = true;
+      _sudahMencoba = true;
+    });
     ref
         .read(masukFormProvider.notifier)
         .kirim(ref.read(sesiProvider.notifier).masukGoogle);
@@ -89,8 +103,9 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (keadaan.galat == null)
-                PesanGalat(sesi is BelumMasuk ? sesi.pesan : null),
+              PesanGalat(
+                sesi is BelumMasuk && !_sudahMencoba ? sesi.pesan : null,
+              ),
               TextFormField(
                 style: hurufKode,
                 controller: _nama,
@@ -120,8 +135,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
               TombolKirim(
                 label: 'Masuk',
                 labelMengirim: 'Memeriksa...',
-                mengirim: keadaan.mengirim && !_lewatGoogle,
-                bolehLagiPada: _lewatGoogle ? null : keadaan.bolehLagiPada,
+                keadaan: _lewatGoogle ? const KeadaanForm() : keadaan,
                 saatDitekan: _kirim,
               ),
               // Yang sedang mengetik tidak memakai Google, dan ruang di atas keyboard sempit.

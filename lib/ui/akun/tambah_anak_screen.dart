@@ -60,13 +60,15 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
   void _kirim() {
     if (!periksaForm(_form)) return;
     final papan = ScaffoldMessenger.of(context);
-    ref.read(_formProvider.notifier).kirim(() async {
+    final form = ref.read(_formProvider.notifier);
+    form.kirim(() async {
       final sesi = ref.read(sesiProvider.notifier);
       await sesi.tambahAnak(
         nis: _nis.text.replaceAll(RegExp(r'\s'), '').toUpperCase(),
         tanggalLahir: _tanggalLahir!,
         hubungan: _hubungan!,
       );
+      await form.tandaiBerhasil();
       final sekarang = ref.read(sesiProvider).value;
       if (sekarang is WaliMasuk) {
         papan.showSnackBar(
@@ -143,8 +145,7 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
                 TombolKirim(
                   label: 'Tambah Anak',
                   labelMengirim: 'Memeriksa data...',
-                  mengirim: keadaan.mengirim,
-                  bolehLagiPada: keadaan.bolehLagiPada,
+                  keadaan: keadaan,
                   saatDitekan: _kirim,
                 ),
               ],

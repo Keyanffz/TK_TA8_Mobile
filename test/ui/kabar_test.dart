@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../testing/adaptor_palsu.dart';
 import '../../testing/data_contoh.dart';
+import '../../testing/gerak_uji.dart';
 import '../../testing/layar_uji.dart';
 
 void main() {
@@ -78,6 +79,16 @@ void main() {
       tester.getTopLeft(kotak.at(1)).dy - tester.getBottomLeft(kotak.first).dy,
       12,
     );
+  });
+
+  testWidgets('pil yang diketuk memberi getar pilihan, sekali', (tester) async {
+    await LayarUji.buka(tester, isi());
+    await ketuk(tester, 'Kabar');
+    final getar = catatGetar(tester);
+    await ketuk(tester, 'Pengumuman');
+    expect(getar, [getarPilihan]);
+    await ketuk(tester, 'Pengumuman');
+    expect(getar, [getarPilihan]);
   });
 
   testWidgets('Lihat Detail membuka isi pengumuman', (tester) async {

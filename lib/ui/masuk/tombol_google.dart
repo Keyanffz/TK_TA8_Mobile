@@ -27,12 +27,18 @@ class TombolGoogle extends StatelessWidget {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (!memeriksa) ...[
-          Image.asset(
-            'assets/gambar/google.png',
-            width: 20,
-            height: 20,
-            excludeFromSemantics: true,
+        if (!memeriksa || !MediaQuery.disableAnimationsOf(context)) ...[
+          SizedBox.square(
+            dimension: 20,
+            child: memeriksa
+                ? const CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: Warna.hijau,
+                  )
+                : Image.asset(
+                    'assets/gambar/google.png',
+                    excludeFromSemantics: true,
+                  ),
           ),
           const SizedBox(width: 12),
         ],

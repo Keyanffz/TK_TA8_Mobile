@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/galat_api.dart';
+import 'gerak.dart';
 import 'kartu.dart';
 import 'tampilan_galat.dart';
 import 'tema/warna.dart';
@@ -177,7 +178,11 @@ class IsiDariBackend<T> extends StatelessWidget {
   final List<Widget> Function(T data) lainnya;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // Jenis isinya hanya berganti sesudah pemuatan pertama, jadi muat ulang tidak menganimasikannya lagi.
+      GantiHalus(tinggiTetap: true, child: _isi(context));
+
+  Widget _isi(BuildContext context) {
     if (nilai.hasValue) {
       final data = nilai.requireValue;
       return RefreshIndicator(

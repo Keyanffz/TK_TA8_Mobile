@@ -14,6 +14,7 @@ import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/pilihan_radio.dart';
 import '../core/form/tombol_kirim.dart';
+import '../core/gerak.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
@@ -41,7 +42,6 @@ class AbsenScreen extends ConsumerStatefulWidget {
 
 class _AbsenScreenState extends ConsumerState<AbsenScreen> {
   final _form = GlobalKey<FormState>();
-  final _tombolKirim = GlobalKey();
   late final _keterangan = TextEditingController(
     text: widget.terputus?.isian.keterangan,
   );
@@ -95,26 +95,16 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
   Future<void> _kirim() async {
     if (!periksaForm(_form)) return;
     final papan = ScaffoldMessenger.of(context);
-    await ref.read(_formProvider.notifier).kirim(() async {
+    final form = ref.read(_formProvider.notifier);
+    await form.kirim(() async {
       final pesan = await ref.read(absenProvider.notifier).kirim(_isian);
+      await form.tandaiBerhasil();
       papan.showSnackBar(SnackBar(content: Text(pesan)));
       if (mounted) context.go(Rute.beranda);
     });
     if (!mounted) return;
-    final galat = ref.read(_formProvider).galat;
-    if (galat == null) return;
-    // Pesan galatnya bisa mendorong tombol kirim ke luar layar.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_tombolKirim.currentContext case final tombol?) {
-        Scrollable.ensureVisible(
-          tombol,
-          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-          duration: const Duration(milliseconds: 200),
-        );
-      }
-    });
     // Bisa jadi sudah tercatat, atau jamnya baru tutup. Lihat _periksa.
-    if (galat.kode == KodeGalat.aturanBisnis) {
+    if (ref.read(_formProvider).galat?.kode == KodeGalat.aturanBisnis) {
       ref.invalidate(absensiHariIniProvider);
     }
   }
@@ -257,16 +247,14 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
                     // Selama lokasinya terhalang, tombolnya ada di kotak lokasi.
                     if (lokasi is! LokasiTerhalang)
                       TombolKirim(
-                        key: _tombolKirim,
-                        label: _mode == ModeAbsen.berhalangan
+                        label: lokasi is LokasiDicari
+                            ? 'Mencari lokasi...'
+                            : _mode == ModeAbsen.berhalangan
                             ? 'Kirim Keterangan'
                             : 'Kirim Absen',
-                        labelMengirim: form.mengirim
-                            ? 'Mengirim...'
-                            : 'Mencari lokasi...',
-                        mengirim: form.mengirim || lokasi is LokasiDicari,
-                        bolehLagiPada: form.bolehLagiPada,
-                        saatDitekan: _kirim,
+                        labelMengirim: 'Mengirim...',
+                        keadaan: form,
+                        saatDitekan: lokasi is LokasiDicari ? null : _kirim,
                       ),
                   ],
                 ],
@@ -295,6 +283,14 @@ class _Pratinjau extends StatelessWidget {
         child: Image.file(
           foto,
           semanticLabel: 'Foto yang akan dikirim',
+          frameBuilder: (_, gambar, bingkai, _) => AnimatedOpacity(
+            opacity: bingkai == null ? 0 : 1,
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : lamaGerak,
+            alwaysIncludeSemantics: true,
+            child: gambar,
+          ),
           cacheHeight: (_tinggi * MediaQuery.devicePixelRatioOf(context))
               .round(),
           errorBuilder: (_, _, _) => Text(

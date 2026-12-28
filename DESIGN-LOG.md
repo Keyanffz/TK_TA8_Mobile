@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Animasi saat mengisi dan mengirim
+- Perubahan: tombol kirim punya putaran dan centang serta tetap hijau selama mengirim; pesan galat, kotak lokasi, kartu absen, dan pemuatan pertama berganti halus; getar pendek saat memilih dan saat galat
+- Alasan: Key ingin app terasa lebih hidup. Animasinya dipasang di komponen bersama dan hanya menjawab tindakan pengguna, supaya tidak jadi hiasan
+- Tidak dipakai: animasi masuk tiap kartu, pantulan, dan kerangka abu-abu. Tinggi pesan galat memakai `SizeTransition`, karena `AnimatedSize` membuat `KerangkaLembar` meluber saat pesannya menutup
+- Dampak: semua form dan semua halaman `IsiDariBackend`. Masuk dan menyimpan jadi 400 ms lebih lama karena centangnya
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Absen di beranda staf
 - Perubahan: kartu utama beranda guru dan Kepala Sekolah jadi absen hari ini; kelas dan "Perlu tindakan Anda" turun jadi bagian biasa, dan yang kosong tidak ditampilkan. Alur absen satu halaman, kameranya langsung terbuka untuk absen masuk, pulang, dan susulan
 - Alasan: absen dilakukan tiap hari dan ada batas jamnya, jadi harus terbaca lebih dulu. Key meminta alur sependek mungkin; web memakai langkah bernomor 1 sampai 3
