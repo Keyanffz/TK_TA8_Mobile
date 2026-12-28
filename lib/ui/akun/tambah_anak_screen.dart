@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/data_anak.dart';
-import '../../utils/format.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
+import '../core/form/kolom_ketuk.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/pilihan_radio.dart';
@@ -30,31 +30,13 @@ class TambahAnakScreen extends ConsumerStatefulWidget {
 class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
   final _form = GlobalKey<FormState>();
   final _nis = TextEditingController();
-  final _lahir = TextEditingController();
   DateTime? _tanggalLahir;
   HubunganAnak? _hubungan;
 
   @override
   void dispose() {
     _nis.dispose();
-    _lahir.dispose();
     super.dispose();
-  }
-
-  Future<void> _pilihTanggal() async {
-    final kini = DateTime.now();
-    final pilihan = await showDatePicker(
-      context: context,
-      helpText: 'Tanggal lahir anak',
-      initialDatePickerMode: DatePickerMode.year,
-      firstDate: DateTime(kini.year - 12),
-      initialDate: _tanggalLahir ?? DateTime(kini.year - 5, kini.month),
-      lastDate: kini,
-    );
-    if (pilihan == null || !mounted) return;
-    ref.read(_formProvider.notifier).hapusGalat();
-    setState(() => _tanggalLahir = pilihan);
-    _lahir.text = formatTanggal(pilihan);
   }
 
   void _kirim() {
@@ -86,6 +68,7 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
   @override
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
+    final kini = DateTime.now();
     final keadaan = ref.watch(_formProvider);
     final hapusGalat = ref.read(_formProvider.notifier).hapusGalat;
     return Halaman(
@@ -118,16 +101,18 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                TextFormField(
-                  controller: _lahir,
-                  readOnly: true,
-                  onTap: _pilihTanggal,
+                KolomTanggal(
+                  label: 'Tanggal lahir anak',
+                  nilai: _tanggalLahir,
+                  bukaDi: DateTime(kini.year - 5, kini.month),
+                  palingAwal: DateTime(kini.year - 12),
+                  palingAkhir: kini,
                   validator: AturanIsian.wajib('Tanggal lahir anak'),
-                  forceErrorText: keadaan.pesanIsian('tanggal_lahir'),
-                  decoration: const InputDecoration(
-                    labelText: 'Tanggal lahir anak',
-                    suffixIcon: Icon(Icons.calendar_month_outlined),
-                  ),
+                  galat: keadaan.pesanIsian('tanggal_lahir'),
+                  saatDipilih: (tanggal) {
+                    hapusGalat();
+                    setState(() => _tanggalLahir = tanggal);
+                  },
                 ),
                 const SizedBox(height: 16),
                 PilihanRadio(

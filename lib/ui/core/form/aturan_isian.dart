@@ -28,6 +28,20 @@ abstract final class AturanIsian {
       ? null
       : 'Nomor HP diawali 08 dan berisi 10 sampai 15 angka.';
 
+  static String? nik(String? nilai) =>
+      RegExp(r'^\d{16}$').hasMatch(nilai?.trim() ?? '')
+      ? null
+      : 'NIK berisi 16 angka sesuai Kartu Keluarga.';
+
+  /// Angka dengan koma atau titik, misalnya "1,5".
+  static String? Function(String?) antara(num terkecil, num terbesar) =>
+      (nilai) {
+        final angka = num.tryParse((nilai ?? '').trim().replaceAll(',', '.'));
+        return angka != null && angka >= terkecil && angka <= terbesar
+            ? null
+            : 'Isi angka $terkecil sampai $terbesar.';
+      };
+
   static String? nikOpsional(String? nilai) =>
       RegExp(r'^(\d{16})?$').hasMatch(nilai?.trim() ?? '')
       ? null

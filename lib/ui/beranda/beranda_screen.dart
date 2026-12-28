@@ -3,9 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/beranda.dart';
+import '../../domain/models/pengguna.dart';
 import '../../domain/models/tagihan.dart';
 import '../../routing/rute.dart';
 import '../../utils/format.dart';
+import '../akun/lengkapi_data_anak_screen.dart';
+import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
@@ -50,7 +53,7 @@ class BerandaScreen extends ConsumerWidget {
                       sisa: beranda.totalBelumBayar,
                       tombol: _tombol(context, beranda.tagihan),
                     ),
-              lainnya: (beranda) => _lainnya(context, beranda),
+              lainnya: (beranda) => _lainnya(context, ref, beranda, anak),
             ),
     );
   }
@@ -66,11 +69,25 @@ class BerandaScreen extends ConsumerWidget {
           child: Text('Lihat ${tagihan.length} Tagihan'),
         );
 
-  List<Widget> _lainnya(BuildContext context, Beranda beranda) {
+  List<Widget> _lainnya(
+    BuildContext context,
+    WidgetRef ref,
+    Beranda beranda,
+    Anak anak,
+  ) {
     final info = beranda.info;
     return [
       const BarisBelumDibaca(),
       if (info != null) ...[_Info(info), const SizedBox(height: 24)],
+      if (!beranda.dataAnakLengkap && anak.status == StatusMurid.aktif) ...[
+        Grup([
+          BarisTautan(
+            judul: 'Lengkapi Data ${anak.namaPanggilan}',
+            saatDiketuk: () => bukaFormulir(context, ref, anak.id),
+          ),
+        ]),
+        const SizedBox(height: 24),
+      ],
       ...bagianKabar(
         context,
         kegiatan: beranda.kegiatan,

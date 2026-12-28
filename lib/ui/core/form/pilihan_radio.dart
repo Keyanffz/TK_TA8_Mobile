@@ -12,6 +12,7 @@ class PilihanRadio<T extends Object> extends StatelessWidget {
     required this.saatBerubah,
     this.awal,
     this.galat,
+    this.wajib = _selalu,
     super.key,
   });
 
@@ -24,12 +25,18 @@ class PilihanRadio<T extends Object> extends StatelessWidget {
   final T? awal;
   final String? galat;
 
+  /// Ditanyakan setiap kali formnya diperiksa. Selain itu selalu wajib.
+  final bool Function() wajib;
+
+  static bool _selalu() => true;
+
   @override
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
     return FormField<T>(
       initialValue: awal,
-      validator: (nilai) => nilai == null ? pesanKosong : null,
+      validator: (nilai) => nilai == null && wajib() ? pesanKosong : null,
+      autovalidateMode: AutovalidateMode.onUserInteractionIfError,
       forceErrorText: galat,
       builder: (kolom) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,

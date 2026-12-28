@@ -1,19 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../config/konfigurasi.dart';
-import '../../data/repositories/anak_repository.dart';
-import '../../data/services/pembuka_tautan.dart';
 import '../../domain/models/data_anak.dart';
+import '../../domain/models/formulir_anak.dart';
+import '../../routing/rute.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
+import 'isian_anak.dart';
+import 'lengkapi_data_anak_view_model.dart';
 import 'rincian_anak.dart';
-
-final dataAnakProvider = FutureProvider.autoDispose.family<DataAnak, int>(
-  (ref, id) => ref.watch(anakRepositoryProvider).detail(id),
-);
 
 class DataAnakScreen extends ConsumerWidget {
   const DataAnakScreen(this.id, {super.key});
@@ -27,28 +25,33 @@ class DataAnakScreen extends ConsumerWidget {
     isi: IsiDariBackend(
       nilai: ref.watch(dataAnakProvider(id)),
       muatUlang: () => ref.refresh(dataAnakProvider(id).future),
-      utama: (a) => _utama(context, ref, a),
+      utama: (a) => _utama(context, a),
       lainnya: (a) => _lainnya(context, a),
     ),
   );
 
-  Widget _utama(BuildContext context, WidgetRef ref, DataAnak a) {
+  Widget _utama(BuildContext context, DataAnak a) {
     final huruf = Theme.of(context).textTheme;
+    final FormulirAnak(:kurang, :kurangDiSekolah) = a.formulir;
     return KartuUtama(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           KepalaNama(a.namaLengkap, keterangan: a.keterangan),
-          if (!a.lengkap) ...[
+          if (a.aktif && kurangDiSekolah.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text(
-              'Masih ada data yang perlu diisi. Formulirnya panjang, jadi diisi lewat web sekolah dengan NIS dan password yang sama.',
-              style: huruf.bodyMedium,
+              'Belum diisi sekolah: ${_daftar(kurangDiSekolah.map(sebutanIsian))}. Hubungi sekolah untuk melengkapinya.',
+              style: huruf.bodyLarge,
             ),
+          ],
+          if (a.aktif && kurang.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(_kurang(a.formulir), style: huruf.bodyLarge),
             const SizedBox(height: 12),
             FilledButton(
-              onPressed: () => _bukaWeb(context, ref, a.id),
-              child: const Text('Lengkapi di Web'),
+              onPressed: () => context.go(Rute.lengkapiAnak(a.id)),
+              child: const Text('Lengkapi Data'),
             ),
           ],
         ],
@@ -56,19 +59,48 @@ class DataAnakScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _bukaWeb(BuildContext context, WidgetRef ref, int id) async {
-    final papan = ScaffoldMessenger.of(context);
-    final uri = Uri.parse('$alamatWeb/dashboard/anak/$id');
-    if (await ref.read(pembukaTautanProvider).buka(uri)) return;
-    papan.showSnackBar(
-      SnackBar(content: Text('Browser tidak bisa dibuka. Alamatnya $uri')),
-    );
+  /// Sampai tiga isian disebut satu per satu, supaya wali tahu apa yang perlu disiapkan.
+  static String _kurang(FormulirAnak formulir) {
+    final yang = formulir.kurang.length <= 3
+        ? formulir.kurang.map(sebutanIsian)
+        : {
+            for (final b in formulir.bagian)
+              if (!b.opsional)
+                switch (b) {
+                  BagianFormulir.ayah ||
+                  BagianFormulir.pekerjaanAyah => 'data ayah',
+                  BagianFormulir.ibu ||
+                  BagianFormulir.pekerjaanIbu => 'data ibu',
+                  _ => b.judul.toLowerCase(),
+                },
+          };
+    return 'Yang masih kosong: ${_daftar(yang)}.';
   }
+
+  static String _daftar(Iterable<String> isi) => switch (isi.toList()) {
+    [final satu] => satu,
+    [final a, final b] => '$a dan $b',
+    [...final awal, final akhir] => '${awal.join(', ')}, dan $akhir',
+    [] => '',
+  };
 
   List<Widget> _lainnya(BuildContext context, DataAnak a) {
     final huruf = Theme.of(context).textTheme;
     return [
       RincianAnak(a),
+      // Bagian ini tidak wajib, jadi tidak ikut ditagih di atas. Selama data wajibnya belum lengkap, ia ada di formulir.
+      if (a.aktif &&
+          a.lengkap &&
+          a.formulir.adaYangKosong(BagianFormulir.kesehatan)) ...[
+        const SizedBox(height: 12),
+        Grup([
+          BarisTautan(
+            judul: 'Tambah Data Kesehatan',
+            saatDiketuk: () =>
+                context.go(Rute.lengkapiAnak(a.id, BagianFormulir.kesehatan)),
+          ),
+        ]),
+      ],
       if (a.ayah != null || a.ibu != null) ...[
         const SizedBox(height: 24),
         Text('Orang tua', style: huruf.titleLarge),

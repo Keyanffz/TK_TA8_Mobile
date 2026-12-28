@@ -1,6 +1,6 @@
 # PRD: aplikasi mobile untuk guru dan Kepala Sekolah
 
-Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Fase 6, 7, 8, dan 8b selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), dan absen di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
+Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Fase 6, 7, 8, 8b, dan 7b selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), dan absen di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
 
 ## Masalah dan scope
 
@@ -53,6 +53,7 @@ Paket `camera` tidak dipakai: butuh izin kamera dan layar kamera buatan sendiri.
 
 ## Edge case
 
+- Ayah dan ibu mengisi data anak yang sama dari dua HP: yang kedua ditolak untuk isian yang sudah terisi, lalu isian itu tidak ditanyakan lagi.
 - Lokasi mati, ditolak, atau hanya kasar: pesan dengan tombol ke pengaturan HP. Absen izin dan sakit tetap bisa.
 - Android mematikan app saat kamera terbuka: foto diambil kembali lewat `retrieveLostData()`.
 - Jam absen tutup saat alur terbuka, atau absen sudah tercatat dari web: kembali ke Beranda dengan keterangan terbaru.
@@ -111,7 +112,11 @@ Urutan sesudah ini (keputusan Key 2026-12-28): Fase 8b, Fase 7b, lalu Fase 9. Ti
 ### Fase 7b: formulir data anak untuk wali
 
 - Pilihan Key 2026-12-28, pengganti tombol "Lengkapi di Web" di halaman Data Anak. Endpoint-nya sudah ada: `PATCH /wali/anak/{id}`. Acuan isian: formulir di `/dashboard/anak/{id}` repo web.
-- [ ] Wali melengkapi data anak tanpa keluar dari app, dan tidak ada lagi ajakan ke web.
+- Yang ditanyakan hanya isian kosong, dibagi per bagian yang disimpan sendiri-sendiri. Kesehatan ikut, dan tetap bisa ditambah sesudah data wajibnya lengkap.
+- Tidak masuk: mengubah isian yang sudah terisi (hanya sekolah), dan ringkasan semua isian yang sudah tersimpan seperti di web.
+- [x] Wali melengkapi data anak tanpa keluar dari app, dan tidak ada lagi ajakan ke web. Dijaga `test/ajakan_ke_web_test.dart`.
+- [x] Jalan di emulator Android 16 dengan backend lokal: anak yang datanya kosong banyak, tinggal sedikit, dan sudah lengkap; orang tua meninggal dan anak yang tinggal dengan wali; NIK yang sudah dipakai dan batas hariannya; koneksi putus lalu simpan lagi; keluar di tengah pengisian.
+- [ ] Dicoba wali di HP sungguhan.
 
 ### Fase 9: kegiatan dan push guru
 

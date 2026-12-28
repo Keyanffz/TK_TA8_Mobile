@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Formulir data anak per bagian
+- Perubahan: tombol "Lengkapi di Web" diganti formulir di app, satu bagian per layar dengan 1 sampai 11 isian; tiap bagian disimpan sendiri; kemajuannya di blok hijau; satu baris pengingat di Beranda wali, di bawah tagihan dan info sekolah. Isian tanggal dan daftar panjang jadi komponen bersama berupa tombol, bukan kolom teks yang dikunci
+- Alasan: wali mengisi dari HP sebentar-sebentar. Dengan simpan per bagian, yang hilang kalau terputus paling banyak satu layar, dan data keluarga tidak perlu disimpan di HP
+- Tidak dipakai: satu halaman panjang seperti di web; draf di HP; daftar semua bagian sebagai halaman pertama, karena menambah satu ketukan; pilihan bawaan (misalnya WNI), karena yang sudah disimpan hanya bisa diubah sekolah; nomor HP di bagian ayah dan ibu yang wajib, karena cukup satu dan ditagih di Kontak utama
+- Dampak: Data Anak, Beranda wali, titik di tab Akun, Tambah Anak (kolom tanggalnya memakai komponen baru, tampilannya sama)
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Tab Guru untuk Kepala Sekolah
 - Perubahan: tab kedua Kepala Sekolah berisi absensi semua guru per tanggal dan rekapnya; yang belum absen paling atas; tindakan ada di detail satu orang; satu form dipakai untuk koreksi, catat yang lupa, dan akses susulan; satu baris di Beranda menyebut berapa guru belum absen
 - Alasan: di pagi hari yang dicari hanya siapa yang belum datang, jadi kalimat itu paling besar. Di web fotonya dan semua tombolnya tampil di setiap kartu, yang di HP membuat satu layar hanya memuat dua orang
@@ -33,7 +40,7 @@ Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; ya
 - Perubahan: tombol "Kerjakan di Web" di beranda Kepala Sekolah dibuang, begitu juga kalimat yang menyuruh ke web di Kabar guru dan di pesan login Google
 - Alasan: Key menilai tulisan seperti itu tidak bagus; app jadi terasa belum selesai
 - Dampak: beranda Kepala Sekolah hanya menampilkan jumlah yang menunggu. "Lengkapi di Web" di Data Anak masih ada sampai formulirnya dibuat di app (pilihan Key)
-- Status: aktif
+- Status: aktif; "Lengkapi di Web" sudah dibuang, lihat entri formulir data anak
 
 ## 2026-12-28: Satu halaman masuk untuk semua peran
 - Perubahan: isian NIS menerima email, dan tombol Google ditambah di bawah tombol Masuk; guru dan Kepala Sekolah punya menu tiga tab dengan berandanya sendiri

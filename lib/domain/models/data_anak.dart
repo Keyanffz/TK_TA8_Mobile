@@ -1,4 +1,5 @@
 import '../../utils/format.dart';
+import 'formulir_anak.dart';
 import 'pengguna.dart';
 
 class OrangTua {
@@ -25,6 +26,7 @@ class DataAnak {
     required this.id,
     required this.nis,
     required this.namaLengkap,
+    required this.aktif,
     required this.keterangan,
     required this.jenisKelamin,
     required this.tempatLahir,
@@ -35,6 +37,7 @@ class DataAnak {
     required this.ayah,
     required this.ibu,
     required this.lengkap,
+    required this.formulir,
     required this.kontak,
   });
 
@@ -46,6 +49,7 @@ class DataAnak {
       id: json['id'] as int,
       nis: json['nis'] as String?,
       namaLengkap: json['nama_lengkap'] as String,
+      aktif: status == StatusMurid.aktif,
       keterangan: keteranganMurid(status, kelas),
       jenisKelamin: json['jenis_kelamin'] == 'L' ? 'Laki-laki' : 'Perempuan',
       tempatLahir: json['tempat_lahir'] as String?,
@@ -56,6 +60,7 @@ class DataAnak {
       ayah: OrangTua.dariJson(orangTua['ayah']),
       ibu: OrangTua.dariJson(orangTua['ibu']),
       lengkap: json['data_lengkap'] as bool,
+      formulir: FormulirAnak.fromJson(json),
       kontak: _kontak(json['wali'] as List, orangTua),
     );
   }
@@ -93,6 +98,7 @@ class DataAnak {
   final int id;
   final String? nis;
   final String namaLengkap;
+  final bool aktif;
   final String keterangan;
   final String jenisKelamin;
   final String? tempatLahir;
@@ -105,6 +111,7 @@ class DataAnak {
 
   /// False kalau masih ada isian wajib formulir yang kosong.
   final bool lengkap;
+  final FormulirAnak formulir;
   final List<KontakWali> kontak;
 }
 

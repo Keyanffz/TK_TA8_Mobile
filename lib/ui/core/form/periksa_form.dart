@@ -7,8 +7,13 @@ bool periksaForm(GlobalKey<FormState> form) {
     FocusManager.instance.primaryFocus?.unfocus();
     return true;
   }
+  // Isian yang muncul belakangan terdaftar paling akhir, jadi yang teratas dicari dari letaknya.
+  double letak(FormFieldState<Object?> isian) =>
+      (isian.context.findRenderObject()! as RenderBox)
+          .localToGlobal(Offset.zero)
+          .dy;
   Scrollable.ensureVisible(
-    salah.first.context,
+    salah.reduce((a, b) => letak(b) < letak(a) ? b : a).context,
     alignment: 0.2,
     duration: const Duration(milliseconds: 200),
   );

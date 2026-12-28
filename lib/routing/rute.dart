@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/models/absensi.dart' show ModeAbsen;
 import '../domain/models/absensi_guru.dart' show TindakanAbsen;
+import '../domain/models/formulir_anak.dart' show BagianFormulir;
 import '../ui/sesi/sesi_view_model.dart';
 import '../utils/format.dart';
 
@@ -35,6 +36,10 @@ abstract final class Rute {
   static String kelasDiampu(int id) => '/kelas?id=$id';
   static String muridKelas(int id) => '/kelas/murid/$id';
   static String dataAnak(int id) => '/akun/anak/$id';
+
+  /// Semua bagian yang belum lengkap, atau satu [bagian] saja.
+  static String lengkapiAnak(int id, [BagianFormulir? bagian]) =>
+      '/akun/anak/$id/lengkapi${bagian == null ? '' : '?bagian=${bagian.name}'}';
 
   /// Tab Guru. Tanpa [tanggal] daftarnya mengikuti hari ini.
   static String absensiGuru({DateTime? tanggal, bool rekap = false}) =>

@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../domain/models/absensi.dart' show ModeAbsen;
 import '../domain/models/absensi_guru.dart' show TindakanAbsen;
+import '../domain/models/formulir_anak.dart' show BagianFormulir;
 import '../ui/absensi/absen_screen.dart';
 import '../ui/absensi/absen_view_model.dart';
 import '../ui/absensi/riwayat_absensi_screen.dart';
 import '../ui/akun/akun_screen.dart';
 import '../ui/akun/data_anak_screen.dart';
+import '../ui/akun/lengkapi_data_anak_screen.dart';
 import '../ui/akun/profil_screen.dart';
 import '../ui/akun/tambah_anak_screen.dart';
 import '../ui/akun/versi_screen.dart';
@@ -141,7 +143,23 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'tambah-anak',
                     builder: (_, _) => const TambahAnakScreen(),
                   ),
-                  _detail('anak', Rute.akun, DataAnakScreen.new),
+                  _detail(
+                    'anak',
+                    Rute.akun,
+                    DataAnakScreen.new,
+                    turunan: [
+                      GoRoute(
+                        path: 'lengkapi',
+                        builder: (_, keadaan) => LengkapiDataAnakScreen(
+                          _id(keadaan)!,
+                          hanya:
+                              BagianFormulir.values.asNameMap()[keadaan
+                                  .uri
+                                  .queryParameters['bagian']],
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ],
@@ -214,12 +232,17 @@ DateTime? _tanggalDiPath(GoRouterState keadaan) =>
     _tanggal(keadaan.pathParameters['tanggal']);
 
 /// Halaman satu benda. Alamat yang bukan angka dibawa ke [daftar].
-GoRoute _detail(String awalan, String daftar, Widget Function(int id) layar) =>
-    GoRoute(
-      path: awalan.isEmpty ? ':id' : '$awalan/:id',
-      redirect: (_, keadaan) => _id(keadaan) == null ? daftar : null,
-      builder: (_, keadaan) => layar(_id(keadaan)!),
-    );
+GoRoute _detail(
+  String awalan,
+  String daftar,
+  Widget Function(int id) layar, {
+  List<RouteBase> turunan = const [],
+}) => GoRoute(
+  path: awalan.isEmpty ? ':id' : '$awalan/:id',
+  redirect: (_, keadaan) => _id(keadaan) == null ? daftar : null,
+  builder: (_, keadaan) => layar(_id(keadaan)!),
+  routes: turunan,
+);
 
 /// Tanpa animasi pindah, supaya blok hijau dan logonya tampak diam di tempat.
 GoRoute _halaman(

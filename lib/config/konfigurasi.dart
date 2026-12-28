@@ -6,7 +6,7 @@ const alamatApi = String.fromEnvironment(
   defaultValue: 'http://localhost:8000/api/v1',
 );
 
-/// Halaman dengan isian panjang tetap di web dan dibuka di browser.
+/// Tempat nomor versi dan APK terbaru. Halamannya tidak pernah dibuka dari app.
 const alamatWeb = String.fromEnvironment(
   'WEB_URL',
   defaultValue: 'http://localhost:3000',

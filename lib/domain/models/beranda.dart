@@ -43,6 +43,7 @@ class InfoSekolah {
 /// Balasan `GET /dashboard` untuk wali.
 class Beranda {
   const Beranda({
+    required this.dataAnakLengkap,
     required this.tagihan,
     required this.totalBelumBayar,
     required this.kegiatan,
@@ -54,6 +55,9 @@ class Beranda {
   factory Beranda.fromJson(Map<String, dynamic> json) {
     final info = json['info_sekolah'] as Map<String, dynamic>?;
     return Beranda(
+      dataAnakLengkap:
+          (json['anak'] as Map<String, dynamic>?)?['data_lengkap'] as bool? ??
+          true,
       tagihan: [
         for (final t in json['tagihan_aktif'] as List)
           Tagihan.fromJson(t as Map<String, dynamic>),
@@ -75,6 +79,8 @@ class Beranda {
     );
   }
 
+  /// False kalau masih ada isian wajib yang kosong di formulir anak ini.
+  final bool dataAnakLengkap;
   final List<Tagihan> tagihan;
   final int totalBelumBayar;
   final List<Kegiatan> kegiatan;

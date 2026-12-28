@@ -192,6 +192,7 @@ Map<String, dynamic> pembayaranContoh({
 Map<String, dynamic> berandaContoh({
   List<Map<String, dynamic>> tagihan = const [],
   Map<String, dynamic>? info,
+  bool dataLengkap = true,
   List<Map<String, dynamic>> kegiatan = const [],
   List<Map<String, dynamic>> pengumuman = const [],
   List<Map<String, dynamic>> agenda = const [
@@ -205,7 +206,7 @@ Map<String, dynamic> berandaContoh({
     },
   ],
 }) => {
-  'anak': null,
+  'anak': {'id': 1, 'nama_panggilan': 'Asman', 'data_lengkap': dataLengkap},
   'tagihan_aktif': tagihan,
   'total_belum_bayar': tagihan.fold<int>(0, (n, t) => n + (t['sisa'] as int)),
   'kegiatan_terbaru': kegiatan,
@@ -286,6 +287,9 @@ Map<String, dynamic> dataAnakContoh({
   bool lengkap = false,
   List<Map<String, dynamic>> wali = const [],
   Map<String, dynamic>? orangTua,
+  List<String> kurang = const [],
+  String status = 'aktif',
+  Map<String, dynamic> isian = const {},
 }) => {
   'id': 1,
   'nis': 'TA20260001',
@@ -295,11 +299,12 @@ Map<String, dynamic> dataAnakContoh({
   'tempat_lahir': 'Semarang',
   'tanggal_lahir': '2021-03-14',
   'alamat': 'Jl. Contoh 1',
-  'status': 'aktif',
+  'status': status,
   'kelas': {'id': 1, 'nama': 'TK A1', 'tingkat': 'A'},
   'riwayat_penyakit': null,
   'catatan_khusus': 'Alergi udang',
   'data_lengkap': lengkap,
+  'data_kurang': kurang,
   'nik': '3374000000000001',
   'orang_tua':
       orangTua ??
@@ -309,7 +314,46 @@ Map<String, dynamic> dataAnakContoh({
         'wali': null,
       },
   'wali': wali,
+  ...isian,
 };
+
+/// Murid lama dari Excel: hanya data diri yang terisi. [kecuali] dianggap sudah diisi, nilainya di [isian] atau [orangTua].
+Map<String, dynamic> dataAnakKosongContoh({
+  Map<String, dynamic> isian = const {},
+  Map<String, dynamic> orangTua = const {},
+  Set<String> kecuali = const {},
+}) => dataAnakContoh(
+  kurang: [
+    for (final isian in [
+      'nik',
+      'desa_kelurahan',
+      'kecamatan',
+      'kabupaten_kota',
+      'provinsi',
+      'kewarganegaraan',
+      'anak_ke',
+      'status_yatim_piatu',
+      'kontak_utama',
+      for (final orang in ['ayah', 'ibu'])
+        for (final kolom in [
+          'status',
+          'nama',
+          'tempat_lahir',
+          'tanggal_lahir',
+          'agama',
+          'kewarganegaraan',
+          'pendidikan_terakhir',
+          'pekerjaan',
+          'alamat_rumah',
+        ])
+          '$orang.$kolom',
+      'ayah.no_hp',
+    ])
+      if (!kecuali.contains(isian)) isian,
+  ],
+  isian: {'nik': null, ...isian},
+  orangTua: {'ayah': null, 'ibu': null, 'wali': null, ...orangTua},
+);
 
 /// Satu akun wali di `wali` balasan `GET /murid/{id}`.
 Map<String, dynamic> waliContoh({

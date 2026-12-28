@@ -6,11 +6,11 @@ import '../../testing/data_contoh.dart';
 import '../../testing/layar_uji.dart';
 
 void main() {
-  Map<String, Object?> isi({bool lengkap = false}) => {
+  Map<String, Object?> isi() => {
     '/auth/me': userContoh(),
     '/dashboard': berandaContoh(),
     '/notifikasi/belum-dibaca': {'jumlah': 0},
-    '/murid/1': dataAnakContoh(lengkap: lengkap),
+    '/murid/1': dataAnakContoh(kurang: ['nik', 'ibu.agama']),
     '/wali/profil': userContoh(),
     '/auth/password': null,
     '/wali/tambah-anak': {'id': 31},
@@ -66,30 +66,20 @@ void main() {
     expect(find.text('Password sudah diganti.'), findsOneWidget);
   });
 
-  testWidgets('data anak: rincian tanpa NIK, sisanya dilengkapi di web', (
-    tester,
-  ) async {
-    final layar = await bukaAkun(tester, 'Asman');
+  testWidgets('data anak: rincian tanpa NIK', (tester) async {
+    await bukaAkun(tester, 'Asman');
     expect(find.text('Asman Contoh'), findsOneWidget);
     expect(find.text('Semarang, 14 Maret 2021'), findsOneWidget);
     expect(find.text('Budi\n081200000001'), findsOneWidget);
     expect(find.text('Sri'), findsOneWidget);
     expect(find.textContaining('3374'), findsNothing);
-
-    await ketuk(tester, 'Lengkapi di Web');
-    expect(layar.tautan.dibuka.single.path, '/dashboard/anak/1');
-  });
-
-  testWidgets('data anak yang lengkap tidak diminta ke web', (tester) async {
-    await bukaAkun(tester, 'Asman', data: isi(lengkap: true));
-    expect(find.text('Lengkapi di Web'), findsNothing);
   });
 
   group('tambah anak', () {
     Future<void> isiForm(WidgetTester tester) async {
       await tulis(tester, 'NIS anak', 'ta 20260031');
       await tester.tap(
-        find.widgetWithText(TextFormField, 'Tanggal lahir anak'),
+        find.widgetWithText(InputDecorator, 'Tanggal lahir anak'),
       );
       await tester.pumpAndSettle();
       await ketuk(tester, '${DateTime.now().year - 6}');

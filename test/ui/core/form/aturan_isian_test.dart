@@ -27,6 +27,22 @@ void main() {
     expect(AturanIsian.nikOpsional('337480432816204'), isNotNull);
   });
 
+  test('NIK anak harus 16 angka', () {
+    expect(AturanIsian.nik('3374000000000001'), isNull);
+    expect(AturanIsian.nik('337400000000001'), contains('Kartu Keluarga'));
+    expect(AturanIsian.nik('33740000000000011'), isNotNull);
+  });
+
+  test('angka dalam rentang, dengan koma atau titik', () {
+    final periksa = AturanIsian.antara(30, 200);
+    for (final benar in ['30', '105,5', '105.5', '200']) {
+      expect(periksa(benar), isNull, reason: benar);
+    }
+    for (final salah in ['29,9', '200,1', '', ',', '-40']) {
+      expect(periksa(salah), 'Isi angka 30 sampai 200.', reason: salah);
+    }
+  });
+
   test('isian wajib menolak spasi dan yang terlalu panjang', () {
     final periksa = AturanIsian.wajib('Nama', maksimal: 5);
     expect(periksa('   '), 'Nama wajib diisi.');

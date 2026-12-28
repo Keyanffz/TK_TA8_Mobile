@@ -10,6 +10,8 @@ import '../../data/services/push_hp.dart';
 import '../../routing/rute.dart';
 import '../absensi/absen_view_model.dart';
 import '../absensi/absensi_view_model.dart';
+import '../akun/lengkapi_data_anak_screen.dart';
+import '../akun/lengkapi_data_anak_view_model.dart';
 import '../akun/versi_view_model.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/titik_penanda.dart';
@@ -88,6 +90,19 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
     context.go(Rute.absen(mode, idSusulan), extra: terputus);
   }
 
+  static const _cabangAkun = 3;
+
+  /// Mengetuk tab yang sedang terbuka kembali ke halaman awalnya, jadi formulir data anak ikut tertutup.
+  Future<void> _pilihTab(int cabang) async {
+    final diulang = cabang == widget.cangkang.currentIndex;
+    if (diulang &&
+        cabang == _cabangAkun &&
+        !await tinggalkanFormulir(context, ref)) {
+      return;
+    }
+    widget.cangkang.goBranch(cabang, initialLocation: diulang);
+  }
+
   void _bukaDariPush(KetukanPush ketukan) {
     final id = ketukan.id;
     if (id != null) ref.read(pushProvider.notifier).tandaiDibaca(id);
@@ -105,7 +120,13 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
   Widget build(BuildContext context) {
     final cangkang = widget.cangkang;
     final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
-    final artiTitik = ref.watch(adaUpdateProvider) ? 'Ada update' : null;
+    final formulirBelumDisimpan =
+        ref.watch(formulirBelumDisimpanProvider) != null;
+    final artiTitik = formulirBelumDisimpan
+        ? 'Data anak belum disimpan'
+        : ref.watch(adaUpdateProvider)
+        ? 'Ada update'
+        : null;
     final belumDisimpan = ref.watch(belumDisimpanProvider) != null;
     // Tab kedua berisi yang diurus tiap peran, dengan nomor cabangnya di router.
     final urusan = switch (_sesi) {
@@ -117,15 +138,12 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
       StafMasuk() => (cabang: 4, tujuan: _kelas(belumDisimpan: belumDisimpan)),
       _ => null,
     };
-    final cabang = [0, ?urusan?.cabang, 2, 3];
+    final cabang = [0, ?urusan?.cabang, 2, _cabangAkun];
     final menu = Scaffold(
       body: cangkang,
       bottomNavigationBar: NavigationBar(
         selectedIndex: cabang.indexOf(cangkang.currentIndex),
-        onDestinationSelected: (i) => cangkang.goBranch(
-          cabang[i],
-          initialLocation: cabang[i] == cangkang.currentIndex,
-        ),
+        onDestinationSelected: (i) => _pilihTab(cabang[i]),
         destinations: [
           const NavigationDestination(
             icon: Icon(Icons.home_outlined),
@@ -159,9 +177,10 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
       ),
     );
     return PopScope(
-      canPop: !belumDisimpan,
+      canPop: !belumDisimpan && !formulirBelumDisimpan,
       onPopInvokedWithResult: (sudah, _) async {
-        if (!sudah && await tinggalkanIsian(context, ref)) {
+        if (sudah || !await tinggalkanIsian(context, ref) || !mounted) return;
+        if (await tinggalkanFormulir(this.context, ref)) {
           await SystemNavigator.pop();
         }
       },

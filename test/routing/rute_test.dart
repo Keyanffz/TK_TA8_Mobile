@@ -1,5 +1,6 @@
 import 'package:app/domain/models/absensi_guru.dart';
 import 'package:app/domain/models/pengguna.dart';
+import 'package:app/domain/models/formulir_anak.dart';
 import 'package:app/routing/rute.dart';
 import 'package:app/ui/sesi/sesi_view_model.dart';
 import 'package:app/utils/format.dart';
@@ -89,6 +90,13 @@ void main() {
       Rute.beranda,
     ),
     ('guru membuka pengumuman', guruMasuk, '/kabar/pengumuman/7', null),
+    ('wali melengkapi data anak', masuk(), '/akun/anak/1/lengkapi', null),
+    (
+      'guru membuka formulir data anak',
+      guruMasuk,
+      '/akun/anak/1/lengkapi',
+      Rute.beranda,
+    ),
   ]) {
     test(nama, () => expect(arahkan(sesi, lokasi), tujuan));
   }
@@ -96,6 +104,14 @@ void main() {
   test('galat saat memuat sesi tetap di halaman pembuka', () {
     final galat = AsyncError<Sesi>('putus', StackTrace.empty);
     expect(arahkan(galat, Rute.pembuka), isNull);
+  });
+
+  test('alamat formulir data anak, semua bagian atau satu saja', () {
+    expect(Rute.lengkapiAnak(5), '/akun/anak/5/lengkapi');
+    expect(
+      Rute.lengkapiAnak(5, BagianFormulir.kesehatan),
+      '/akun/anak/5/lengkapi?bagian=kesehatan',
+    );
   });
 
   test('alamat tab Guru menyebut tanggal yang bukan hari ini', () {

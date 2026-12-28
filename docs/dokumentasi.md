@@ -2,6 +2,29 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Fase 7b, formulir data anak untuk wali
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/domain/models/formulir_anak.dart` | baru | bagian formulir, isian yang ditanyakan dan wajib, pilihan, isi kiriman |
+| `lib/domain/models/data_anak.dart`, `beranda.dart` | ubah | memuat `FormulirAnak` dan status aktif; `data_lengkap` di beranda |
+| `lib/data/repositories/anak_repository.dart`, `lib/data/services/klien_api.dart` | ubah | `lengkapi` lewat `PATCH /wali/anak/{id}` |
+| `lib/ui/akun/lengkapi_data_anak_screen.dart`, `lengkapi_data_anak_view_model.dart`, `isian_anak.dart` | baru | formulir per bagian, kemajuannya, peringatan sebelum keluar, isian menurut nama field |
+| `lib/ui/akun/data_anak_screen.dart` | ubah | "Lengkapi di Web" jadi "Lengkapi Data" dengan daftar yang kosong; "Tambah Data Kesehatan" |
+| `lib/ui/core/form/kolom_ketuk.dart` | baru | `KolomTanggal` dan `KolomPilihan`, berupa tombol yang bisa dibuka dengan keyboard |
+| `lib/ui/core/form/tanya_buang.dart` | baru | dialog "Buang ...?" yang dipakai absensi murid dan formulir ini |
+| `lib/ui/core/form/pilihan_radio.dart`, `aturan_isian.dart`, `periksa_form.dart`, `tombol_kirim.dart` | ubah | galat radio hilang begitu dipilih; aturan NIK dan angka; bergulir ke isian salah yang teratas; hitung mundur menyebut jam |
+| `lib/ui/akun/tambah_anak_screen.dart`, `lib/ui/kelas/tinggalkan_isian.dart`, `detail_murid_screen.dart` | ubah | memakai komponen yang dipisah, perilakunya sama |
+| `lib/ui/beranda/beranda_screen.dart` | ubah | baris "Lengkapi Data ..." kalau data anak aktif belum lengkap |
+| `lib/ui/menu/menu_utama.dart`, `lib/routing/` | ubah | tab Akun dan tombol kembali bertanya dulu kalau ada isian, titik di tab Akun, `/akun/anak/{id}/lengkapi` |
+| `lib/config/konfigurasi.dart` | ubah | keterangan `alamatWeb`, yang tinggal dipakai untuk memeriksa update |
+| `test/ajakan_ke_web_test.dart` | baru | gagal kalau ada tulisan di app yang menyebut web |
+| `test/domain/formulir_anak_test.dart`, `test/data/anak_repository_test.dart`, `test/ui/akun/`, `test/ui/core/form/kolom_ketuk_test.dart`, `testing/formulir_palsu.dart` | baru | model, repository, ViewModel, tiap keadaan halaman, dan backend tiruannya |
+| `test/ui/akun_test.dart`, `test/routing/rute_test.dart`, `test/ui/core/form/aturan_isian_test.dart`, `testing/data_contoh.dart` | ubah | test tombol web dihapus, rute formulir, aturan baru, data contoh |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md`, `docs/prd/` | ubah | pola formulir per bagian |
+
+Tanpa paket dan izin Android baru, dan tanpa perubahan API.
+
 ## 2026-12-28: Fase 8b, tab Guru untuk Kepala Sekolah
 
 | File | Jenis | Ringkasan |

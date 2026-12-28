@@ -84,7 +84,10 @@ class _TombolKirimState extends State<TombolKirim>
   static String _tulis(Duration sisa) {
     final detik = (sisa.inMilliseconds / 1000).ceil();
     if (detik < 60) return '$detik detik';
-    return '${detik ~/ 60} menit ${detik % 60} detik';
+    final menit = detik ~/ 60;
+    // Batas harian tidak perlu dihitung sampai detiknya.
+    if (menit >= 60) return '${menit ~/ 60} jam ${menit % 60} menit';
+    return '$menit menit ${detik % 60} detik';
   }
 
   @override

@@ -54,6 +54,10 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Daftar yang diisi sekaligus (absensi murid): satu baris per murid, pilihannya terbuka di bawah nama yang diketuk, satu saja pada satu waktu. Tombol simpannya menetap di bawah daftar bersama ringkasannya, hanya ada selama ada yang perlu disimpan, dan menepi selama papan ketik terbuka.
 - Daftar yang dipantau (absensi guru): satu kalimat besar tentang yang paling mendesak ("3 guru belum absen"), jumlah status lain di bawahnya, lalu barisnya dengan yang perlu perhatian paling atas. Kalimat yang sama dipakai di baris Beranda yang membukanya.
 - Yang bisa dilakukan untuk satu orang ditaruh di halaman detailnya sebagai baris bergaris, sesudah foto dan rinciannya. Yang tidak bisa dilakukan tidak ditampilkan.
+- Formulir panjang dibagi per bagian, satu bagian per layar, dan tiap bagian disimpan sendiri supaya bisa dilanjutkan kapan saja. Yang sudah terisi tidak ditanyakan lagi, dan bagian yang lengkap dilewati. "Bagian 2 dari 6" dan bilahnya di blok hijau, lewat `bawah`, supaya tetap terlihat saat digulir.
+- Tombol utamanya "Simpan dan Lanjut", dan "Simpan" di bagian terakhir. Di bawahnya "Isi Nanti", atau "Isi Sisanya Nanti" kalau sebagian sudah diisi: yang sudah diisi disimpan, yang wajib menyusul. Bagian yang semuanya boleh kosong memakai "Lewati".
+- Isian wajib tidak diberi tanda; yang boleh kosong berlabel "(opsional)". Kalau satu bagian semuanya opsional, cukup satu kalimat di atasnya.
+- Isian yang bergantung pada jawaban lain muncul tepat di bawahnya, tidak ditampilkan dulu dalam keadaan mati.
 - Akibat yang tidak bisa dibatalkan disebut di form tepat di atas tombol kirim, hanya saat pilihan itu dipilih. Tanpa dialog tambahan. Dialog hanya untuk tindakan yang tidak punya form, misalnya mencabut akses.
 - Nilai bawaan harus terbaca beda dari yang tersimpan: "Hadir" bawaan berupa teks redup, yang sudah dicatat berlencana hijau.
 - Pemilih bulan dan tanggal menetap di atas daftar. Kalau tempatnya kurang dari 360 dp, ikut bergulir lewat `kepala`.
@@ -94,8 +98,8 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 - Galat menyebut sebab dan langkahnya. Pesan dari backend ditampilkan apa adanya.
 - Info dari sekolah, alasan pembatalan, dan nama tagihan ditampilkan persis seperti ditulis sekolah.
 - Label tombol berupa tindakan dengan huruf besar tiap kata: "Coba Lagi".
-- Jangan menyuruh pengguna pindah ke web, baik lewat tombol maupun kalimat (permintaan Key 2026-12-28). Yang belum bisa dikerjakan di app tidak ditawarkan; tampilkan datanya saja. Satu sisa: "Lengkapi di Web" di Data Anak, sampai formulirnya ada di app (Fase 7b).
-- Perubahan yang belum disimpan dan akan hilang ditanyakan dulu: "Buang perubahan absensi?", dengan pilihan Kembali dan Buang. Selama belum disimpan, tab-nya diberi `TitikPenanda`.
+- Jangan menyuruh pengguna pindah ke web, baik lewat tombol maupun kalimat (permintaan Key 2026-12-28). Yang belum bisa dikerjakan di app tidak ditawarkan; tampilkan datanya saja. `test/ajakan_ke_web_test.dart` gagal kalau ada tulisan yang menyebut web.
+- Perubahan yang belum disimpan dan akan hilang ditanyakan dulu lewat `tanyaBuang`: "Buang perubahan absensi?", dengan pilihan Kembali dan Buang. Selama belum disimpan, tab-nya diberi `TitikPenanda`.
 - Versi baru app disebut "update" (permintaan Key 2026-12-28), kata yang sama dengan Play Store.
 - Izin Android diminta setelah app menjelaskan gunanya, dan selalu bisa ditunda. Untuk lokasi, penjelasannya tertulis di halaman absen di belakang pertanyaan Android, supaya tidak ada langkah tambahan. Yang ditunda tidak ditanyakan lagi, cukup ditawarkan di halaman terkait.
 - Halangan dari HP (lokasi mati, izin ditolak) menyebut sebabnya dan punya satu tombol yang membukanya. Sesudah dibereskan, app melanjutkan sendiri.
@@ -121,8 +125,10 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `TombolBukaPdf` | `lib/ui/core/buka_pdf.dart` | kwitansi dan lampiran | tautan web |
 | `TombolMuatLagi` | `lib/ui/core/daftar_bertahap.dart` | akhir daftar yang dipaginasi | memuat ulang (cukup ditarik) |
 | `KotakCatatan` | `lib/ui/core/kartu.dart` | catatan berikon di dalam `KartuUtama`: cara bayar, lokasi | galat form (pakai `PesanGalat`) |
-| `PilihanRadio` | `lib/ui/core/form/pilihan_radio.dart` | satu pilihan wajib dari beberapa yang pendek | pilihan yang banyak |
-| `PemilihBulan`, `PemilihTanggal` | `lib/ui/core/pemilih_bulan.dart` | daftar per bulan (agenda, riwayat, rekap) atau per tanggal sampai hari ini (absensi murid) | tanggal lahir (pakai `showDatePicker`) |
+| `PilihanRadio` | `lib/ui/core/form/pilihan_radio.dart` | satu pilihan wajib, paling banyak empat dan pendek | pilihan yang banyak atau boleh dikosongkan (pakai `KolomPilihan`) |
+| `KolomPilihan`, `KolomTanggal` | `lib/ui/core/form/kolom_ketuk.dart` | satu dari daftar panjang yang terbuka dari bawah layar, dan tanggal lahir | tanggal di atas daftar (pakai `PemilihTanggal`) |
+| `IsianAnak` | `lib/ui/akun/isian_anak.dart` | satu isian formulir data anak menurut nama field-nya di API | form lain |
+| `PemilihBulan`, `PemilihTanggal` | `lib/ui/core/pemilih_bulan.dart` | daftar per bulan (agenda, riwayat, rekap) atau per tanggal sampai hari ini (absensi murid) | tanggal lahir (pakai `KolomTanggal`) |
 | `HalamanBagian` | `lib/ui/core/pil_bagian.dart` | tab dengan beberapa bagian sejajar; bagian yang terbuka tercatat di alamat halaman | satu bagian saja (pakai `Halaman`) |
 | `PilBagian`, `BagianTetap` | `lib/ui/core/pil_bagian.dart` | pil dan isinya kalau `HalamanBagian` tidak cukup, misalnya tab Kelas yang isinya per kelas | pilihan di dalam form (pakai `PilihanRadio`) |
 | `RekapBulanan` | `lib/ui/core/rekap_bulanan.dart` | jumlah tiap status per orang dalam satu bulan | rincian per tanggal |

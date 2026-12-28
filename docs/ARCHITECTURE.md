@@ -55,6 +55,17 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - Data murid untuk guru memakai `GET /murid/{id}` dan model yang sama dengan Data Anak milik wali. Kontaknya digabung dari akun wali dan formulir orang tua; nomor yang sama disebut sekali.
 - `nomorWhatsApp` hanya meloloskan angka nomor HP Indonesia, dan `tel:` hanya angka dan `+`.
 
+## Formulir data anak
+
+- `FormulirAnak` menghitung dari `GET /murid/{id}`: isian mana yang ditanyakan, mana yang wajib, dan isi `PATCH /wali/anak/{id}`. Yang wajib mengikuti `data_kurang` dari backend; app hanya menambah yang bergantung pada jawaban yang belum disimpan (pekerjaan lainnya, wali, nomor kontak utama).
+- Isian wajib yang tidak diterima endpoint itu (misalnya tempat lahir) disebut di Data Anak sebagai urusan sekolah, tanpa tombol.
+- `BagianFormulir` adalah urutan pengisian sekaligus daftar field-nya. Field baru cukup ditambah di sana, di `_label`, dan di `pilihanIsian` kalau punya daftar. Yang tidak disebut jenisnya di `IsianAnak` jadi isian teks.
+- Tiap bagian dikirim sendiri dan hanya berisi yang baru dijawab. Backend mengabaikan nilai yang sama, jadi mengirim ulang sesudah sinyal putus aman.
+- Isian yang belum disimpan hanya ada di `lengkapiProvider`. `formulirBelumDisimpanProvider` memberi tahu menu bawah, dan semua jalan keluar (tombol kembali, tab Akun, menutup app, formulir anak lain) lewat `tinggalkanFormulir`.
+- Penolakan `VALIDATION_ERROR` memuat ulang datanya, karena ayah dan ibu bisa mengisi dari HP masing-masing. Isian yang ternyata sudah terisi hilang dari form dan pesannya pindah ke atas tombol.
+- NIK yang ditolak dibatasi 10 kali sehari per akun, dan sesudah itu semua penyimpanan ditolak. NIK diperiksa bentuknya dulu, dan yang baru saja ditolak tidak dikirim lagi sebelum diubah.
+- `tinggal_dengan` hanya ada di app, untuk menentukan apakah data wali ditanyakan.
+
 ## Absensi semua guru
 
 - `absensiHarianProvider` berisi semua peserta di satu tanggal dan dipakai Beranda, tab Guru, detail, dan formnya. Yang untuk hari ini memuat ulang dirinya tiap menit selama terlihat.
@@ -85,7 +96,6 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 
 - `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Backend tidak mengirim notifikasi yang menuju kelas. Notifikasi absensi membuka riwayat, dan akses susulan membuka beranda. Path yang halamannya hanya ada di web (misalnya PPDB) tidak membuka apa pun, hanya ditandai dibaca.
 - Tautan di pengumuman dibuka `PembukaTautan`, hanya untuk `https`, `http`, `mailto`, dan `tel`.
-- Isian lengkap data anak masih di web sampai Fase 7b. App membuka `WEB_URL/dashboard/anak/{id}` di browser, dan wali masuk lagi di sana.
 
 ## Push
 

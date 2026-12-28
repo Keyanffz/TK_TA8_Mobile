@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/services/pembuka_tautan.dart';
 import '../../domain/models/data_anak.dart';
 import '../../utils/format.dart';
-import '../akun/data_anak_screen.dart';
+import '../akun/lengkapi_data_anak_view_model.dart';
 import '../akun/rincian_anak.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';

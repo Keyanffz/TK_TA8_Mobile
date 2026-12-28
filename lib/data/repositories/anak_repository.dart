@@ -17,6 +17,13 @@ class AnakRepository {
     (data) => DataAnak.fromJson(data as Map<String, dynamic>),
   );
 
+  /// Mengisi yang masih kosong di formulir anak, dari `FormulirAnak.kiriman`. Mengembalikan datanya yang terbaru.
+  Future<DataAnak> lengkapi(int id, Map<String, dynamic> isi) => _klien.patch(
+    '/wali/anak/$id',
+    (data) => DataAnak.fromJson(data as Map<String, dynamic>),
+    isi: isi,
+  );
+
   /// Menautkan kakak atau adik yang sudah bersekolah di sini. Mengembalikan id-nya.
   Future<int> tambah({
     required String nis,

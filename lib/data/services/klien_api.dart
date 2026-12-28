@@ -127,6 +127,12 @@ class KlienApi {
     Map<String, dynamic>? isi,
   }) => _kirim('PUT', path, baca, isi: isi);
 
+  Future<T> patch<T>(
+    String path,
+    T Function(dynamic data) baca, {
+    Map<String, dynamic>? isi,
+  }) => _kirim('PATCH', path, baca, isi: isi);
+
   /// Hasilnya hanya kalimat dari backend, misalnya "Akses absen susulan dicabut."
   Future<String> perintah(
     String metode,
