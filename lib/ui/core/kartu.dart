@@ -72,17 +72,57 @@ class Grup extends StatelessWidget {
 
 /// Satu kalimat pengganti daftar yang kosong atau tidak bisa ditampilkan.
 class KotakKosong extends StatelessWidget {
-  const KotakKosong(this.teks, {super.key});
+  const KotakKosong(this.teks, {super.key}) : ikon = null, tombol = null;
+
+  /// Satu-satunya isi halaman: mengisi layarnya, dan menawarkan langkah berikutnya kalau ada.
+  const KotakKosong.sehalaman(
+    this.teks, {
+    required IconData this.ikon,
+    this.tombol,
+    super.key,
+  });
 
   final String teks;
+  final IconData? ikon;
+  final Widget? tombol;
 
   @override
-  Widget build(BuildContext context) => Grup([
-    Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(teks, style: Theme.of(context).textTheme.bodyLarge),
-    ),
-  ]);
+  Widget build(BuildContext context) {
+    final huruf = Theme.of(context).textTheme;
+    final ikon = this.ikon;
+    return Grup([
+      if (ikon == null)
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(teks, style: huruf.bodyLarge),
+        )
+      else
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: MediaQuery.sizeOf(context).height * 0.52,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  radius: 40,
+                  backgroundColor: Warna.hijauLembut,
+                  child: Icon(ikon, size: 40, color: Warna.hijauTua),
+                ),
+                const SizedBox(height: 20),
+                Text(teks, textAlign: TextAlign.center, style: huruf.bodyLarge),
+                if (tombol case final tombol?) ...[
+                  const SizedBox(height: 20),
+                  tombol,
+                ],
+              ],
+            ),
+          ),
+        ),
+    ]);
+  }
 }
 
 /// Pemilik halaman di `KartuUtama`: huruf awal, nama, dan satu keterangan.

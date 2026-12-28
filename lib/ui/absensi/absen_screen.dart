@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -142,6 +144,10 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
         .where((a) => a.id == widget.idSusulan)
         .firstOrNull;
     final galat = form.galat;
+    // Absen yang hanya butuh swafoto: fotonya yang mengisi layar, supaya wajahnya bisa diperiksa sebelum dikirim.
+    final tinggiFoto = _mode.butuhKeterangan
+        ? 200.0
+        : max(200.0, MediaQuery.sizeOf(context).height * 0.42);
     return PopScope(
       canPop: !form.mengirim,
       child: Halaman(
@@ -149,7 +155,6 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
         bisaKembali: true,
         isi: GulirHalaman(
           utama: KartuUtama(
-            diakhiriTombolTeks: _bolehGaleri && foto == null,
             child: Form(
               key: _form,
               child: Column(
@@ -211,40 +216,50 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
                     ),
                     const SizedBox(height: 16),
                   ],
-                  if (foto != null) PratinjauFoto(foto),
-                  if (_bolehGaleri && foto == null) ...[
-                    Text(
-                      'Lampirkan swafoto, atau foto surat kalau ada.',
-                      style: huruf.bodyLarge,
-                    ),
-                    const SizedBox(height: 12),
-                  ],
+                  if (foto != null) PratinjauFoto(foto, tinggi: tinggiFoto),
                   PesanGalat(galatFoto),
                   if (foto == null)
-                    FilledButton(
-                      onPressed: _ambilFoto,
-                      child: Text(
-                        _bolehGaleri ? 'Ambil Foto' : 'Ambil Swafoto',
-                      ),
+                    BingkaiFoto(
+                      tinggi: tinggiFoto,
+                      isi: [
+                        if (_bolehGaleri) ...[
+                          Text(
+                            'Swafoto, atau foto surat kalau ada.',
+                            textAlign: TextAlign.center,
+                            style: huruf.bodyLarge,
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        FilledButton(
+                          onPressed: _ambilFoto,
+                          child: Text(
+                            _bolehGaleri ? 'Ambil Foto' : 'Ambil Swafoto',
+                          ),
+                        ),
+                        if (_bolehGaleri)
+                          TextButton(
+                            onPressed: () => _ambilFoto(galeri: true),
+                            child: const Text('Pilih dari Galeri'),
+                          ),
+                      ],
                     ),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    children: [
-                      if (foto != null)
+                  if (foto != null) ...[
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      children: [
                         TextButton(
                           onPressed: form.mengirim ? null : _ambilFoto,
                           child: const Text('Ambil Ulang'),
                         ),
-                      if (_bolehGaleri)
-                        TextButton(
-                          onPressed: form.mengirim
-                              ? null
-                              : () => _ambilFoto(galeri: true),
-                          child: const Text('Pilih dari Galeri'),
-                        ),
-                    ],
-                  ),
-                  if (foto != null) ...[
+                        if (_bolehGaleri)
+                          TextButton(
+                            onPressed: form.mengirim
+                                ? null
+                                : () => _ambilFoto(galeri: true),
+                            child: const Text('Pilih dari Galeri'),
+                          ),
+                      ],
+                    ),
                     const SizedBox(height: 12),
                     PesanGalat(galat?.isian.values.firstOrNull ?? galat?.pesan),
                     // Selama lokasinya terhalang, tombolnya ada di kotak lokasi.

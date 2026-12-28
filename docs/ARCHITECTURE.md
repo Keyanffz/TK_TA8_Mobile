@@ -141,5 +141,5 @@ Alamat API dari `--dart-define=API_URL`, alamat web dari `WEB_URL`. Bawaannya `h
 - `getInitialMessage` dari Firebase bisa memberikan ketukan yang sama dua kali dalam satu proses. `PushHp` hanya mengambilnya sekali.
 - Build Android gagal tanpa `android/app/google-services.json`. Berkasnya tidak ada di git, cara mendapatkannya di `docs/firebase.md`.
 - `adb reverse` ke emulator bisa terlepas sendiri. Untuk emulator pakai `--dart-define=API_URL=http://10.0.2.2:8000/api/v1`.
-- Google menawarkan menyalakan "Location Accuracy" setiap kali lokasi dicari selama itu mati, dan menolaknya membuat paket `geolocator` galat. `LokasiHp` lalu memakai GPS saja sampai app ditutup. Tanpa itu dialognya muncul terus.
+- Google menawarkan menyalakan "Location Accuracy" setiap kali lokasi dicari selama itu mati, dan menolaknya membuat paket `geolocator` galat. `LokasiHp` lalu memakai GPS saja sampai app ditutup. Tanpa itu dialognya muncul terus. Kalau tawarannya baru dijawab sesudah pencarian habis waktu (20 detik), galatnya tidak sempat terbaca, jadi percobaan berikutnya bergantian antara bantuan Google dan GPS saja.
 - Tanpa bertanya, Android menyebut izin yang ditolak seterusnya sebagai "ditolak" biasa. `periksaLokasiLagi` karena itu tidak mengganti sebab yang sudah tampil.

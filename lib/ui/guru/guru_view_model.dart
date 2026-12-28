@@ -33,6 +33,17 @@ final rekapGuruProvider = FutureProvider.autoDispose
       (ref, bulan) => ref.watch(absensiGuruRepositoryProvider).rekap(bulan),
     );
 
+/// Absensi satu orang dalam satu bulan. Kuncinya id akun dan tanggal 1 bulan itu.
+final riwayatSeorangProvider = FutureProvider.autoDispose
+    .family<List<HariAbsensi>, ({int id, DateTime bulan})>(
+      (ref, k) =>
+          ref.watch(absensiGuruRepositoryProvider).riwayat(k.id, k.bulan),
+    );
+
+final nomorGuruProvider = FutureProvider.autoDispose<Map<int, String>>(
+  (ref) => ref.watch(absensiGuruRepositoryProvider).nomorHp(),
+);
+
 /// Swafoto orang lain hanya ada di memori selama halamannya terbuka.
 final swafotoProvider = FutureProvider.autoDispose.family<Uint8List, int>(
   (ref, idAbsensi) async => Uint8List.fromList(
@@ -182,6 +193,7 @@ class TindakanViewModel extends FormViewModel {
   void _muatUlang() => ref
     ..invalidate(absensiHarianProvider)
     ..invalidate(rekapGuruProvider)
+    ..invalidate(riwayatSeorangProvider)
     // Kepala Sekolah juga bisa mengoreksi absennya sendiri.
     ..invalidate(absensiHariIniProvider)
     ..invalidate(riwayatAbsensiProvider);

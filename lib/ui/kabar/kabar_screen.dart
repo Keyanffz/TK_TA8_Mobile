@@ -69,8 +69,9 @@ class _Kegiatan extends ConsumerWidget {
           const SizedBox(height: 16),
         ],
         if (data.isi.isEmpty)
-          KotakKosong(
+          KotakKosong.sehalaman(
             staf ? 'Belum ada kegiatan kelas.' : 'Belum ada kegiatan. Foto dan cerita kegiatan kelas dari guru akan muncul di sini.',
+            ikon: Icons.photo_library_outlined,
           ),
         for (final k in data.isi)
           Padding(
@@ -96,7 +97,10 @@ class _Pengumuman extends ConsumerWidget {
     muatUlang: () => ref.refresh(daftarPengumumanProvider.future),
     lainnya: (data) => [
       if (data.isi.isEmpty)
-        const KotakKosong('Belum ada pengumuman dari sekolah.')
+        const KotakKosong.sehalaman(
+          'Belum ada pengumuman dari sekolah.',
+          ikon: Icons.campaign_outlined,
+        )
       else
         Grup([
           for (final p in data.isi)
@@ -141,7 +145,10 @@ class _AgendaState extends ConsumerState<_Agenda> {
           jarakAtas: 12,
           lainnya: (agenda) => [
             if (agenda.isEmpty)
-              const KotakKosong('Tidak ada agenda sekolah di bulan ini.')
+              const KotakKosong.sehalaman(
+                'Tidak ada agenda sekolah di bulan ini.',
+                ikon: Icons.event_note_outlined,
+              )
             else
               Grup([
                 for (final a in agenda) BarisAgenda(a, denganDeskripsi: true),

@@ -2,6 +2,22 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Baris besar untuk guru, dan halaman tanpa layar kosong
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/baris.dart`, `lib/ui/core/tema/tema.dart` | ubah | `BarisTautan.orang` dan ukuran huruf 18 |
+| `lib/ui/core/tombol_hubungi.dart` | baru | WhatsApp dan telepon, dipindah dari Data Murid supaya dipakai juga untuk guru |
+| `lib/ui/absensi/ringkasan_bulan.dart` | baru | jumlah tiap status absensi satu orang dalam sebulan |
+| `lib/ui/core/kartu.dart`, `lib/ui/core/rekap_bulanan.dart` | ubah | `KotakKosong.sehalaman`, dan tombol "Catat Absensi Hari Ini" di rekap kelas yang masih kosong |
+| `lib/ui/core/pratinjau_foto.dart`, `lib/ui/absensi/absen_screen.dart` | ubah | swafoto besar, `BingkaiFoto` selama belum ada foto |
+| `lib/ui/guru/detail_absensi_screen.dart`, `guru_view_model.dart`, `guru_screen.dart`, `lib/data/repositories/absensi_guru_repository.dart` | ubah | nomor HP guru (`GET /guru`), absensinya bulan itu (`GET /absensi?user_id=`), dan baris besar |
+| `lib/ui/staf/akun_staf_screen.dart` | ubah | jumlah absensi bulan ini |
+| `lib/ui/kelas/`, `lib/domain/models/kelas.dart` | ubah | baris murid lebih besar, NIS di daftar murid |
+| `lib/data/services/lokasi_hp.dart` | ubah | tawaran "Location Accuracy" yang dijawab lewat dari 20 detik tidak muncul lagi |
+| `lib/ui/kabar/kabar_screen.dart`, `lib/ui/absensi/riwayat_absensi_screen.dart`, `lib/ui/menu/menu_utama.dart` | ubah | keadaan kosong yang baru, muat ulang saat app dibuka kembali |
+| `test/`, `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md` | ubah | test dan aturannya |
+
 ## 2026-12-28: Perapian UI/UX seluruh app
 
 | File | Jenis | Ringkasan |

@@ -65,7 +65,12 @@ class _RiwayatAbsensiScreenState extends ConsumerState<RiwayatAbsensiScreen> {
                   ref.refresh(riwayatAbsensiProvider(_bulan).future),
               jarakAtas: 12,
               lainnya: (hari) => hari.isEmpty
-                  ? const [KotakKosong('Belum ada absensi di bulan ini.')]
+                  ? const [
+                      KotakKosong.sehalaman(
+                        'Belum ada absensi di bulan ini.',
+                        ikon: Icons.event_note_outlined,
+                      ),
+                    ]
                   : [
                       Text(
                         ringkasAbsensi(

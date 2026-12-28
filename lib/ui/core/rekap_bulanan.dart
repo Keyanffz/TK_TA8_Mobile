@@ -13,6 +13,7 @@ class RekapBulanan<T> extends ConsumerStatefulWidget {
     this.rekap, {
     required this.baris,
     this.keterangan,
+    this.tombolKosong,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class RekapBulanan<T> extends ConsumerStatefulWidget {
 
   /// Satu kalimat di atas daftarnya.
   final String Function(T rekap)? keterangan;
+
+  /// Langkah berikutnya kalau bulan ini masih kosong. Bulan yang sudah lewat tidak menawarkannya.
+  final Widget? tombolKosong;
 
   @override
   ConsumerState<RekapBulanan<T>> createState() => _RekapBulananState<T>();
@@ -65,8 +69,12 @@ class _RekapBulananState<T> extends ConsumerState<RekapBulanan<T>> {
     final huruf = Theme.of(context).textTheme;
     final baris = widget.baris(rekap);
     if (baris.every((b) => b.ringkasan.isEmpty)) {
-      return const [
-        KotakKosong('Belum ada absensi yang dicatat di bulan ini.'),
+      return [
+        KotakKosong.sehalaman(
+          'Belum ada absensi yang dicatat di bulan ini.',
+          ikon: Icons.event_note_outlined,
+          tombol: _bulan == _bulanIni ? widget.tombolKosong : null,
+        ),
       ];
     }
     return [
@@ -81,15 +89,16 @@ class _RekapBulananState<T> extends ConsumerState<RekapBulanan<T>> {
       Grup.menyatu([
         for (final b in baris)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.all(16),
             child: MergeSemantics(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(b.nama, style: huruf.labelLarge),
+                  Text(b.nama, style: huruf.titleMedium),
+                  const SizedBox(height: 4),
                   Text(
                     b.ringkasan.isEmpty ? 'Belum dicatat' : b.ringkasan,
-                    style: huruf.bodyMedium,
+                    style: huruf.bodyLarge,
                   ),
                 ],
               ),

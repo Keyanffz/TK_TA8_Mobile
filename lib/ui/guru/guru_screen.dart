@@ -86,9 +86,14 @@ class _Harian extends ConsumerWidget {
     );
     return [
       if (harian.alasan case final alasan?)
-        KotakKosong(alasan)
+        guru.isEmpty
+            ? KotakKosong.sehalaman(alasan, ikon: Icons.event_busy_outlined)
+            : KotakKosong(alasan)
       else if (guru.isEmpty)
-        const KotakKosong('Belum ada guru yang akunnya aktif.')
+        const KotakKosong.sehalaman(
+          'Belum ada guru yang akunnya aktif.',
+          ikon: Icons.badge_outlined,
+        )
       else
         Semantics(
           liveRegion: true,
@@ -121,7 +126,7 @@ class _BarisGuru extends StatelessWidget {
   final PesertaAbsensi peserta;
 
   @override
-  Widget build(BuildContext context) => BarisTautan(
+  Widget build(BuildContext context) => BarisTautan.orang(
     judul: peserta.nama,
     keterangan: peserta.keterangan,
     lencana: LencanaStatus.absensi(peserta.status),

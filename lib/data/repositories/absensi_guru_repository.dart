@@ -32,6 +32,27 @@ class AbsensiGuruRepository {
     query: {'bulan': tanggalApi(bulan).substring(0, 7)},
   );
 
+  /// Satu orang dalam satu bulan, terbaru dulu.
+  Future<List<HariAbsensi>> riwayat(int idAkun, DateTime bulan) => _klien.get(
+    '/absensi',
+    (data) => kelompokkanPerHari([
+      for (final satu in data as List)
+        Absensi.fromJson(satu as Map<String, dynamic>),
+    ]),
+    query: {'user_id': idAkun, 'bulan': tanggalApi(bulan).substring(0, 7)},
+  );
+
+  /// Nomor HP guru, kuncinya id akun. Yang nomornya kosong tidak ada di sini.
+  Future<Map<int, String>> nomorHp() => _klien.get(
+    '/guru',
+    (data) => {
+      for (final guru in (data as List).cast<Map<String, dynamic>>())
+        if (guru['user'] case {'id': final int id, 'no_hp': final String noHp})
+          id: noHp,
+    },
+    query: {'per_page': 100},
+  );
+
   Future<List<int>> foto(int idAbsensi) =>
       _klien.unduh('/absensi/$idAbsensi/foto');
 

@@ -1,6 +1,7 @@
 import 'package:app/data/services/penyimpanan.dart';
 import 'package:app/data/services/push_hp.dart';
 import 'package:app/ui/core/form/kolom_teks.dart';
+import 'package:app/utils/format.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -37,6 +38,7 @@ void main() {
         beranda ??
         (peran == 'guru' ? berandaGuruContoh() : berandaKepalaSekolahContoh()),
     '/absensi/hari-ini': absensiHariIniContoh(),
+    '/absensi': [absensiContoh(tanggal: tanggalApi(hariIniDiSekolah()))],
     '/absensi/harian': absensiHarianContoh(
       peserta: [pesertaContoh(2, 'Ani Contoh')],
     ),
@@ -108,6 +110,7 @@ void main() {
     await ketuk(tester, 'Akun');
     expect(find.text('Guru, sari.wulandari@gmail.com'), findsOneWidget);
     expect(find.text('Ganti Password'), findsNothing);
+    expect(find.text('Tidak Hadir'), findsOneWidget);
     await ketuk(tester, 'Versi Aplikasi');
     expect(find.text('Versi di HP ini'), findsOneWidget);
   });

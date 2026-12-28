@@ -46,6 +46,9 @@ class LokasiHp {
   /// Yang menolaknya memakai GPS saja, supaya tidak ditanya terus.
   bool _hanyaGps = false;
 
+  /// Tawaran itu benar-benar ditolak, bukan hanya terlambat dijawab.
+  bool _menolak = false;
+
   /// Null kalau lokasi siap dibaca. Pertanyaan izin dari Android hanya muncul kalau [minta].
   Future<HalanganLokasi?> halangan({required bool minta}) async {
     try {
@@ -62,7 +65,7 @@ class LokasiHp {
         return HalanganLokasi.perkiraan;
       }
       if (await Geolocator.isLocationServiceEnabled()) return null;
-      _hanyaGps = false;
+      _hanyaGps = _menolak = false;
       return HalanganLokasi.mati;
     } on PermissionRequestInProgressException {
       return HalanganLokasi.ditolak;
@@ -74,12 +77,16 @@ class LokasiHp {
   /// Bacaan pertama sering meleset jauh lalu membaik, jadi ditunggu sampai [cukup], paling lama [batasTunggu].
   /// Kalau tidak pernah cukup, hasilnya bacaan yang paling tepat, atau null kalau tidak ada.
   Future<Posisi?> cari({required bool Function(Posisi) cukup}) async {
-    final hasil = await _baca(cukup);
-    if (hasil.posisi != null || !hasil.ditolak || _hanyaGps) {
-      return hasil.posisi;
+    final (:posisi, :ditolak) = await _baca(cukup);
+    if (posisi != null) return posisi;
+    if (ditolak && !_hanyaGps) {
+      _hanyaGps = _menolak = true;
+      return (await _baca(cukup)).posisi;
     }
-    _hanyaGps = true;
-    return (await _baca(cukup)).posisi;
+    // Waktunya habis tanpa satu bacaan pun, bisa jadi karena tawaran Google masih terbuka dan belum dijawab. Percobaan
+    // berikutnya memakai cara yang satunya, supaya menjawabnya tidak langsung memunculkan tawaran yang sama.
+    if (!_menolak) _hanyaGps = !_hanyaGps;
+    return null;
   }
 
   Future<({Posisi? posisi, bool ditolak})> _baca(

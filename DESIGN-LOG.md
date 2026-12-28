@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Baris besar untuk guru, dan halaman tanpa layar kosong
+- Perubahan: daftar murid dan guru memakai baris besar dengan huruf awal nama; NIS di bawah nama murid; detail absensi guru ditambah WhatsApp, Telepon, jumlah bulan itu, dan lima hari terakhir; Akun staf ditambah jumlah absensi bulan ini; swafoto absen dibesarkan; keadaan kosong mengisi halaman dengan ikon dan langkah berikutnya
+- Alasan: Key menilai halaman absensi, kelas, dan guru terlihat kosong, dan daftar murid jadi terlalu kecil sesudah panggilannya dibuang. Sebagian guru sudah sepuh
+- Tidak dipakai: gambar hiasan untuk mengisi layar; nama 20, karena sama dengan judul bagian
+- Dampak: tab Kelas, tab Guru, Akun staf, alur absen, dan keadaan kosong di Kabar
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Perapian UI/UX seluruh app
 - Perubahan: Riwayat Absensi pindah dari Beranda staf ke Akun; di Beranda Kepala Sekolah jumlah guru yang belum absen jadi judul baris pertama, "Perlu tindakan Anda" jadi "Belum selesai", angkanya rata kanan, dan jumlah murid sampai wali pindah ke paling bawah; status absensi kelas di Beranda guru jadi lencana; kartu absen punya judul; pil bagian selebar tulisannya; tombol yang berulang per baris jadi hijau muda; galat isian hilang begitu dibetulkan
 - Alasan: dinilai sebagai satu app lewat screenshot. Yang dicari tiap pagi kalah tempat dari yang jarang dibuka, dan judul "Perlu tindakan Anda" menjanjikan tindakan yang tidak ada di app

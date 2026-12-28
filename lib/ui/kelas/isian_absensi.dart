@@ -115,7 +115,11 @@ class _IsianAbsensiState extends ConsumerState<IsianAbsensi> {
 
   List<Widget> _isi(LembarAbsensi lembar, AbsensiKelas absensi) {
     final alasan = absensi.alasan;
-    if (absensi.murid.isEmpty) return const [KotakKosong(kelasTanpaMurid)];
+    if (absensi.murid.isEmpty) {
+      return const [
+        KotakKosong.sehalaman(kelasTanpaMurid, ikon: Icons.groups_outlined),
+      ];
+    }
     return [
       if (alasan == null) _Status(absensi) else KotakKosong(alasan),
       const SizedBox(height: 16),
@@ -292,11 +296,11 @@ class _BarisMuridState extends State<_BarisMurid> {
     final teks = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(nama, style: huruf.labelLarge),
+        Text(nama, style: huruf.titleMedium),
         if (keterangan.isNotEmpty)
           Text(
             keterangan,
-            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           ),
       ],
     );
@@ -306,11 +310,11 @@ class _BarisMuridState extends State<_BarisMurid> {
             tersimpan?.status != StatusAbsensiMurid.hadir
         ? Text(
             isian.status.label,
-            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
           )
         : LencanaStatus.absensiMurid(isian.status);
     final kepala = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 52),
+      constraints: const BoxConstraints(minHeight: 68),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
         child: Row(

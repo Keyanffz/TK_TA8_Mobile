@@ -27,6 +27,41 @@ void main() {
     (_) => balasanJson({...sukses(null), 'message': 'Kalimat backend.'}),
   );
 
+  test('riwayat satu orang dikelompokkan per hari', () async {
+    final hasil = await repo(
+      backend({
+        '/absensi': [
+          absensiContoh(id: 2, jenis: 'pulang', jam: '11:20'),
+          absensiContoh(),
+          absensiContoh(id: 3, tanggal: '2026-12-26', status: 'terlambat'),
+        ],
+      }),
+    ).riwayat(7, DateTime(2026, 12));
+    expect(kiriman().queryParameters, {'user_id': 7, 'bulan': '2026-12'});
+    expect(hasil.map((h) => h.jam), [
+      'Masuk 06.58, pulang 11.20',
+      'Masuk 06.58',
+    ]);
+  });
+
+  test('nomor HP guru, tanpa yang kosong', () async {
+    final hasil = await repo(
+      backend({
+        '/guru': [
+          {
+            'id': 1,
+            'user': {'id': 7, 'no_hp': '081200000007'},
+          },
+          {
+            'id': 2,
+            'user': {'id': 8, 'no_hp': null},
+          },
+        ],
+      }),
+    ).nomorHp();
+    expect(hasil, {7: '081200000007'});
+  });
+
   test('absensi satu tanggal, dengan lampiran dan pengoreksinya', () async {
     final hasil = await repo(
       backend({

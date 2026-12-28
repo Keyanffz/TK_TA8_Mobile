@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/beranda_guru.dart';
+import '../../domain/models/kelas.dart';
 import '../../routing/rute.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/baris.dart';
@@ -51,8 +52,9 @@ class _KelasScreenState extends ConsumerState<KelasScreen> {
           nilai: beranda,
           muatUlang: () => ref.refresh(berandaGuruProvider.future),
           lainnya: (_) => const [
-            KotakKosong(
+            KotakKosong.sehalaman(
               'Anda belum mengampu kelas di tahun ajaran ini. Kepala Sekolah yang menentukan wali kelas dan guru pendamping.',
+              ikon: Icons.groups_outlined,
             ),
           ],
         ),
@@ -83,6 +85,10 @@ class _KelasScreenState extends ConsumerState<KelasScreen> {
           key: ValueKey(kelas.id),
           baris: (rekap) => rekap.hariTercatat == 0 ? const [] : rekap.murid,
           keterangan: (rekap) => '${rekap.hariTercatat} hari tercatat',
+          tombolKosong: FilledButton(
+            onPressed: () => context.go(Rute.kelasDiampu(kelas.id)),
+            child: const Text('Catat Absensi Hari Ini'),
+          ),
         ),
       },
       terbuka: _bagian.index,
@@ -112,27 +118,29 @@ class _DaftarMurid extends ConsumerWidget {
 
   final int idKelas;
 
+  /// NIS sering ditanyakan wali, karena itu nama akunnya. Panggilan yang sudah ada di namanya tidak ditulis dua kali.
+  static String _keterangan(MuridKelas m) => [
+    if (!m.nama.toLowerCase().split(' ').contains(m.panggilan.toLowerCase()))
+      m.panggilan,
+    if (m.nis case final nis?) 'NIS $nis' else 'Belum ada NIS',
+  ].join(', ');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) => IsiDariBackend(
     nilai: ref.watch(muridKelasProvider(idKelas)),
     muatUlang: () => ref.refresh(muridKelasProvider(idKelas).future),
     lainnya: (murid) => [
       if (murid.isEmpty)
-        const KotakKosong(kelasTanpaMurid)
+        const KotakKosong.sehalaman(
+          kelasTanpaMurid,
+          ikon: Icons.groups_outlined,
+        )
       else
         Grup.menyatu([
           for (final m in murid)
-            BarisTautan(
+            BarisTautan.orang(
               judul: m.nama,
-              // Panggilan yang sudah ada di namanya tidak ditulis dua kali.
-              keterangan:
-                  m.nama
-                      .toLowerCase()
-                      .split(' ')
-                      .contains(m.panggilan.toLowerCase())
-                  ? null
-                  : m.panggilan,
-              tindakan: false,
+              keterangan: _keterangan(m),
               saatDiketuk: () => context.go(Rute.muridKelas(m.id)),
             ),
         ]),

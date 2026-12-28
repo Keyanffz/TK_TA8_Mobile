@@ -483,15 +483,22 @@ void main() {
       );
     });
 
-    testWidgets('panggilan hanya ditulis kalau belum ada di namanya', (
+    testWidgets('NIS, dan panggilan hanya kalau belum ada di namanya', (
       tester,
     ) async {
       await buka(tester);
-      data['/kelas/1'] = kelasContoh()..['murid'][1]['nama_panggilan'] = 'Neng';
+      final kelas = kelasContoh();
+      (kelas['murid'] as List).cast<Map<String, dynamic>>()
+        ..[0]['nis'] = 'TA20260001'
+        ..[1]['nis'] = 'TA20260002'
+        ..[1]['nama_panggilan'] = 'Neng'
+        ..[2]['nis'] = null;
+      data['/kelas/1'] = kelas;
       await ketuk(tester, 'Murid');
       expect(find.text('Asman Contoh'), findsOneWidget);
-      expect(find.text('Asman'), findsNothing);
-      expect(find.text('Neng'), findsOneWidget);
+      expect(find.text('NIS TA20260001'), findsOneWidget);
+      expect(find.text('Neng, NIS TA20260002'), findsOneWidget);
+      expect(find.text('Belum ada NIS'), findsOneWidget);
     });
 
     testWidgets('tanpa nomor HP wali', (tester) async {
@@ -544,7 +551,7 @@ void main() {
       await ketuk(tester, 'Rekap');
       expect(find.textContaining('Belum ada absensi'), findsOneWidget);
       data['/kelas/1/absensi-murid/rekap'] = rekapMuridContoh(hari: 1);
-      await ketuk(tester, 'Absensi');
+      await ketuk(tester, 'Catat Absensi Hari Ini');
       await ketuk(tester, 'Simpan Absensi');
       await ketuk(tester, 'Rekap');
       expect(find.text('1 hari tercatat'), findsOneWidget);

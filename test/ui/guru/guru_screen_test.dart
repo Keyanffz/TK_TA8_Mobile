@@ -110,6 +110,21 @@ void main() {
       '/dashboard': berandaKepalaSekolahContoh(),
       '/absensi/hari-ini': absensiHariIniContoh(),
       '/notifikasi/belum-dibaca': {'jumlah': 0},
+      '/absensi': [
+        absensiContoh(
+          id: 90,
+          tanggal: tanggalApi(kemarin),
+          status: 'terlambat',
+          jam: '07:31',
+        ),
+      ],
+      '/guru': [
+        for (final id in [2, 3])
+          {
+            'id': id,
+            'user': {'id': id, 'no_hp': '08120000000$id'},
+          },
+      ],
       '/absensi/rekap': [
         rekapGuruContoh(2, 'Ani Contoh', hadir: 18, terlambat: 2),
         rekapGuruContoh(3, 'Budi Contoh', hadir: 17, tanpaPulang: 1),
@@ -127,6 +142,10 @@ void main() {
 
   Iterable<RequestOptions> kiriman() =>
       layar.adaptor.permintaan.where((p) => p.method != 'GET');
+
+  /// Status di kartu utama detailnya, bukan di jumlah bulanan dan hari lainnya.
+  Finder status(String teks) =>
+      find.descendant(of: find.byType(KartuUtama), matching: find.text(teks));
 
   Finder namaDiDaftar() => find.descendant(
     of: find.byType(InkWell),
@@ -283,7 +302,7 @@ void main() {
           ),
         ),
       ]);
-      await buka(tester);
+      await buka(tester, ukuran: const Size(360, 2000));
       expect(layar.jumlah('/absensi/41/foto'), 0);
       await ketuk(tester, 'Ani Contoh');
       expect(layar.jumlah('/absensi/41/foto'), 1);
@@ -315,6 +334,35 @@ void main() {
       putus = false;
       await ketuk(tester, 'Coba Lagi');
       expect(find.textContaining('Tidak bisa terhubung'), findsNothing);
+    });
+
+    testWidgets('yang belum absen bisa langsung dihubungi', (tester) async {
+      await buka(tester);
+      await ketuk(tester, 'Budi Contoh');
+      await ketuk(tester, 'WhatsApp');
+      await ketuk(tester, 'Telepon');
+      expect(layar.tautan.dibuka.map((u) => '$u'), [
+        'https://wa.me/6281200000003',
+        'tel:081200000003',
+      ]);
+    });
+
+    testWidgets('guru tanpa nomor HP tidak punya tombolnya', (tester) async {
+      await buka(tester);
+      await ketuk(tester, 'Citra Contoh');
+      expect(find.text('WhatsApp'), findsNothing);
+      expect(find.text('Telepon'), findsNothing);
+    });
+
+    testWidgets('kebiasaannya bulan itu, dan hari lain bisa dibuka', (
+      tester,
+    ) async {
+      await buka(tester);
+      await ketuk(tester, 'Budi Contoh');
+      expect(find.text('Absensi ${formatBulan(hariIni)}'), findsOneWidget);
+      expect(layar.terakhir('/absensi').queryParameters['user_id'], 3);
+      await ketuk(tester, formatHariTanggal(kemarin));
+      expect(find.text('06.58'), findsOneWidget);
     });
 
     testWidgets('catatan koreksi, susulan, dan lampiran', (tester) async {
@@ -407,7 +455,7 @@ void main() {
       ]);
       await buka(tester);
       await ketuk(tester, 'Budi Contoh');
-      expect(find.text('Tidak Hadir'), findsOneWidget);
+      expect(status('Tidak Hadir'), findsOneWidget);
       expect(find.text('Absen masuk'), findsNothing);
       expect(find.text('Koreksi Status'), findsOneWidget);
       expect(find.text('Beri Akses Susulan'), findsOneWidget);
@@ -471,7 +519,7 @@ void main() {
       });
       expect(find.text(pesanSukses), findsOneWidget);
       expect(find.text('Detail Absensi'), findsOneWidget);
-      expect(find.text('Izin'), findsOneWidget);
+      expect(status('Izin'), findsOneWidget);
       expect(find.text('Absen pulang'), findsNothing);
     });
 
@@ -530,7 +578,7 @@ void main() {
       tester,
     ) async {
       const pesan = 'Status absensi ini sudah Hadir.';
-      await buka(tester);
+      await buka(tester, ukuran: const Size(360, 2000));
       await ketuk(tester, 'Citra Contoh');
       await ketuk(tester, 'Koreksi Status');
       await ketuk(tester, 'Hadir');
@@ -545,8 +593,8 @@ void main() {
       expect(find.text('Hadir'), findsOneWidget);
       await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
-      expect(find.text('Hadir'), findsOneWidget);
-      expect(find.text('Terlambat'), findsNothing);
+      expect(status('Hadir'), findsOneWidget);
+      expect(status('Terlambat'), findsNothing);
     });
 
     testWidgets('foto surat ikut dikirim, lalu dibuang dari HP', (

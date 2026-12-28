@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'kartu.dart';
 import 'tema/warna.dart';
 import 'titik_penanda.dart';
 
@@ -14,8 +15,22 @@ class BarisTautan extends StatelessWidget {
     this.penanda,
     this.tindakan,
     super.key,
-  });
+  }) : _orang = false;
 
+  /// Nama orang di daftar murid dan guru: barisnya tinggi dan hurufnya besar, supaya terbaca guru yang sudah sepuh.
+  /// Statusnya di bawah nama, jadi nama panjang tetap utuh.
+  const BarisTautan.orang({
+    required this.judul,
+    required this.saatDiketuk,
+    this.keterangan,
+    this.lencana,
+    super.key,
+  }) : _orang = true,
+       kiri = null,
+       penanda = null,
+       tindakan = false;
+
+  final bool _orang;
   final String judul;
   final String? keterangan;
 
@@ -36,30 +51,42 @@ class BarisTautan extends StatelessWidget {
     final huruf = Theme.of(context).textTheme;
     final keterangan = this.keterangan;
     final lencana = this.lencana;
-    final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final kiri = _orang ? Bulatan.inisial(judul) : this.kiri;
+    final lencanaDiBawah =
+        _orang || MediaQuery.textScalerOf(context).scale(10) > 13;
     return Semantics(
       container: true,
       button: true,
       child: InkWell(
         onTap: saatDiketuk,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: _orang ? 18 : 16,
+          ),
           child: Row(
             children: [
-              if (kiri != null) ...[kiri!, const SizedBox(width: 12)],
+              if (kiri != null) ...[kiri, const SizedBox(width: 12)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       judul,
-                      style: huruf.labelLarge?.copyWith(
-                        color:
-                            tindakan ?? (keterangan == null && lencana == null)
-                            ? Warna.hijauTua
-                            : Warna.teks,
-                      ),
+                      style: (_orang ? huruf.titleMedium : huruf.labelLarge)
+                          ?.copyWith(
+                            color:
+                                tindakan ??
+                                    (keterangan == null && lencana == null)
+                                ? Warna.hijauTua
+                                : Warna.teks,
+                          ),
                     ),
+                    if (lencana != null && _orang) ...[
+                      const SizedBox(height: 6),
+                      lencana,
+                      if (keterangan != null) const SizedBox(height: 4),
+                    ],
                     if (keterangan != null)
                       Text(
                         keterangan,
@@ -67,18 +94,17 @@ class BarisTautan extends StatelessWidget {
                         overflow: lencana == null
                             ? null
                             : TextOverflow.ellipsis,
-                        style: huruf.bodyMedium?.copyWith(
-                          color: Warna.teksRedup,
-                        ),
+                        style: (_orang ? huruf.bodyLarge : huruf.bodyMedium)
+                            ?.copyWith(color: Warna.teksRedup),
                       ),
-                    if (lencana != null && hurufBesar) ...[
+                    if (lencana != null && lencanaDiBawah && !_orang) ...[
                       const SizedBox(height: 4),
                       lencana,
                     ],
                   ],
                 ),
               ),
-              if (lencana != null && !hurufBesar) ...[
+              if (lencana != null && !lencanaDiBawah) ...[
                 const SizedBox(width: 12),
                 lencana,
                 const SizedBox(width: 4),

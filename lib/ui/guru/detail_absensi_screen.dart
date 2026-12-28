@@ -8,6 +8,7 @@ import '../../domain/models/absensi.dart';
 import '../../domain/models/absensi_guru.dart';
 import '../../routing/rute.dart';
 import '../../utils/format.dart';
+import '../absensi/ringkasan_bulan.dart';
 import '../core/baris.dart';
 import '../core/buka_pdf.dart';
 import '../core/halaman.dart';
@@ -15,6 +16,7 @@ import '../core/kartu.dart';
 import '../core/lencana_status.dart';
 import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
+import '../core/tombol_hubungi.dart';
 import '../sesi/sesi_view_model.dart';
 import 'foto_absensi.dart';
 import 'guru_view_model.dart';
@@ -32,6 +34,8 @@ class DetailAbsensiScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = absensiHarianProvider(tanggal);
     final diriSendiri = ref.watch(idStafProvider) == id;
+    // Kalau gagal dimuat, tombolnya saja yang tidak ada.
+    final nomor = diriSendiri ? null : ref.watch(nomorGuruProvider).value?[id];
     return Halaman(
       judul: 'Detail Absensi',
       bisaKembali: true,
@@ -44,7 +48,7 @@ class DetailAbsensiScreen extends ConsumerWidget {
           final HariAbsensi(:masuk, :pulang) = peserta.hari;
           final tindakan = harian.tindakan(peserta, diriSendiri: diriSendiri);
           return [
-            _Kepala(peserta),
+            _Kepala(peserta, noHp: nomor),
             for (final a in peserta.aksesAktif) ...[
               const SizedBox(height: 12),
               _AksesAktif(a, peserta.nama, key: ValueKey(a.id)),
@@ -64,6 +68,8 @@ class DetailAbsensiScreen extends ConsumerWidget {
                   ),
               ]),
             ],
+            const SizedBox(height: 24),
+            _Bulanan(id, tanggal),
           ];
         },
       ),
@@ -72,9 +78,10 @@ class DetailAbsensiScreen extends ConsumerWidget {
 }
 
 class _Kepala extends StatelessWidget {
-  const _Kepala(this.peserta);
+  const _Kepala(this.peserta, {required this.noHp});
 
   final PesertaAbsensi peserta;
+  final String? noHp;
 
   @override
   Widget build(BuildContext context) => KartuUtama(
@@ -91,9 +98,57 @@ class _Kepala extends StatelessWidget {
           container: true,
           child: LencanaStatus.absensi(peserta.status),
         ),
+        if (noHp case final noHp?) ...[
+          const SizedBox(height: 16),
+          TombolHubungi(peserta.nama, noHp),
+        ],
       ],
     ),
   );
+}
+
+/// Kebiasaannya bulan itu, supaya Kepala Sekolah tidak menilai dari satu hari saja.
+class _Bulanan extends ConsumerWidget {
+  const _Bulanan(this.id, this.tanggal);
+
+  final int id;
+  final DateTime tanggal;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bulan = DateTime(tanggal.year, tanggal.month);
+    final provider = riwayatSeorangProvider((id: id, bulan: bulan));
+    final riwayat = ref.watch(provider);
+    final lainnya = [
+      for (final h in riwayat.value ?? const <HariAbsensi>[])
+        if (h.tanggal != tanggal) h,
+    ].take(5);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        RingkasanBulan(
+          bulan,
+          riwayat: riwayat,
+          muatUlang: () => ref.invalidate(provider),
+        ),
+        if (lainnya.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text('Hari lainnya', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Grup.menyatu([
+            for (final h in lainnya)
+              BarisTautan(
+                judul: formatHariTanggal(h.tanggal),
+                keterangan: h.jam ?? h.masuk?.keterangan,
+                lencana: LencanaStatus.absensi(h.masuk?.status),
+                saatDiketuk: () =>
+                    context.go(Rute.absensiSeorang(id, h.tanggal)),
+              ),
+          ]),
+        ],
+      ],
+    );
+  }
 }
 
 class _AksesAktif extends ConsumerWidget {

@@ -16,7 +16,7 @@ String ringkasStatus(Map<StatusAbsensiMurid, int> jumlah) => [
 ].join(', ');
 
 /// Murid yang sekarang belajar di satu kelas.
-typedef MuridKelas = ({int id, String nama, String panggilan});
+typedef MuridKelas = ({int id, String nama, String panggilan, String? nis});
 
 /// Murid di balasan `GET /kelas/{id}`, tanpa yang sudah pindah, lulus, atau keluar dari kelas itu.
 List<MuridKelas> muridAktifDariJson(Map<String, dynamic> kelas) => [
@@ -27,6 +27,7 @@ List<MuridKelas> muridAktifDariJson(Map<String, dynamic> kelas) => [
         id: m['id'] as int,
         nama: m['nama_lengkap'] as String,
         panggilan: m['nama_panggilan'] as String,
+        nis: m['nis'] as String?,
       ),
 ];
 

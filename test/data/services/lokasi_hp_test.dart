@@ -153,6 +153,20 @@ void main() {
     expect((await hp.cari(cukup: (_) => true))?.akurasi, 5);
   });
 
+  test(
+    'tawaran Google yang lama tidak dijawab tidak langsung diulang',
+    () async {
+      gps
+        ..bacaan = StreamController<Position>.broadcast().stream
+        ..bacaanGps = StreamController<Position>.broadcast().stream;
+      expect(await hp.cari(cukup: (_) => true), isNull);
+      expect(await hp.cari(cukup: (_) => true), isNull);
+      // GPS saja juga tidak terbaca, misalnya di dalam gedung, jadi bantuan Google dicoba lagi.
+      expect(await hp.cari(cukup: (_) => true), isNull);
+      expect(gps.hanyaGps, [false, true, false]);
+    },
+  );
+
   test('pengaturan yang dibuka sesuai halangannya', () async {
     await hp.bukaPengaturan(HalanganLokasi.mati);
     await hp.bukaPengaturan(HalanganLokasi.perkiraan);

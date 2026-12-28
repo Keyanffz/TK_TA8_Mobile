@@ -65,7 +65,8 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(muridKelasProvider)
           ..invalidate(rekapKelasProvider)
           ..invalidate(absensiHarianProvider)
-          ..invalidate(rekapGuruProvider);
+          ..invalidate(rekapGuruProvider)
+          ..invalidate(riwayatSeorangProvider);
         ref.read(pushProvider.notifier).periksaLagi();
         _lanjutkanFoto();
       },
