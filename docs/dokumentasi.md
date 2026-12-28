@@ -2,6 +2,28 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Fase 8b, tab Guru untuk Kepala Sekolah
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/domain/models/absensi_guru.dart` | baru | absensi semua guru di satu tanggal, urutannya, tindakan yang tersedia, rekap |
+| `lib/data/repositories/absensi_guru_repository.dart` | baru | absensi harian, rekap, swafoto, koreksi, catat yang lupa, akses susulan |
+| `lib/ui/guru/` | baru | tab Guru, detail absensi dengan foto, satu form untuk empat tindakan, ViewModel |
+| `lib/ui/menu/menu_utama.dart`, `lib/routing/` | ubah | tab kedua Kepala Sekolah, `/guru` khusus Kepala Sekolah, tanggalnya di alamat halaman |
+| `lib/ui/staf/beranda_kepala_sekolah_screen.dart`, `beranda_staf.dart` | ubah | baris "Absensi guru hari ini" yang membuka tab Guru |
+| `lib/ui/core/pil_bagian.dart`, `lib/ui/kabar/kabar_screen.dart` | ubah | `HalamanBagian`; "Lihat Semua" sekarang selalu memindahkan pil, juga untuk bagian yang sama |
+| `lib/ui/core/rekap_bulanan.dart` | baru | menggantikan `lib/ui/kelas/rekap_absensi.dart`, dipakai rekap murid dan guru |
+| `lib/ui/core/foto_penuh.dart`, `pratinjau_foto.dart` | baru | dipisah dari foto kegiatan dan halaman absen supaya dipakai bersama |
+| `lib/ui/core/baris.dart`, `lencana_status.dart` | ubah | `BarisTautan` bisa berlencana, lencana "Belum Absen" |
+| `lib/domain/models/absensi.dart`, `pengguna.dart` | ubah | id, jarak, foto, lampiran, dan waktu koreksi; id akun staf |
+| `lib/data/services/klien_api.dart`, `pembuka_berkas.dart`, `gudang_foto.dart` | ubah | `perintah` untuk perubahan yang hasilnya hanya kalimat, `kirimFoto` dengan nama bidang, `hapus` satu berkas |
+| `lib/ui/absensi/absen_view_model.dart`, `riwayat_absensi_screen.dart`, `absen_screen.dart`, `lib/data/repositories/kelas_repository.dart`, `lib/ui/kelas/kelas_screen.dart`, `lib/ui/kabar/lihat_foto.dart`, `lib/utils/format.dart` | ubah | foto lampiran yang tertinggal tidak membuka alur absen; memakai bagian yang dipisah |
+| `test/domain/absensi_guru_test.dart`, `test/data/absensi_guru_repository_test.dart`, `test/ui/guru/` | baru | model, repository, ViewModel, dan tiap halaman |
+| `test/ui/kabar_test.dart`, `staf_test.dart`, `test/routing/rute_test.dart`, `testing/data_contoh.dart`, `pembuka_palsu.dart` | ubah | pil Kabar, navbar Kepala Sekolah, penjaga `/guru`, data contoh |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md`, `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | pola tab Guru |
+
+Tanpa paket dan izin Android baru, dan tanpa perubahan API.
+
 ## 2026-12-28: Fase 8, tab Kelas untuk guru
 
 | File | Jenis | Ringkasan |

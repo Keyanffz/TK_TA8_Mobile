@@ -54,6 +54,11 @@ class PembukaBerkas {
     return File('${folder.path}/$nama');
   }
 
+  Future<void> hapus(String nama) async {
+    final berkas = await tempat(nama);
+    if (berkas.existsSync()) await berkas.delete();
+  }
+
   /// Dipanggil saat keluar, supaya berkas satu keluarga tidak tertinggal untuk pemakai HP berikutnya.
   Future<void> bersihkan() async {
     try {

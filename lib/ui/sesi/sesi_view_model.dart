@@ -46,6 +46,14 @@ final sesiProvider = AsyncNotifierProvider<SesiViewModel, Sesi>(
   SesiViewModel.new,
 );
 
+/// Akun guru atau Kepala Sekolah yang sedang masuk, atau null.
+final idStafProvider = Provider<int?>(
+  (ref) => switch (ref.watch(sesiProvider).value) {
+    StafMasuk(:final staf) => staf.id,
+    _ => null,
+  },
+);
+
 class SesiViewModel extends AsyncNotifier<Sesi> {
   static const _sesiHabis = 'Sesi Anda sudah berakhir. Silakan masuk lagi.';
 

@@ -22,7 +22,7 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - `sesiProvider` (`lib/ui/sesi/`) satu-satunya sumber keadaan masuk: `BelumMasuk`, `WaliMasuk`, atau `StafMasuk` (guru dan Kepala Sekolah). Perannya dari `role` di balasan backend (`Akun.fromJson`). Saat app dibuka, token dibaca dari `Penyimpanan` lalu diperiksa ke `GET /auth/me`.
 - `arahkan()` di `lib/routing/rute.dart` menentukan halaman yang boleh dibuka, dengan urutan wajib dari backend: masuk, ganti password awal, lengkapi profil, beranda. Halaman tidak berpindah sendiri; cukup ubah sesi.
 - Halaman masuknya satu. `AuthRepository.masuk` mengirim isian yang berisi @ ke `/auth/staff/login`, selain itu ke `/auth/wali/login`. Tombol Google meminta ID token lewat `AkunGoogle`, lalu backend memeriksanya di `/auth/staff/google`.
-- `arahkan()` juga menahan guru dan Kepala Sekolah dari halaman yang hanya untuk wali, dan sebaliknya (`/absen/`). `/kelas` hanya untuk guru.
+- `arahkan()` juga menahan guru dan Kepala Sekolah dari halaman yang hanya untuk wali, dan sebaliknya (`/absen/`). `/kelas` hanya untuk guru, `/guru` hanya untuk Kepala Sekolah.
 - Pergantian sesi langsung memindahkan halaman, jadi `masuk`, `gantiPassword`, dan `simpanProfil` menerima `saatDiterima`: ditunggu sesudah backend menerima dan sebelum sesinya berganti. Isinya `FormViewModel.tandaiBerhasil`, supaya centang di tombol sempat terlihat.
 - 401 dan `ACCOUNT_INACTIVE` dari endpoint mana pun mengeluarkan wali lewat `KlienApi.penolakanSesi`. Galat jaringan tidak pernah menghapus token.
 - Keluar selalu menghapus token di HP, walau server tidak terjangkau. Dalam keadaan itu token di server mati sendiri 30 hari sejak login.
@@ -30,7 +30,7 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 
 ## Halaman per peran
 
-- Semua peran memakai router yang sama. `urusan` di `MenuUtama` memilih cabang untuk tab kedua menurut peran; tab Guru nanti cukup cabang baru di router dan satu baris di sana. `BerandaScreen` dan `AkunScreen` menyerahkan ke versi stafnya di `lib/ui/staf/`.
+- Semua peran memakai router yang sama. `urusan` di `MenuUtama` memilih cabang untuk tab kedua menurut peran. `BerandaScreen` dan `AkunScreen` menyerahkan ke versi stafnya di `lib/ui/staf/`.
 - Kabar, notifikasi, dan versi aplikasi dipakai semua peran. Backend yang membatasi isinya per akun.
 - Staf menerima pengumumannya sendiri yang masih draf, jadi `Pengumuman.terbit` bisa null.
 - Push belum untuk staf: `PushViewModel` tidak mendaftarkan HP-nya, karena `PUT /wali/perangkat` menolak mereka.
@@ -54,6 +54,20 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - Penolakan `BUSINESS_RULE` saat menyimpan memuat ulang daftarnya, supaya simpan berikutnya memakai murid yang terbaru.
 - Data murid untuk guru memakai `GET /murid/{id}` dan model yang sama dengan Data Anak milik wali. Kontaknya digabung dari akun wali dan formulir orang tua; nomor yang sama disebut sekali.
 - `nomorWhatsApp` hanya meloloskan angka nomor HP Indonesia, dan `tel:` hanya angka dan `+`.
+
+## Absensi semua guru
+
+- `absensiHarianProvider` berisi semua peserta di satu tanggal dan dipakai Beranda, tab Guru, detail, dan formnya. Yang untuk hari ini memuat ulang dirinya tiap menit selama terlihat.
+- `AbsensiHarian.tindakan()` menentukan tombol di detail. Diterima atau ditolak tetap keputusan backend; penolakan `BUSINESS_RULE` memuat ulang datanya.
+- Tanggal daftar ada di alamat (`/guru?tanggal=`), dan tanpa tanggal berarti hari ini. Alamat detail dan form selalu menyebut tanggalnya, supaya koreksi yang terbuka sampai lewat tengah malam tidak pindah hari.
+- Form memegang pilihan statusnya sejak dibuka. Yang ikut data terbaru hanya status sekarang dan peringatan absen pulang yang akan terhapus.
+- Swafoto dan lampiran gambar hanya ada di memori, tidak lewat `GudangFoto`. Lampiran PDF harus ditulis ke folder sementara supaya bisa dibuka aplikasi lain, dan dihapus begitu halaman detailnya ditutup.
+- Lampiran koreksi diambil dari galeri lewat `KameraHp` dengan penanda `untukLampiran`. Kalau Android mematikan app saat itu, fotonya dibuang dan alur absen tidak ikut terbuka.
+- `idStafProvider` membedakan baris Kepala Sekolah sendiri: tidak ikut hitungan guru dan tidak bisa diberi akses susulan.
+
+## Bagian di dalam tab
+
+`HalamanBagian` mencatat pil yang terbuka di alamat halaman (`/kabar?bagian=`, `/guru?bagian=rekap`). Tanpa itu, tautan ke bagian yang sama dianggap tidak berubah dan pilnya diam. Tab Kelas belum memakainya, jadi pilnya tetap di tempat terakhir saat dibuka dari Beranda.
 
 ## Menu dan data per anak
 

@@ -55,9 +55,10 @@ class LencanaStatus extends StatelessWidget {
     : label = status.label,
       _nada = _Nada.pembayaran(status);
 
-  LencanaStatus.absensi(StatusAbsensi status, {super.key})
-    : label = status.label,
-      _nada = _Nada.absensi(status);
+  /// Null berarti belum absen masuk.
+  LencanaStatus.absensi(StatusAbsensi? status, {super.key})
+    : label = status?.label ?? 'Belum Absen',
+      _nada = status == null ? _Nada.menunggu : _Nada.absensi(status);
 
   LencanaStatus.absensiMurid(StatusAbsensiMurid status, {super.key})
     : label = status.label,

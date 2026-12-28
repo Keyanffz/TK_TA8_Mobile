@@ -17,67 +17,34 @@ import 'kabar_view_model.dart';
 import 'kartu_kegiatan.dart';
 
 enum BagianKabar {
-  kegiatan('Kegiatan'),
-  pengumuman('Pengumuman'),
-  agenda('Agenda');
+  kegiatan('Kegiatan', Rute.semuaKegiatan),
+  pengumuman('Pengumuman', Rute.semuaPengumuman),
+  agenda('Agenda', Rute.semuaAgenda);
 
-  const BagianKabar(this.label);
+  const BagianKabar(this.label, this.rute);
 
   final String label;
+  final String rute;
 }
 
-class KabarScreen extends StatefulWidget {
+class KabarScreen extends StatelessWidget {
   const KabarScreen({required this.bagian, super.key});
 
   /// Bagian yang dibuka lewat tautan. Null kalau halamannya dibuka dari menu.
   final BagianKabar? bagian;
 
   @override
-  State<KabarScreen> createState() => _KabarScreenState();
-}
-
-class _KabarScreenState extends State<KabarScreen>
-    with SingleTickerProviderStateMixin {
-  late final _pengendali = TabController(
-    length: BagianKabar.values.length,
-    initialIndex: widget.bagian?.index ?? 0,
-    animationDuration: lamaGeserBagian,
-    vsync: this,
+  Widget build(BuildContext context) => HalamanBagian(
+    judul: 'Kabar',
+    aksi: const Lonceng(),
+    bagian: {
+      BagianKabar.kegiatan.label: const _Kegiatan(),
+      BagianKabar.pengumuman.label: const _Pengumuman(),
+      BagianKabar.agenda.label: const _Agenda(),
+    },
+    terbuka: bagian?.index,
+    saatPindah: (i) => context.go(BagianKabar.values[i].rute),
   );
-
-  @override
-  void didUpdateWidget(KabarScreen lama) {
-    super.didUpdateWidget(lama);
-    final bagian = widget.bagian;
-    if (bagian != null && bagian != lama.bagian) {
-      _pengendali.index = bagian.index;
-    }
-  }
-
-  @override
-  void dispose() {
-    _pengendali.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Halaman(
-      judul: 'Kabar',
-      aksi: const Lonceng(),
-      bawah: PilBagian(_pengendali, [
-        for (final b in BagianKabar.values) b.label,
-      ]),
-      isi: TabBarView(
-        controller: _pengendali,
-        children: const [
-          BagianTetap(child: _Kegiatan()),
-          BagianTetap(child: _Pengumuman()),
-          BagianTetap(child: _Agenda()),
-        ],
-      ),
-    );
-  }
 }
 
 class _Kegiatan extends ConsumerWidget {

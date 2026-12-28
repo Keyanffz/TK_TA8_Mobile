@@ -9,11 +9,11 @@ import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/pil_bagian.dart';
+import '../core/rekap_bulanan.dart';
 import '../core/tema/warna.dart';
 import '../core/tombol_pilih.dart';
 import 'isian_absensi.dart';
 import 'kelas_view_model.dart';
-import 'rekap_absensi.dart';
 import 'tinggalkan_isian.dart';
 
 /// Kelas yang diampu guru: absensi hari ini, muridnya, dan rekap bulanan.
@@ -97,7 +97,12 @@ class _KelasScreenState extends ConsumerState<KelasScreen>
           ),
           BagianTetap(
             key: ValueKey(('rekap', kelas.id)),
-            child: RekapAbsensi(kelas.id),
+            child: RekapBulanan(
+              (bulan) => rekapKelasProvider((kelas: kelas.id, bulan: bulan)),
+              baris: (rekap) =>
+                  rekap.hariTercatat == 0 ? const [] : rekap.murid,
+              keterangan: (rekap) => '${rekap.hariTercatat} hari tercatat',
+            ),
           ),
         ],
       ),

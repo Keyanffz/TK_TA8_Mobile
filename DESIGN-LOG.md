@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Tab Guru untuk Kepala Sekolah
+- Perubahan: tab kedua Kepala Sekolah berisi absensi semua guru per tanggal dan rekapnya; yang belum absen paling atas; tindakan ada di detail satu orang; satu form dipakai untuk koreksi, catat yang lupa, dan akses susulan; satu baris di Beranda menyebut berapa guru belum absen
+- Alasan: di pagi hari yang dicari hanya siapa yang belum datang, jadi kalimat itu paling besar. Di web fotonya dan semua tombolnya tampil di setiap kartu, yang di HP membuat satu layar hanya memuat dua orang
+- Tidak dipakai: ringkasan tujuh kotak angka seperti di web, foto kecil di daftar (berarti mengunduh semua foto tiap pagi), pilihan status yang sudah terisi, dan dialog konfirmasi sesudah form
+- Dampak: navbar dan Beranda Kepala Sekolah. `HalamanBagian`, `RekapBulanan`, `bukaFotoPenuh`, dan `PratinjauFoto` dipisah dari halaman lama tanpa mengubah tampilannya
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Menu tiap peran dan tab Kelas
 - Perubahan: tab kedua berbeda tiap peran; tab Kelas untuk guru dengan pil Absensi, Murid, dan Rekap; daftar absensi dengan pilihan yang terbuka di bawah nama; tombol simpan menetap di bawah daftar; hadir bawaan dibedakan dari hadir yang tercatat
 - Alasan: kebutuhan tiap peran berbeda (permintaan Key). Absensi dibuka paling dulu karena dipakai tiap pagi di depan kelas, dan kelas yang semuanya hadir cukup dua ketukan dari Beranda

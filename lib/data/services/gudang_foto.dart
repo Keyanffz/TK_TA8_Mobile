@@ -37,8 +37,5 @@ class GudangFoto {
     return isi;
   }
 
-  Future<void> buang(Foto foto) async {
-    final berkas = await _berkas.tempat('foto-${foto.kunci}');
-    if (berkas.existsSync()) await berkas.delete();
-  }
+  Future<void> buang(Foto foto) => _berkas.hapus('foto-${foto.kunci}');
 }

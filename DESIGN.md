@@ -42,9 +42,9 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Pembuka dan masuk memakai `denganMerek`: logo, nama sekolah, dan judul satu kelompok di tengah blok hijau. Halaman langkah berjudul rata kiri tepat di atas lembar.
 - Satu halaman masuk untuk semua orang: NIS anak atau email, password, tombol Masuk, lalu tombol Google. Jangan menanyakan peran; akunnya yang menentukan (permintaan Key 2026-12-28). Tombol Google hilang selama keyboard terbuka, supaya Masuk tetap tepat di atasnya.
 - Halaman di dalam menu memakai `Halaman`: judul di blok hijau yang diam, isi bergulir di bawahnya. Semua kartu berada di bawah blok hijau dan tidak menumpang di tepinya (permintaan Key 2026-12-25). Kartu terpenting (`KartuUtama`) paling atas, satu per halaman. Halaman utama tab berjudul 28, halaman turunan berjudul 20 dengan tombol kembali. Beranda memakai sapaan 16 di atas nama 20, karena berbagi baris dengan tombol anak.
-- Menu bawah berbeda tiap peran, paling banyak empat tab. Tab kedua berisi yang diurus peran itu (Tagihan untuk wali, Kelas untuk guru), tiga lainnya tetap di tempatnya. Tab yang halamannya belum ada tidak ditampilkan, jadi Kepala Sekolah masih tiga.
+- Menu bawah berbeda tiap peran, paling banyak empat tab. Tab kedua berisi yang diurus peran itu (Tagihan untuk wali, Kelas untuk guru, Guru untuk Kepala Sekolah), tiga lainnya tetap di tempatnya.
 - Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir. Kalau huruf HP dibesarkan, tombolnya turun ke bawah judul.
-- Bagian yang sejajar (Kegiatan, Pengumuman, Agenda; Absensi, Murid, Rekap) dipilih lewat `PilBagian` di blok hijau, di parameter `bawah`. Yang paling sering dipakai paling kiri.
+- Bagian yang sejajar (Kegiatan, Pengumuman, Agenda; Absensi, Murid, Rekap; Absensi, Rekap) dipilih lewat `PilBagian` di blok hijau, di parameter `bawah`. Yang paling sering dipakai paling kiri.
 - Halaman yang hanya berisi daftar tidak memakai kartu utama.
 - Hal yang jarang dibuka punya baris sendiri di menu Akun dan halamannya sendiri, bukan kotak tambahan di bawah menu (permintaan Key 2026-12-28).
 - Jarak antarkotak 12, antarbagian 24, dari blok hijau ke isi 20. Jangan merapatkan kotak lebih dari 12; rincian dan menu yang barisnya pendek digabung jadi satu kotak bergaris.
@@ -52,6 +52,9 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Beranda guru dan Kepala Sekolah: kartu utamanya absen hari ini, dengan satu tombol sesuai jamnya. Yang jarang dipakai (Izin atau Sakit, Pulang Lebih Awal) jadi `TextButton` di bawahnya.
 - Alur absen satu halaman tanpa nomor langkah. Yang tidak butuh isian langsung membuka kamera, jadi sisanya tinggal Kirim. Tombol Kirim baru ada setelah ada foto.
 - Daftar yang diisi sekaligus (absensi murid): satu baris per murid, pilihannya terbuka di bawah nama yang diketuk, satu saja pada satu waktu. Tombol simpannya menetap di bawah daftar bersama ringkasannya, hanya ada selama ada yang perlu disimpan, dan menepi selama papan ketik terbuka.
+- Daftar yang dipantau (absensi guru): satu kalimat besar tentang yang paling mendesak ("3 guru belum absen"), jumlah status lain di bawahnya, lalu barisnya dengan yang perlu perhatian paling atas. Kalimat yang sama dipakai di baris Beranda yang membukanya.
+- Yang bisa dilakukan untuk satu orang ditaruh di halaman detailnya sebagai baris bergaris, sesudah foto dan rinciannya. Yang tidak bisa dilakukan tidak ditampilkan.
+- Akibat yang tidak bisa dibatalkan disebut di form tepat di atas tombol kirim, hanya saat pilihan itu dipilih. Tanpa dialog tambahan. Dialog hanya untuk tindakan yang tidak punya form, misalnya mencabut akses.
 - Nilai bawaan harus terbaca beda dari yang tersimpan: "Hadir" bawaan berupa teks redup, yang sudah dicatat berlencana hijau.
 - Pemilih bulan dan tanggal menetap di atas daftar. Kalau tempatnya kurang dari 360 dp, ikut bergulir lewat `kepala`.
 - Kalau pesan galat mendorong tombol kirim ke luar layar, halaman ikut bergulir supaya tombolnya tetap terlihat. `TombolKirim` yang mengurusnya, di semua form.
@@ -113,14 +116,19 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `KartuUtama` | `lib/ui/core/kartu.dart` | hal terpenting di halaman, lewat `utama` | kartu kedua di halaman yang sama |
 | `Grup` | `lib/ui/core/kartu.dart` | kotak yang dibaca sendiri-sendiri: tagihan, pembayaran, pengumuman, notifikasi, agenda | rincian dan menu |
 | `Grup.menyatu` | `lib/ui/core/kartu.dart` | satu kotak bergaris: rincian, daftar anak, menu Akun | isi yang panjangnya berbeda-beda |
-| `BarisTautan`, `BarisRincian` | `lib/ui/core/baris.dart` | baris di dalam `Grup`: membuka halaman lain, atau label dan nilainya | di luar `Grup` |
-| `FotoSekolah` | `lib/ui/core/foto_sekolah.dart` | semua foto dari backend; wajib diberi nama untuk pembaca layar | gambar dari `assets/` |
+| `BarisTautan`, `BarisRincian` | `lib/ui/core/baris.dart` | baris di dalam `Grup`: membuka halaman lain (boleh dengan `lencana` status), atau label dan nilainya | di luar `Grup` |
+| `FotoSekolah` | `lib/ui/core/foto_sekolah.dart` | foto kegiatan dan pengumuman, disimpan sementara di HP; wajib diberi nama untuk pembaca layar | gambar dari `assets/`, foto absensi (pakai `FotoAbsensi`) |
 | `TombolBukaPdf` | `lib/ui/core/buka_pdf.dart` | kwitansi dan lampiran | tautan web |
 | `TombolMuatLagi` | `lib/ui/core/daftar_bertahap.dart` | akhir daftar yang dipaginasi | memuat ulang (cukup ditarik) |
 | `KotakCatatan` | `lib/ui/core/kartu.dart` | catatan berikon di dalam `KartuUtama`: cara bayar, lokasi | galat form (pakai `PesanGalat`) |
 | `PilihanRadio` | `lib/ui/core/form/pilihan_radio.dart` | satu pilihan wajib dari beberapa yang pendek | pilihan yang banyak |
 | `PemilihBulan`, `PemilihTanggal` | `lib/ui/core/pemilih_bulan.dart` | daftar per bulan (agenda, riwayat, rekap) atau per tanggal sampai hari ini (absensi murid) | tanggal lahir (pakai `showDatePicker`) |
-| `PilBagian`, `BagianTetap` | `lib/ui/core/pil_bagian.dart` | bagian yang sejajar di satu tab | pilihan di dalam form (pakai `PilihanRadio`) |
+| `HalamanBagian` | `lib/ui/core/pil_bagian.dart` | tab dengan beberapa bagian sejajar; bagian yang terbuka tercatat di alamat halaman | satu bagian saja (pakai `Halaman`) |
+| `PilBagian`, `BagianTetap` | `lib/ui/core/pil_bagian.dart` | pil dan isinya kalau `HalamanBagian` tidak cukup, misalnya tab Kelas yang isinya per kelas | pilihan di dalam form (pakai `PilihanRadio`) |
+| `RekapBulanan` | `lib/ui/core/rekap_bulanan.dart` | jumlah tiap status per orang dalam satu bulan | rincian per tanggal |
+| `FotoAbsensi` | `lib/ui/guru/foto_absensi.dart` | swafoto dan lampiran orang lain, utuh dan hanya di memori | foto kegiatan (pakai `FotoSekolah`) |
+| `bukaFotoPenuh` | `lib/ui/core/foto_penuh.dart` | memperbesar foto selayar penuh | - |
+| `PratinjauFoto` | `lib/ui/core/pratinjau_foto.dart` | foto dari HP sebelum dikirim | foto dari backend |
 | `TombolPilih` | `lib/ui/core/tombol_pilih.dart` | yang sedang ditampilkan di pojok kanan atas: anak, kelas | pilihan di dalam isi halaman |
 | `KepalaNama` | `lib/ui/core/kartu.dart` | orang yang punya halaman ini, di `KartuUtama` | baris daftar |
 | `KotakKosong` | `lib/ui/core/kartu.dart` | satu kalimat pengganti daftar yang kosong atau terkunci | galat memuat (pakai `TampilanGalat`) |

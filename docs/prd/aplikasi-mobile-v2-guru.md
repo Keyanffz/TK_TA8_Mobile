@@ -1,6 +1,6 @@
 # PRD: aplikasi mobile untuk guru dan Kepala Sekolah
 
-Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Fase 6, 7, dan 8 selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), dan absen di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
+Status: disetujui Key 2026-12-28. Revisi Key hari yang sama: satu halaman masuk untuk semua orang, dan Kepala Sekolah ikut bisa masuk. Fase 6, 7, 8, dan 8b selesai dikerjakan hari itu. Yang belum: login dengan akun Google sungguhan (menunggu `docs/google.md`), dan absen di HP sungguhan di sekolah. Menggantikan "Fase 6: v2 guru" di `aplikasi-mobile-v1.md`. Key memutuskan mulai sekarang, sebelum v1 dipakai wali.
 
 ## Masalah dan scope
 
@@ -34,7 +34,7 @@ Di luar scope: mode offline, iPhone.
 - **Beranda guru:** kartu utamanya absen hari ini, dengan satu tombol sesuai jamnya, atau alasan kenapa belum bisa absen. Di bawahnya kelas yang diampu, pengumuman, dan agenda.
 - **Alur absen:** lokasi dicari sambil guru mengambil swafoto, lalu Kirim. Izin dan sakit tidak meminta lokasi. Diterima atau ditolak selalu keputusan backend, dan pesannya ditampilkan apa adanya.
 - **Kelas:** pilih kelas kalau lebih dari satu, daftar murid, tombol telepon dan WhatsApp ke wali, lalu absensi murid. Semua murid bawaannya hadir, guru hanya mengubah yang tidak masuk.
-- **Guru** (tab Kepala Sekolah): absensi semua guru hari ini, lalu koreksi dan akses susulan dari nama gurunya. Dipilih karena dibutuhkan tiap hari dan mendesak di pagi hari.
+- **Guru** (tab Kepala Sekolah): absensi semua guru hari ini, yang belum absen paling atas, lalu koreksi dan akses susulan dari nama gurunya. Dipilih karena dibutuhkan tiap hari dan mendesak di pagi hari. Absen Kepala Sekolah sendiri tampil terpisah di bawah dan tidak ikut dihitung.
 - **Kabar:** isi yang sama dengan app wali, ditambah tombol Tambah Kegiatan.
 
 ## Constraint
@@ -63,6 +63,8 @@ Paket `camera` tidak dipakai: butuh izin kamera dan layar kamera buatan sendiri.
 - Murid yang sudah pindah tetapi pernah dicatat: tetap tampil di tanggal itu, hanya bisa dilihat, dan tidak ikut dikirim.
 - Wali kelas dan guru pendamping mengisi tanggal yang sama: yang terakhir menyimpan yang berlaku, sama dengan web.
 - Swafoto dihapus dari HP setelah terkirim dan saat keluar.
+- Guru absen sendiri selagi Kepala Sekolah mengisi form: backend menolak, pesannya ditampilkan, dan datanya dimuat ulang.
+- Koreksi menjadi izin, sakit, atau tidak hadir: absen pulang yang akan terhapus disebut sebelum dikirim.
 - HP hilang: Kepala Sekolah memakai "Reset tautan Google" di web, yang mencabut semua login guru itu.
 
 ## Fase
@@ -78,8 +80,6 @@ Tiap fase berhenti di akhir dan menunggu konfirmasi Key.
 - [x] Guru tetap masuk setelah app ditutup, dan bisa keluar.
 - [x] Alur wali tidak berubah; semua test lama lolos. Yang berubah hanya halaman masuknya: isian NIS juga menerima email, dan ada tombol Google.
 - [x] Akun Google tak terdaftar dan guru yang mencoba password mendapat pesan yang jelas.
-
-Menu Kepala Sekolah masih tiga tab (Beranda, Kabar, Akun) sampai tab Guru jadi di Fase 8b.
 
 ### Fase 7: absensi guru, lalu rilis 1.1.0
 
@@ -104,7 +104,9 @@ Urutan sesudah ini (keputusan Key 2026-12-28): Fase 8b, Fase 7b, lalu Fase 9. Ti
 
 - Absensi semua guru hari ini, lalu koreksi dan akses susulan dari nama gurunya.
 - API sudah ada: `GET /absensi/harian`, `POST /absensi/koreksi`, `PATCH /absensi/{id}/koreksi`, `POST` dan `DELETE /absensi/susulan`.
-- [ ] Kepala Sekolah melihat siapa yang belum absen hari ini, mengoreksi absen, dan memberi akses susulan dari app.
+- Ikut masuk: rekap bulanan, dan lampiran foto surat dari galeri. Tidak masuk: ekspor dan melampirkan PDF (lampiran PDF yang sudah ada tetap bisa dibuka).
+- [x] Kepala Sekolah melihat siapa yang belum absen hari ini, mengoreksi absen, dan memberi akses susulan dari app. Diuji di emulator Android 16 dengan backend lokal, termasuk tanggal lain, hari bukan hari kerja, absen yang terlupa, swafoto, lampiran, mencabut akses, penolakan backend, dan koneksi putus.
+- [ ] Dicoba Kepala Sekolah di HP sungguhan pada pagi hari sekolah.
 
 ### Fase 7b: formulir data anak untuk wali
 
@@ -128,5 +130,6 @@ Urutan sesudah ini (keputusan Key 2026-12-28): Fase 8b, Fase 7b, lalu Fase 9. Ti
 | `geolocator`, `image_picker`, dan izin lokasi | ya | Fase 7 | setuju, 2026-12-28, saat Key meminta Fase 7 dimulai |
 | menu tiap peran | tab kedua berbeda | Fase 8 | setuju, 2026-12-28 |
 | lokasi palsu (aplikasi fake GPS) | belum ditangani, sama dengan web; kalau perlu, tambah penanda di backend | Fase 7 | |
+| rincian per tanggal dari rekap satu guru | belum, tunggu permintaan Kepala Sekolah | setelah Fase 8b | |
 | endpoint `PUT /perangkat` | ya | Fase 9 | |
 | wali kelas mencatat pembayaran dari app | belum, tunggu permintaan guru | setelah Fase 9 | |

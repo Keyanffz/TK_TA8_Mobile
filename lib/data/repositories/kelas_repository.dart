@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/kelas.dart';
+import '../../utils/format.dart';
 import '../services/klien_api.dart';
 
 final kelasRepositoryProvider = Provider<KelasRepository>(
@@ -22,7 +23,7 @@ class KelasRepository {
     final json = await _klien.get(
       '/kelas/$kelas/absensi-murid',
       (data) => data as Map<String, dynamic>,
-      query: {'tanggal': _tanggal(tanggal)},
+      query: {'tanggal': tanggalApi(tanggal)},
     );
     final data = AbsensiKelas.fromJson(json);
     if (!data.tercatat) return data;
@@ -45,14 +46,12 @@ class KelasRepository {
           if (m.aktif) m.id,
       },
     ),
-    isi: {'tanggal': _tanggal(tanggal), 'absensi': absensi.kiriman},
+    isi: {'tanggal': tanggalApi(tanggal), 'absensi': absensi.kiriman},
   );
 
   Future<RekapKelas> rekap(int kelas, DateTime bulan) => _klien.get(
     '/kelas/$kelas/absensi-murid/rekap',
     (data) => RekapKelas.fromJson(data as Map<String, dynamic>),
-    query: {'bulan': _tanggal(bulan).substring(0, 7)},
+    query: {'bulan': tanggalApi(bulan).substring(0, 7)},
   );
-
-  static String _tanggal(DateTime t) => t.toIso8601String().substring(0, 10);
 }

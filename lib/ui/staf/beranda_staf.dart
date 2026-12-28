@@ -16,11 +16,15 @@ class BerandaStaf<T> extends ConsumerWidget {
     this.staf, {
     required this.ringkasan,
     required this.bagian,
+    this.saatDitarik,
     super.key,
   });
 
   final Staf staf;
   final FutureProvider<T> ringkasan;
+
+  /// Memuat ulang yang tampil di [bagian] tetapi tidak berasal dari [ringkasan].
+  final VoidCallback? saatDitarik;
   final List<Widget> Function(T ringkasan) bagian;
 
   @override
@@ -31,10 +35,13 @@ class BerandaStaf<T> extends ConsumerWidget {
       judul: staf.nama,
       isi: IsiDariBackend(
         nilai: ref.watch(absensiHariIniProvider),
-        muatUlang: () => Future.wait([
-          ref.refresh(absensiHariIniProvider.future),
-          ref.refresh(ringkasan.future),
-        ]),
+        muatUlang: () {
+          saatDitarik?.call();
+          return Future.wait([
+            ref.refresh(absensiHariIniProvider.future),
+            ref.refresh(ringkasan.future),
+          ]);
+        },
         utama: (hariIni) =>
             KartuAbsen(hariIni, kepalaSekolah: staf.kepalaSekolah),
         lainnya: (hariIni) => [

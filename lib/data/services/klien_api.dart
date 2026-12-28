@@ -127,18 +127,27 @@ class KlienApi {
     Map<String, dynamic>? isi,
   }) => _kirim('PUT', path, baca, isi: isi);
 
+  /// Hasilnya hanya kalimat dari backend, misalnya "Akses absen susulan dicabut."
+  Future<String> perintah(
+    String metode,
+    String path, {
+    Map<String, dynamic>? isi,
+  }) async => _badan(await _minta(metode, path, isi: isi))['message'] as String;
+
   /// Multipart dengan satu foto. Hasilnya kalimat dari backend, misalnya "Absen masuk tercatat pukul 07:02."
   Future<String> kirimFoto(
     String path,
     Uint8List foto, {
+    String metode = 'POST',
+    String bidang = 'foto',
     Map<String, dynamic> isi = const {},
   }) async {
     final respons = await _minta(
-      'POST',
+      metode,
       path,
       isi: FormData.fromMap({
         ...isi,
-        'foto': MultipartFile.fromBytes(foto, filename: 'foto.jpg'),
+        bidang: MultipartFile.fromBytes(foto, filename: 'foto.jpg'),
       }),
       // Tanpa batas, kiriman di sinyal yang mati di tengah jalan menggantung bermenit-menit.
       batasKirim: const Duration(seconds: 45),

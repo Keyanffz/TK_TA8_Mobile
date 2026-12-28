@@ -53,7 +53,9 @@ class _RiwayatAbsensiScreenState extends ConsumerState<RiwayatAbsensiScreen> {
                   ? const [KotakKosong('Belum ada absensi di bulan ini.')]
                   : [
                       Text(
-                        _jumlah(hari),
+                        ringkasAbsensi(
+                          (s) => hari.where((h) => h.masuk?.status == s).length,
+                        ),
                         textAlign: TextAlign.center,
                         style: huruf.bodyLarge?.copyWith(
                           color: Warna.teksRedup,
@@ -68,14 +70,6 @@ class _RiwayatAbsensiScreenState extends ConsumerState<RiwayatAbsensiScreen> {
       ),
     );
   }
-
-  /// "18 hadir, 2 terlambat, 1 izin". Status yang tidak ada tidak disebut.
-  static String _jumlah(List<HariAbsensi> hari) => [
-    for (final s in StatusAbsensi.values)
-      if (hari.where((h) => h.masuk?.status == s).length case final n
-          when n > 0)
-        '$n ${s.label.toLowerCase()}',
-  ].join(', ');
 }
 
 class _BarisHari extends StatelessWidget {

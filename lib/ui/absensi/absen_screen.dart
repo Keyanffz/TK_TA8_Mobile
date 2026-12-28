@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,10 +12,9 @@ import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/pilihan_radio.dart';
 import '../core/form/tombol_kirim.dart';
-import '../core/gerak.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
-import '../core/tema/warna.dart';
+import '../core/pratinjau_foto.dart';
 import 'absen_view_model.dart';
 import 'absensi_view_model.dart';
 import 'kotak_lokasi.dart';
@@ -208,7 +205,7 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
                     ),
                     const SizedBox(height: 16),
                   ],
-                  if (foto != null) _Pratinjau(foto),
+                  if (foto != null) PratinjauFoto(foto),
                   if (_bolehGaleri && foto == null) ...[
                     Text(
                       'Lampirkan swafoto, atau foto surat kalau ada.',
@@ -265,41 +262,4 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
       ),
     );
   }
-}
-
-class _Pratinjau extends StatelessWidget {
-  const _Pratinjau(this.foto);
-
-  static const _tinggi = 200.0;
-
-  final File foto;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: _tinggi,
-    child: Center(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Image.file(
-          foto,
-          semanticLabel: 'Foto yang akan dikirim',
-          frameBuilder: (_, gambar, bingkai, _) => AnimatedOpacity(
-            opacity: bingkai == null ? 0 : 1,
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : lamaGerak,
-            alwaysIncludeSemantics: true,
-            child: gambar,
-          ),
-          cacheHeight: (_tinggi * MediaQuery.devicePixelRatioOf(context))
-              .round(),
-          errorBuilder: (_, _, _) => Text(
-            'Foto ini tidak bisa ditampilkan. Ambil ulang fotonya.',
-            style: Theme.of(context).textTheme.bodyLarge
-                ?.copyWith(color: Warna.bahaya),
-          ),
-        ),
-      ),
-    ),
-  );
 }

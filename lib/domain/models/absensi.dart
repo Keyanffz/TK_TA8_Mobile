@@ -23,21 +23,33 @@ enum StatusAbsensi {
   bool get datang => this == hadir || this == terlambat;
 }
 
+/// "2 hadir, 1 tidak hadir". Status yang tidak ada tidak disebut.
+String ringkasAbsensi(int Function(StatusAbsensi status) jumlah) => [
+  for (final s in StatusAbsensi.values)
+    if (jumlah(s) case final n when n > 0) '$n ${s.label.toLowerCase()}',
+].join(', ');
+
 /// Satu absen masuk atau pulang.
 class Absensi {
   const Absensi({
+    required this.id,
     required this.tanggal,
     required this.jenis,
     this.status,
     this.waktu,
+    this.jarak,
+    this.adaFoto = false,
     this.keterangan,
     this.pulangAwal = false,
     this.susulan = false,
+    this.lampiran,
     this.catatanKoreksi,
     this.pengoreksi,
+    this.dikoreksiPada,
   });
 
   factory Absensi.fromJson(Map<String, dynamic> json) => Absensi(
+    id: json['id'] as int,
     tanggal: DateTime.parse(json['tanggal'] as String),
     jenis: JenisAbsen.values.byName(json['jenis'] as String),
     status: switch (json['status']) {
@@ -48,14 +60,28 @@ class Absensi {
       final String iso => waktuSekolah(iso),
       _ => null,
     },
+    jarak: (json['jarak_meter'] as num?)?.round(),
+    adaFoto: json['ada_foto'] as bool,
     keterangan: json['keterangan'] as String?,
     pulangAwal: json['pulang_awal'] as bool,
     susulan: json['susulan'] as bool,
+    lampiran: switch (json['lampiran']) {
+      {'jenis': final String jenis, 'url': final String url} => (
+        pdf: jenis == 'pdf',
+        url: url,
+      ),
+      _ => null,
+    },
     catatanKoreksi: json['catatan_koreksi'] as String?,
     pengoreksi:
         (json['dikoreksi_oleh'] as Map<String, dynamic>?)?['nama'] as String?,
+    dikoreksiPada: switch (json['dikoreksi_at']) {
+      final String iso => waktuSekolah(iso),
+      _ => null,
+    },
   );
 
+  final int id;
   final DateTime tanggal;
   final JenisAbsen jenis;
 
@@ -64,11 +90,26 @@ class Absensi {
 
   /// Null untuk tidak hadir dan absen yang dicatat Kepala Sekolah.
   final DateTime? waktu;
+
+  /// Meter dari sekolah. Null kalau dikirim tanpa lokasi.
+  final int? jarak;
+  final bool adaFoto;
   final String? keterangan;
   final bool pulangAwal;
   final bool susulan;
+
+  /// Surat atau foto dari pengoreksi. Alamatnya bertanda tangan dan berlaku 30 menit.
+  final ({bool pdf, String url})? lampiran;
   final String? catatanKoreksi;
   final String? pengoreksi;
+  final DateTime? dikoreksiPada;
+
+  /// Ditandai backend saat jam masuk tutup, jadi masih boleh diganti absen susulan.
+  bool get tidakHadirOtomatis =>
+      status == StatusAbsensi.tidakHadir &&
+      waktu == null &&
+      !adaFoto &&
+      dikoreksiPada == null;
 }
 
 /// Absen masuk dan pulang di satu tanggal.
@@ -113,6 +154,7 @@ class AksesSusulan {
     required this.jenis,
     required this.catatan,
     required this.berlakuSampai,
+    required this.dipakai,
   });
 
   factory AksesSusulan.fromJson(Map<String, dynamic> json) => AksesSusulan(
@@ -121,6 +163,7 @@ class AksesSusulan {
     jenis: JenisAbsen.values.byName(json['jenis'] as String),
     catatan: json['catatan'] as String,
     berlakuSampai: waktuSekolah(json['berlaku_sampai'] as String),
+    dipakai: json['dipakai_at'] != null,
   );
 
   final int id;
@@ -128,6 +171,9 @@ class AksesSusulan {
   final JenisAbsen jenis;
   final String catatan;
   final DateTime berlakuSampai;
+  final bool dipakai;
+
+  bool get aktif => !dipakai && berlakuSampai.isAfter(sekarangDiSekolah());
 }
 
 enum ModeAbsen {

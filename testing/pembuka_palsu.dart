@@ -12,6 +12,7 @@ class PembukaPalsu implements PembukaBerkas {
   /// Jawaban pemeriksaan tanda tangan oleh Android.
   bool apkAsli;
   int dibersihkan = 0;
+  final List<String> dihapus = [];
 
   static Future<bool> _berhasil() async => true;
 
@@ -22,6 +23,13 @@ class PembukaPalsu implements PembukaBerkas {
   @override
   Future<File> tempat(String nama) async =>
       File('${Directory.systemTemp.path}/uji-$nama');
+
+  @override
+  Future<void> hapus(String nama) async {
+    dihapus.add(nama);
+    final berkas = await tempat(nama);
+    if (berkas.existsSync()) await berkas.delete();
+  }
 
   @override
   Future<bool> bukaPdf(String nama, List<int> isi) {

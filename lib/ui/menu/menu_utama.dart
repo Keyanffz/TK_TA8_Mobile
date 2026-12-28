@@ -13,6 +13,7 @@ import '../absensi/absensi_view_model.dart';
 import '../akun/versi_view_model.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/titik_penanda.dart';
+import '../guru/guru_view_model.dart';
 import '../kelas/kelas_view_model.dart';
 import '../kelas/tinggalkan_isian.dart';
 import '../notifikasi/lonceng.dart';
@@ -58,7 +59,9 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(versiTerbaruProvider)
           ..invalidate(absensiKelasProvider)
           ..invalidate(muridKelasProvider)
-          ..invalidate(rekapKelasProvider);
+          ..invalidate(rekapKelasProvider)
+          ..invalidate(absensiHarianProvider)
+          ..invalidate(rekapGuruProvider);
         ref.read(pushProvider.notifier).periksaLagi();
         _lanjutkanAbsen();
       },
@@ -104,13 +107,14 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
     final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
     final artiTitik = ref.watch(adaUpdateProvider) ? 'Ada update' : null;
     final belumDisimpan = ref.watch(belumDisimpanProvider) != null;
-    // Tab kedua berisi yang diurus tiap peran, dengan nomor cabangnya di router. Null kalau halamannya belum ada.
+    // Tab kedua berisi yang diurus tiap peran, dengan nomor cabangnya di router.
     final urusan = switch (_sesi) {
       WaliMasuk() => (cabang: 1, tujuan: _tagihan),
-      StafMasuk(:final staf) when !staf.kepalaSekolah => (
-        cabang: 4,
-        tujuan: _kelas(belumDisimpan: belumDisimpan),
+      StafMasuk(:final staf) when staf.kepalaSekolah => (
+        cabang: 5,
+        tujuan: _guru,
       ),
+      StafMasuk() => (cabang: 4, tujuan: _kelas(belumDisimpan: belumDisimpan)),
       _ => null,
     };
     final cabang = [0, ?urusan?.cabang, 2, 3];
@@ -169,6 +173,12 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
     icon: Icon(Icons.receipt_long_outlined),
     selectedIcon: Icon(Icons.receipt_long),
     label: 'Tagihan',
+  );
+
+  static const _guru = NavigationDestination(
+    icon: Icon(Icons.badge_outlined),
+    selectedIcon: Icon(Icons.badge),
+    label: 'Guru',
   );
 
   static NavigationDestination _kelas({required bool belumDisimpan}) {

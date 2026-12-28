@@ -36,6 +36,9 @@ void main() {
         beranda ??
         (peran == 'guru' ? berandaGuruContoh() : berandaKepalaSekolahContoh()),
     '/absensi/hari-ini': absensiHariIniContoh(),
+    '/absensi/harian': absensiHarianContoh(
+      peserta: [pesertaContoh(2, 'Ani Contoh')],
+    ),
     '/notifikasi/belum-dibaca': {'jumlah': 0},
     '/notifikasi': <Object>[],
     '/kegiatan': <Object>[],
@@ -171,7 +174,7 @@ void main() {
       await buka(tester, balas: backend(isi(peran: 'super_admin')));
       await ketuk(tester, 'Masuk dengan Google');
       expect(find.text('Perlu tindakan Anda'), findsOneWidget);
-      expect(tab(tester), ['Beranda', 'Kabar', 'Akun']);
+      expect(tab(tester), ['Beranda', 'Guru', 'Kabar', 'Akun']);
 
       await ketuk(tester, 'Akun');
       expect(

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../domain/models/absensi.dart' show ModeAbsen;
+import '../domain/models/absensi_guru.dart' show TindakanAbsen;
 import '../ui/absensi/absen_screen.dart';
 import '../ui/absensi/absen_view_model.dart';
 import '../ui/absensi/riwayat_absensi_screen.dart';
@@ -13,6 +14,9 @@ import '../ui/akun/tambah_anak_screen.dart';
 import '../ui/akun/versi_screen.dart';
 import '../ui/beranda/beranda_screen.dart';
 import '../ui/ganti_password/ganti_password_screen.dart';
+import '../ui/guru/detail_absensi_screen.dart';
+import '../ui/guru/guru_screen.dart';
+import '../ui/guru/tindakan_screen.dart';
 import '../ui/kabar/detail_kegiatan_screen.dart';
 import '../ui/kabar/detail_pengumuman_screen.dart';
 import '../ui/kabar/kabar_screen.dart';
@@ -155,6 +159,41 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Rute.guru,
+                builder: (_, keadaan) => GuruScreen(
+                  tanggal: _tanggal(keadaan.uri.queryParameters['tanggal']),
+                  rekap: keadaan.uri.queryParameters['bagian'] == 'rekap',
+                ),
+                routes: [
+                  GoRoute(
+                    path: ':tanggal/:id',
+                    redirect: (_, keadaan) =>
+                        _id(keadaan) == null || _tanggalDiPath(keadaan) == null
+                        ? Rute.guru
+                        : null,
+                    builder: (_, keadaan) => DetailAbsensiScreen(
+                      _id(keadaan)!,
+                      _tanggalDiPath(keadaan)!,
+                    ),
+                    routes: [
+                      for (final tindakan in TindakanAbsen.values)
+                        GoRoute(
+                          path: tindakan.path,
+                          builder: (_, keadaan) => TindakanScreen(
+                            tindakan,
+                            _id(keadaan)!,
+                            _tanggalDiPath(keadaan)!,
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     ],
@@ -168,6 +207,11 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 int? _id(GoRouterState keadaan) =>
     int.tryParse(keadaan.pathParameters['id'] ?? '');
+
+DateTime? _tanggal(String? iso) => DateTime.tryParse(iso ?? '');
+
+DateTime? _tanggalDiPath(GoRouterState keadaan) =>
+    _tanggal(keadaan.pathParameters['tanggal']);
 
 /// Halaman satu benda. Alamat yang bukan angka dibawa ke [daftar].
 GoRoute _detail(String awalan, String daftar, Widget Function(int id) layar) =>

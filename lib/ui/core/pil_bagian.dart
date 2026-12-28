@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'halaman.dart';
 import 'tema/warna.dart';
 
 /// Lama geser antarbagian, untuk `animationDuration` di [TabController]-nya.
@@ -39,6 +40,73 @@ class PilBagian extends StatelessWidget {
       tabs: [for (final l in label) Tab(text: l)],
     );
   }
+}
+
+/// Halaman tab yang isinya beberapa bagian sejajar. Bagian yang terbuka tercatat di alamat halaman lewat [saatPindah],
+/// supaya tautan ke suatu bagian selalu membukanya, juga sesudah pilnya digeser.
+class HalamanBagian extends StatefulWidget {
+  const HalamanBagian({
+    required this.judul,
+    required this.bagian,
+    required this.terbuka,
+    required this.saatPindah,
+    this.aksi,
+    super.key,
+  });
+
+  final String judul;
+  final Widget? aksi;
+
+  /// Tulisan di pil dan isinya.
+  final Map<String, Widget> bagian;
+
+  /// Urutan bagian di alamat halaman. Null kalau tidak disebut, dan yang terakhir dibuka dipertahankan.
+  final int? terbuka;
+  final ValueChanged<int> saatPindah;
+
+  @override
+  State<HalamanBagian> createState() => _HalamanBagianState();
+}
+
+class _HalamanBagianState extends State<HalamanBagian>
+    with SingleTickerProviderStateMixin {
+  late final _pengendali = TabController(
+    length: widget.bagian.length,
+    initialIndex: widget.terbuka ?? 0,
+    animationDuration: lamaGeserBagian,
+    vsync: this,
+  )..addListener(_catat);
+
+  void _catat() {
+    if (_pengendali.index != widget.terbuka) {
+      widget.saatPindah(_pengendali.index);
+    }
+  }
+
+  @override
+  void didUpdateWidget(HalamanBagian lama) {
+    super.didUpdateWidget(lama);
+    if (widget.terbuka case final terbuka?) _pengendali.index = terbuka;
+  }
+
+  @override
+  void dispose() {
+    _pengendali.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Halaman(
+    judul: widget.judul,
+    aksi: widget.aksi,
+    bawah: PilBagian(_pengendali, [...widget.bagian.keys]),
+    isi: TabBarView(
+      controller: _pengendali,
+      children: [
+        for (final isi in widget.bagian.values) BagianTetap(child: isi),
+      ],
+    ),
+  );
 }
 
 /// Bagian yang sudah dibuka tidak dimuat ulang saat digeser kembali.

@@ -54,17 +54,20 @@ sealed class Akun {
 /// Guru atau Kepala Sekolah.
 class Staf extends Akun {
   const Staf({
+    required this.id,
     required this.nama,
     required this.email,
     required this.kepalaSekolah,
   });
 
   factory Staf.fromJson(Map<String, dynamic> json) => Staf(
+    id: json['id'] as int,
     nama: json['name'] as String,
     email: json['email'] as String,
     kepalaSekolah: json['role'] == 'super_admin',
   );
 
+  final int id;
   final String nama;
   final String email;
   final bool kepalaSekolah;

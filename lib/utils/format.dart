@@ -32,6 +32,9 @@ const _hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
 String formatHari(DateTime t) => _hari[t.weekday - 1];
 
+/// "Senin, 28 Desember 2026".
+String formatHariTanggal(DateTime t) => '${formatHari(t)}, ${formatTanggal(t)}';
+
 /// "Des" dan "Jum", untuk petak tanggal.
 String singkatBulan(DateTime t) => _bulan[t.month - 1].substring(0, 3);
 String singkatHari(DateTime t) => formatHari(t).substring(0, 3);
@@ -66,6 +69,9 @@ String formatUkuran(int byte) {
 
 DateTime sekarangDiSekolah() =>
     DateTime.now().toUtc().add(const Duration(hours: 7));
+
+/// "2026-12-28", bentuk tanggal di API dan di alamat halaman.
+String tanggalApi(DateTime t) => t.toIso8601String().substring(0, 10);
 
 /// Tanggal hari ini di sekolah, tanpa jam.
 DateTime hariIniDiSekolah() {

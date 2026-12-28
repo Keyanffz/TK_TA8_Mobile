@@ -455,6 +455,7 @@ Map<String, dynamic> absensiContoh({
   bool pulangAwal = false,
   bool susulan = false,
   String? catatan,
+  Map<String, dynamic>? lampiran,
 }) => {
   'id': id,
   'user_id': 3,
@@ -462,27 +463,92 @@ Map<String, dynamic> absensiContoh({
   'jenis': jenis,
   'status': jenis == 'pulang' ? null : status,
   'waktu': jam == null ? null : '${tanggal}T$jam:20+07:00',
-  'latitude': -6.9903,
-  'longitude': 110.4229,
-  'akurasi_meter': 12,
-  'jarak_meter': 11,
+  'latitude': jam == null ? null : -6.9903,
+  'longitude': jam == null ? null : 110.4229,
+  'akurasi_meter': jam == null ? null : 12,
+  'jarak_meter': jam == null ? null : 11,
   'ada_foto': jam != null,
   'keterangan': keterangan,
   'pulang_awal': pulangAwal,
   'susulan': susulan,
-  'lampiran': null,
+  'lampiran': lampiran,
   'catatan_koreksi': catatan,
   'dikoreksi_oleh': catatan == null ? null : {'id': 1, 'nama': 'Siti Aminah'},
   'dikoreksi_at': catatan == null ? null : '${tanggal}T12:00:00+07:00',
 };
 
-Map<String, dynamic> susulanContoh({int id = 5, String jenis = 'masuk'}) => {
+Map<String, dynamic> susulanContoh({
+  int id = 5,
+  String jenis = 'masuk',
+  String berlakuSampai = '2026-12-28T23:59:59+07:00',
+  String? dipakai,
+}) => {
   'id': id,
   'user_id': 3,
   'tanggal': '2026-12-26',
   'jenis': jenis,
   'catatan': 'Wifi sekolah mati',
-  'berlaku_sampai': '2026-12-28T23:59:59+07:00',
-  'dipakai_at': null,
+  'berlaku_sampai': berlakuSampai,
+  'dipakai_at': dipakai,
   'diberikan_oleh': {'id': 1, 'nama': 'Siti Aminah'},
+};
+
+/// Dari balasan `GET /auth/me` BE lokal untuk Kepala Sekolah.
+Map<String, dynamic> kepalaSekolahContoh() => {
+  ...guruContoh(peran: 'super_admin'),
+  'id': 1,
+  'name': 'Siti Aminah',
+  'guru': null,
+};
+
+/// Satu baris `peserta` di `GET /absensi/harian`.
+Map<String, dynamic> pesertaContoh(
+  int id,
+  String nama, {
+  String? jabatan = 'Guru Kelas',
+  Map<String, dynamic>? masuk,
+  Map<String, dynamic>? pulang,
+  List<Map<String, dynamic>> akses = const [],
+}) => {
+  'user': {'id': id, 'nama': nama, 'jabatan': jabatan},
+  'masuk': masuk,
+  'pulang': pulang,
+  'akses_susulan': akses,
+};
+
+/// Dari balasan `GET /absensi/harian` BE lokal.
+Map<String, dynamic> absensiHarianContoh({
+  String tanggal = '2026-12-28',
+  bool hariKerja = true,
+  bool libur = false,
+  String? tanggalMulai = '2026-12-01',
+  bool bisaBeriSusulan = true,
+  required List<Map<String, dynamic>> peserta,
+}) => {
+  'tanggal': tanggal,
+  'hari_kerja': hariKerja,
+  'tanggal_libur': libur,
+  'tanggal_mulai': tanggalMulai,
+  'bisa_beri_susulan': bisaBeriSusulan,
+  'peserta': peserta,
+};
+
+/// Dari balasan `GET /absensi/rekap` BE lokal.
+Map<String, dynamic> rekapGuruContoh(
+  int id,
+  String nama, {
+  int hadir = 0,
+  int terlambat = 0,
+  int izin = 0,
+  int sakit = 0,
+  int tidakHadir = 0,
+  int tanpaPulang = 0,
+}) => {
+  'user': {'id': id, 'nama': nama, 'jabatan': 'Guru Kelas'},
+  'hadir': hadir,
+  'terlambat': terlambat,
+  'izin': izin,
+  'sakit': sakit,
+  'tidak_hadir': tidakHadir,
+  'tidak_absen_pulang': tanpaPulang,
 };

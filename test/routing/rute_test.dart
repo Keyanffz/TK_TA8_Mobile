@@ -1,6 +1,8 @@
+import 'package:app/domain/models/absensi_guru.dart';
 import 'package:app/domain/models/pengguna.dart';
 import 'package:app/routing/rute.dart';
 import 'package:app/ui/sesi/sesi_view_model.dart';
+import 'package:app/utils/format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,12 +21,14 @@ void main() {
   const belumMasuk = AsyncData<Sesi>(BelumMasuk());
   const guruMasuk = AsyncData<Sesi>(
     StafMasuk(
-      Staf(nama: 'Sari', email: 'sari@gmail.com', kepalaSekolah: false),
+      Staf(id: 3, nama: 'Sari', email: 'sari@gmail.com', kepalaSekolah: false),
     ),
   );
 
   const kepalaSekolahMasuk = AsyncData<Sesi>(
-    StafMasuk(Staf(nama: 'Siti', email: 'siti@gmail.com', kepalaSekolah: true)),
+    StafMasuk(
+      Staf(id: 1, nama: 'Siti', email: 'siti@gmail.com', kepalaSekolah: true),
+    ),
   );
 
   for (final (nama, sesi, lokasi, tujuan) in [
@@ -63,6 +67,27 @@ void main() {
       Rute.kelas,
       Rute.beranda,
     ),
+    ('Kepala Sekolah membuka tab Guru', kepalaSekolahMasuk, Rute.guru, null),
+    (
+      'Kepala Sekolah mengoreksi absensi',
+      kepalaSekolahMasuk,
+      '/guru/2026-12-28/3/koreksi',
+      null,
+    ),
+    ('guru membuka tab Guru', guruMasuk, Rute.guru, Rute.beranda),
+    (
+      'guru membuka absensi orang lain',
+      guruMasuk,
+      '/guru/2026-12-28/3',
+      Rute.beranda,
+    ),
+    ('wali membuka tab Guru', masuk(), Rute.guru, Rute.beranda),
+    (
+      'wali membuka absensi guru',
+      masuk(),
+      '/guru/2026-12-28/3/susulan',
+      Rute.beranda,
+    ),
     ('guru membuka pengumuman', guruMasuk, '/kabar/pengumuman/7', null),
   ]) {
     test(nama, () => expect(arahkan(sesi, lokasi), tujuan));
@@ -71,6 +96,22 @@ void main() {
   test('galat saat memuat sesi tetap di halaman pembuka', () {
     final galat = AsyncError<Sesi>('putus', StackTrace.empty);
     expect(arahkan(galat, Rute.pembuka), isNull);
+  });
+
+  test('alamat tab Guru menyebut tanggal yang bukan hari ini', () {
+    final hariIni = hariIniDiSekolah();
+    final lama = DateTime(2026, 1, 5);
+    expect(Rute.absensiGuru(), '/guru');
+    expect(Rute.absensiGuru(tanggal: hariIni), '/guru');
+    expect(
+      Rute.absensiGuru(tanggal: lama, rekap: true),
+      '/guru?bagian=rekap&tanggal=2026-01-05',
+    );
+    expect(Rute.absensiSeorang(3, hariIni), '/guru/${tanggalApi(hariIni)}/3');
+    expect(
+      Rute.absensiSeorang(3, lama, TindakanAbsen.koreksi),
+      '/guru/2026-01-05/3/koreksi?tanggal=2026-01-05',
+    );
   });
 
   for (final (web, app) in [

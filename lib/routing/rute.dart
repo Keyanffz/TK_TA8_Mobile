@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/models/absensi.dart' show ModeAbsen;
+import '../domain/models/absensi_guru.dart' show TindakanAbsen;
 import '../ui/sesi/sesi_view_model.dart';
+import '../utils/format.dart';
 
 abstract final class Rute {
   static const pembuka = '/pembuka';
@@ -18,6 +20,7 @@ abstract final class Rute {
   static const semuaKegiatan = '/kabar?bagian=kegiatan';
   static const notifikasi = '/kabar/notifikasi';
   static const kelas = '/kelas';
+  static const guru = '/guru';
   static const akun = '/akun';
   static const profil = '/akun/profil';
   static const password = '/akun/password';
@@ -33,6 +36,33 @@ abstract final class Rute {
   static String muridKelas(int id) => '/kelas/murid/$id';
   static String dataAnak(int id) => '/akun/anak/$id';
 
+  /// Tab Guru. Tanpa [tanggal] daftarnya mengikuti hari ini.
+  static String absensiGuru({DateTime? tanggal, bool rekap = false}) =>
+      _guru(guru, tanggal, rekap: rekap);
+
+  /// Absensi satu orang di satu tanggal, atau [tindakan] untuknya. Tanggalnya selalu tertulis, supaya koreksi yang
+  /// terbuka sampai lewat tengah malam tidak pindah hari.
+  static String absensiSeorang(
+    int id,
+    DateTime tanggal, [
+    TindakanAbsen? tindakan,
+  ]) => _guru(
+    ['$guru/${tanggalApi(tanggal)}/$id', ?tindakan?.path].join('/'),
+    tanggal,
+  );
+
+  static String _guru(String path, DateTime? tanggal, {bool rekap = false}) {
+    final query = {
+      if (rekap) 'bagian': 'rekap',
+      if (tanggal != null && tanggal != hariIniDiSekolah())
+        'tanggal': tanggalApi(tanggal),
+    };
+    return Uri(
+      path: path,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
   static const _sebelumBeranda = {
     pembuka,
     masuk,
@@ -43,6 +73,8 @@ abstract final class Rute {
   static bool _hanyaStaf(String lokasi) => lokasi.startsWith('/absen/');
 
   static bool _hanyaGuru(String lokasi) => lokasi.startsWith(kelas);
+
+  static bool _hanyaKepalaSekolah(String lokasi) => lokasi.startsWith(guru);
 
   static bool _hanyaWali(String lokasi) =>
       lokasi.startsWith(tagihan) ||
@@ -86,7 +118,9 @@ String? arahkan(AsyncValue<Sesi> sesi, String lokasi) {
     StafMasuk(:final staf) =>
       Rute._sebelumBeranda.contains(lokasi) ||
               Rute._hanyaWali(lokasi) ||
-              (staf.kepalaSekolah && Rute._hanyaGuru(lokasi))
+              (staf.kepalaSekolah
+                  ? Rute._hanyaGuru(lokasi)
+                  : Rute._hanyaKepalaSekolah(lokasi))
           ? Rute.beranda
           : lokasi,
     WaliMasuk(:final pengguna) when pengguna.wajibGantiPassword =>
@@ -96,7 +130,8 @@ String? arahkan(AsyncValue<Sesi> sesi, String lokasi) {
     WaliMasuk() =>
       Rute._sebelumBeranda.contains(lokasi) ||
               Rute._hanyaStaf(lokasi) ||
-              Rute._hanyaGuru(lokasi)
+              Rute._hanyaGuru(lokasi) ||
+              Rute._hanyaKepalaSekolah(lokasi)
           ? Rute.beranda
           : lokasi,
   };

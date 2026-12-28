@@ -112,6 +112,49 @@ void main() {
     expect(find.byTooltip('Bulan berikutnya'), findsOneWidget);
   });
 
+  testWidgets(
+    'tautan ke bagian yang sama tetap berpindah sesudah pil digeser',
+    (tester) async {
+      await LayarUji.buka(tester, isi(), ukuran: const Size(360, 2000));
+      final bulan = find.byTooltip('Bulan berikutnya');
+      for (final pindah in [
+        () => ketuk(tester, 'Kegiatan'),
+        () async {
+          await tester.fling(
+            find.byType(TabBarView),
+            const Offset(300, 0),
+            1000,
+          );
+          await tester.pumpAndSettle();
+        },
+      ]) {
+        await ketuk(tester, 'Beranda');
+        await tester.tap(find.bySemanticsLabel('Lihat semua Agenda sekolah'));
+        await tester.pumpAndSettle();
+        expect(bulan, findsOneWidget);
+        await pindah();
+        expect(bulan, findsNothing);
+      }
+      await ketuk(tester, 'Beranda');
+      await tester.tap(find.bySemanticsLabel('Lihat semua Agenda sekolah'));
+      await tester.pumpAndSettle();
+      expect(bulan, findsOneWidget);
+    },
+  );
+
+  testWidgets('pil yang terakhir dibuka bertahan saat pindah tab', (
+    tester,
+  ) async {
+    await LayarUji.buka(tester, isi());
+    await ketuk(tester, 'Kabar');
+    await ketuk(tester, 'Agenda');
+    await ketuk(tester, 'Beranda');
+    await ketuk(tester, 'Kabar');
+    expect(find.byTooltip('Bulan berikutnya'), findsOneWidget);
+    await ketuk(tester, 'Kabar');
+    expect(find.byTooltip('Bulan berikutnya'), findsOneWidget);
+  });
+
   testWidgets('kegiatan: detail lalu foto selayar penuh', (tester) async {
     await LayarUji.buka(tester, isi());
     await ketuk(tester, 'Kabar');
