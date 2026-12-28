@@ -43,10 +43,14 @@ String formatRentang(DateTime mulai, DateTime selesai) {
   return '${sebulan ? mulai.day : formatTanggal(mulai)} sampai ${formatTanggal(selesai)}';
 }
 
+/// "06.58".
+String formatJam(DateTime t) =>
+    '${'${t.hour}'.padLeft(2, '0')}.${'${t.minute}'.padLeft(2, '0')}';
+
 /// "Hari ini, 19.07", "Kemarin, 19.07", atau "23 Desember 2026".
 String formatWaktu(DateTime t, DateTime sekarang) {
   DateTime tanggal(DateTime w) => DateTime.utc(w.year, w.month, w.day);
-  final jam = '${'${t.hour}'.padLeft(2, '0')}.${'${t.minute}'.padLeft(2, '0')}';
+  final jam = formatJam(t);
   return switch (tanggal(sekarang).difference(tanggal(t)).inDays) {
     0 => 'Hari ini, $jam',
     1 => 'Kemarin, $jam',

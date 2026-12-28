@@ -2,6 +2,12 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Absen di beranda staf
+- Perubahan: kartu utama beranda guru dan Kepala Sekolah jadi absen hari ini; kelas dan "Perlu tindakan Anda" turun jadi bagian biasa, dan yang kosong tidak ditampilkan. Alur absen satu halaman, kameranya langsung terbuka untuk absen masuk, pulang, dan susulan
+- Alasan: absen dilakukan tiap hari dan ada batas jamnya, jadi harus terbaca lebih dulu. Key meminta alur sependek mungkin; web memakai langkah bernomor 1 sampai 3
+- Dampak: beranda staf, halaman `/absen/...`. Pemilih bulan, pilihan radio, dan kotak catatan dipisah jadi komponen bersama tanpa mengubah tampilannya di halaman lama
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Tanpa ajakan ke web
 - Perubahan: tombol "Kerjakan di Web" di beranda Kepala Sekolah dibuang, begitu juga kalimat yang menyuruh ke web di Kabar guru dan di pesan login Google
 - Alasan: Key menilai tulisan seperti itu tidak bagus; app jadi terasa belum selesai

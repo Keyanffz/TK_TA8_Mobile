@@ -2,6 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../domain/models/absensi.dart' show ModeAbsen;
+import '../ui/absensi/absen_screen.dart';
+import '../ui/absensi/absen_view_model.dart';
+import '../ui/absensi/riwayat_absensi_screen.dart';
 import '../ui/akun/akun_screen.dart';
 import '../ui/akun/data_anak_screen.dart';
 import '../ui/akun/profil_screen.dart';
@@ -43,7 +47,29 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, cangkang) => MenuUtama(cangkang),
         branches: [
           StatefulShellBranch(
-            routes: [_halaman(Rute.beranda, const BerandaScreen())],
+            routes: [
+              _halaman(
+                Rute.beranda,
+                const BerandaScreen(),
+                turunan: [
+                  GoRoute(
+                    path: 'absen/riwayat',
+                    builder: (_, _) => const RiwayatAbsensiScreen(),
+                  ),
+                  for (final mode in ModeAbsen.values)
+                    GoRoute(
+                      path: mode == ModeAbsen.susulan
+                          ? 'absen/${mode.path}/:id'
+                          : 'absen/${mode.path}',
+                      builder: (_, keadaan) => AbsenScreen(
+                        mode,
+                        idSusulan: _id(keadaan),
+                        terputus: keadaan.extra as AbsenTerputus?,
+                      ),
+                    ),
+                ],
+              ),
+            ],
           ),
           StatefulShellBranch(
             routes: [
@@ -137,8 +163,13 @@ GoRoute _detail(String awalan, String daftar, Widget Function(int id) layar) =>
     );
 
 /// Tanpa animasi pindah, supaya blok hijau dan logonya tampak diam di tempat.
-GoRoute _halaman(String path, Widget layar) => GoRoute(
+GoRoute _halaman(
+  String path,
+  Widget layar, {
+  List<RouteBase> turunan = const [],
+}) => GoRoute(
   path: path,
+  routes: turunan,
   pageBuilder: (_, keadaan) =>
       NoTransitionPage(key: keadaan.pageKey, child: layar),
 );

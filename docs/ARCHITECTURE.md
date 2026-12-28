@@ -22,7 +22,7 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - `sesiProvider` (`lib/ui/sesi/`) satu-satunya sumber keadaan masuk: `BelumMasuk`, `WaliMasuk`, atau `StafMasuk` (guru dan Kepala Sekolah). Perannya dari `role` di balasan backend (`Akun.fromJson`). Saat app dibuka, token dibaca dari `Penyimpanan` lalu diperiksa ke `GET /auth/me`.
 - `arahkan()` di `lib/routing/rute.dart` menentukan halaman yang boleh dibuka, dengan urutan wajib dari backend: masuk, ganti password awal, lengkapi profil, beranda. Halaman tidak berpindah sendiri; cukup ubah sesi.
 - Halaman masuknya satu. `AuthRepository.masuk` mengirim isian yang berisi @ ke `/auth/staff/login`, selain itu ke `/auth/wali/login`. Tombol Google meminta ID token lewat `AkunGoogle`, lalu backend memeriksanya di `/auth/staff/google`.
-- `arahkan()` juga menahan guru dan Kepala Sekolah dari halaman yang hanya untuk wali.
+- `arahkan()` juga menahan guru dan Kepala Sekolah dari halaman yang hanya untuk wali, dan sebaliknya (`/absen/`).
 - 401 dan `ACCOUNT_INACTIVE` dari endpoint mana pun mengeluarkan wali lewat `KlienApi.penolakanSesi`. Galat jaringan tidak pernah menghapus token.
 - Keluar selalu menghapus token di HP, walau server tidak terjangkau. Dalam keadaan itu token di server mati sendiri 30 hari sejak login.
 - Token dan id anak terpilih disimpan `flutter_secure_storage`, terenkripsi dengan Android Keystore.
@@ -33,6 +33,16 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 - Kabar, notifikasi, dan versi aplikasi dipakai semua peran. Backend yang membatasi isinya per akun.
 - Staf menerima pengumumannya sendiri yang masih draf, jadi `Pengumuman.terbit` bisa null.
 - Push belum untuk staf: `PushViewModel` tidak mendaftarkan HP-nya, karena `PUT /wali/perangkat` menolak mereka.
+
+## Absensi guru dan Kepala Sekolah
+
+- `AbsensiHariIni.langkah()` menentukan tombol dan keterangan di beranda dari balasan `GET /absensi/hari-ini`. Jamnya selalu `waktu_server`. Diterima atau ditolak tetap keputusan backend, dan jarak yang tampil hanya informasi.
+- `absensiHariIniProvider` memuat ulang dirinya saat jam absen buka atau tutup. Alur yang terbuka memakai provider yang sama: kalau tidak bisa dikirim lagi (`masihBisa`), halamannya kembali ke beranda.
+- Beranda staf memuat absen dan ringkasannya (`/dashboard`) terpisah, supaya absen tetap bisa dibuka saat ringkasannya gagal.
+- `AbsenViewModel` memegang lokasi dan foto satu alur. Keduanya bertahan saat kiriman gagal.
+- `LokasiHp.halangan` selesai dulu sebelum kamera dibuka, karena kamera menutupi pertanyaan izin dari Android. Pencariannya berjalan selama kamera terbuka.
+- Foto diambil aplikasi kamera HP, jadi app tidak meminta izin kamera. `image_picker` menaruh fotonya di folder sementara app tanpa menghapusnya. `KameraHp.buang` membuangnya saat halaman absen ditutup (terkirim atau tidak) dan saat keluar.
+- Android bisa mematikan app selama kamera terbuka. Isian alurnya disimpan di `Penyimpanan` selama itu, lalu `MenuUtama` membuka alurnya lagi bersama fotonya.
 
 ## Menu dan data per anak
 
@@ -48,7 +58,7 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 
 ## Notifikasi dan tautan
 
-- `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Path yang halamannya hanya ada di web (misalnya PPDB) tidak membuka apa pun, hanya ditandai dibaca.
+- `ruteDariWeb` mengubah path web di notifikasi jadi halaman app. Notifikasi absensi membuka riwayat, dan akses susulan membuka beranda. Path yang halamannya hanya ada di web (misalnya PPDB) tidak membuka apa pun, hanya ditandai dibaca.
 - Tautan di pengumuman dibuka `PembukaTautan`, hanya untuk `https`, `http`, `mailto`, dan `tel`.
 - Isian lengkap data anak masih di web sampai Fase 7b. App membuka `WEB_URL/dashboard/anak/{id}` di browser, dan wali masuk lagi di sana.
 
@@ -83,3 +93,5 @@ Alamat API dari `--dart-define=API_URL`, alamat web dari `WEB_URL`. Bawaannya `h
 - `getInitialMessage` dari Firebase bisa memberikan ketukan yang sama dua kali dalam satu proses. `PushHp` hanya mengambilnya sekali.
 - Build Android gagal tanpa `android/app/google-services.json`. Berkasnya tidak ada di git, cara mendapatkannya di `docs/firebase.md`.
 - `adb reverse` ke emulator bisa terlepas sendiri. Untuk emulator pakai `--dart-define=API_URL=http://10.0.2.2:8000/api/v1`.
+- Google menawarkan menyalakan "Location Accuracy" setiap kali lokasi dicari selama itu mati, dan menolaknya membuat paket `geolocator` galat. `LokasiHp` lalu memakai GPS saja sampai app ditutup. Tanpa itu dialognya muncul terus.
+- Tanpa bertanya, Android menyebut izin yang ditolak seterusnya sebagai "ditolak" biasa. `periksaLokasiLagi` karena itu tidak mengganti sebab yang sudah tampil.

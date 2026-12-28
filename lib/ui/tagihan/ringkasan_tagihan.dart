@@ -145,27 +145,9 @@ class CaraBayar extends StatelessWidget {
   const CaraBayar({super.key});
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: Warna.latarMenu,
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.payments_outlined, color: Warna.hijauTua),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              'Bayar tunai di sekolah, ke wali kelas atau petugas keuangan. Boleh dicicil.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ),
-        ],
-      ),
-    ),
+  Widget build(BuildContext context) => const KotakCatatan(
+    'Bayar tunai di sekolah, ke wali kelas atau petugas keuangan. Boleh dicicil.',
+    ikon: Icon(Icons.payments_outlined, color: Warna.hijauTua),
   );
 }
 

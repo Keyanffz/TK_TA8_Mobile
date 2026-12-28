@@ -49,6 +49,9 @@ Lima ukuran di `tema.dart`: 14, 16, 20, 28, dan 36 (hanya nominal di kartu utama
 - Hal yang jarang dibuka punya baris sendiri di menu Akun dan halamannya sendiri, bukan kotak tambahan di bawah menu (permintaan Key 2026-12-28).
 - Jarak antarkotak 12, antarbagian 24, dari blok hijau ke isi 20. Jangan merapatkan kotak lebih dari 12; rincian dan menu yang barisnya pendek digabung jadi satu kotak bergaris.
 - Kotak yang isinya terpotong (pengumuman) diberi penanda "Lihat Detail", dan seluruh kotaknya bisa dipencet.
+- Beranda guru dan Kepala Sekolah: kartu utamanya absen hari ini, dengan satu tombol sesuai jamnya. Yang jarang dipakai (Izin atau Sakit, Pulang Lebih Awal) jadi `TextButton` di bawahnya.
+- Alur absen satu halaman tanpa nomor langkah. Yang tidak butuh isian langsung membuka kamera, jadi sisanya tinggal Kirim. Tombol Kirim baru ada setelah ada foto.
+- Kalau pesan galat mendorong tombol kirim ke luar layar, halaman bergulir ke tombolnya.
 - Tagihan tunggal lengkap di kartu utama dan tidak diulang di daftar. Di beranda, beberapa tagihan cukup jumlahnya, supaya info dari sekolah tidak terdorong ke luar layar.
 - Keadaan memuat dan galat menempati kartu utama, supaya halaman tidak melompat saat datanya datang.
 - Teks dan tombol yang sebaris memakai `Wrap`, supaya tombolnya turun saat huruf HP dibesarkan. Judul yang panjangnya berubah-ubah ditaruh di baris sendiri di atasnya.
@@ -79,7 +82,9 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 - Label tombol berupa tindakan dengan huruf besar tiap kata: "Coba Lagi".
 - Jangan menyuruh pengguna pindah ke web, baik lewat tombol maupun kalimat (permintaan Key 2026-12-28). Yang belum bisa dikerjakan di app tidak ditawarkan; tampilkan datanya saja. Satu sisa: "Lengkapi di Web" di Data Anak, sampai formulirnya ada di app (Fase 7b).
 - Versi baru app disebut "update" (permintaan Key 2026-12-28), kata yang sama dengan Play Store.
-- Izin Android diminta setelah app menjelaskan gunanya, dan selalu bisa ditunda. Yang ditunda tidak ditanyakan lagi, cukup ditawarkan di halaman terkait.
+- Izin Android diminta setelah app menjelaskan gunanya, dan selalu bisa ditunda. Untuk lokasi, penjelasannya tertulis di halaman absen di belakang pertanyaan Android, supaya tidak ada langkah tambahan. Yang ditunda tidak ditanyakan lagi, cukup ditawarkan di halaman terkait.
+- Halangan dari HP (lokasi mati, izin ditolak) menyebut sebabnya dan punya satu tombol yang membukanya. Sesudah dibereskan, app melanjutkan sendiri.
+- Yang sudah disebut pesan backend tidak diulang di kotak lain di halaman yang sama.
 
 ## Components
 
@@ -99,9 +104,13 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `FotoSekolah` | `lib/ui/core/foto_sekolah.dart` | semua foto dari backend; wajib diberi nama untuk pembaca layar | gambar dari `assets/` |
 | `TombolBukaPdf` | `lib/ui/core/buka_pdf.dart` | kwitansi dan lampiran | tautan web |
 | `TombolMuatLagi` | `lib/ui/core/daftar_bertahap.dart` | akhir daftar yang dipaginasi | memuat ulang (cukup ditarik) |
+| `KotakCatatan` | `lib/ui/core/kartu.dart` | catatan berikon di dalam `KartuUtama`: cara bayar, lokasi | galat form (pakai `PesanGalat`) |
+| `PilihanRadio` | `lib/ui/core/form/pilihan_radio.dart` | satu pilihan wajib dari beberapa yang pendek | pilihan yang banyak |
+| `PemilihBulan` | `lib/ui/core/pemilih_bulan.dart` | daftar per bulan: agenda, riwayat absensi | tanggal lahir (pakai `showDatePicker`) |
+| `BerandaStaf`, `KartuAbsen` | `lib/ui/staf/beranda_staf.dart`, `lib/ui/absensi/kartu_absen.dart` | beranda guru dan Kepala Sekolah | beranda wali |
 | `Bulatan` | `lib/ui/core/kartu.dart` | ikon atau huruf awal nama di kiri baris | hiasan di judul bagian |
 | `PetakTanggal` | `lib/ui/core/petak_tanggal.dart` | agenda dan riwayat, yang dicari berdasarkan tanggal | tanggal yang tahunnya tidak jelas dari sekitarnya |
-| `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan dan pembayaran dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
+| `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan, pembayaran, dan absensi dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
 | `TitikPenanda` | `lib/ui/core/titik_penanda.dart` | satu hal yang menunggu wali: di ikon tab dan di baris menu yang harus ditekan | jumlah (pakai `LencanaJumlah`), hiasan |
 | `bagianKabar`, `BarisBelumDibaca` | `lib/ui/beranda/bagian_kabar.dart` | bagian bawah beranda semua peran: notifikasi, kegiatan, pengumuman, agenda | halaman selain beranda |

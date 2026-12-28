@@ -42,6 +42,8 @@ void main() {
       '/tagihan/12',
       Rute.masuk,
     ),
+    ('wali membuka absen guru', masuk(), '/absen/masuk', Rute.beranda),
+    ('guru membuka absen', guruMasuk, '/absen/masuk', null),
     ('halaman biasa dibiarkan', masuk(), '/tagihan/12', null),
     ('guru selesai masuk', guruMasuk, Rute.masuk, Rute.beranda),
     ('guru membuka tagihan', guruMasuk, '/tagihan/12', Rute.beranda),
@@ -70,7 +72,9 @@ void main() {
     ('/mudarris/tagihan/12', null),
     ('/mudarris/pengumuman/7', '/kabar/pengumuman/7'),
     ('/mudarris/agenda', '/kabar?bagian=agenda'),
-    ('/mudarris/absensi/riwayat?bulan=2026-12', null),
+    ('/mudarris/absensi', '/'),
+    ('/mudarris/absensi/riwayat?bulan=2026-12', '/absen/riwayat'),
+    ('/dashboard/absensi', null),
     ('https://jahat.test/dashboard/tagihan/1', null),
   ]) {
     test('notifikasi $web membuka $app', () => expect(ruteDariWeb(web), app));

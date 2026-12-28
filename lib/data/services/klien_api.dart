@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -126,6 +127,25 @@ class KlienApi {
     Map<String, dynamic>? isi,
   }) => _kirim('PUT', path, baca, isi: isi);
 
+  /// Multipart dengan satu foto. Hasilnya kalimat dari backend, misalnya "Absen masuk tercatat pukul 07:02."
+  Future<String> kirimFoto(
+    String path,
+    Uint8List foto, {
+    Map<String, dynamic> isi = const {},
+  }) async {
+    final respons = await _minta(
+      'POST',
+      path,
+      isi: FormData.fromMap({
+        ...isi,
+        'foto': MultipartFile.fromBytes(foto, filename: 'foto.jpg'),
+      }),
+      // Tanpa batas, kiriman di sinyal yang mati di tengah jalan menggantung bermenit-menit.
+      batasKirim: const Duration(seconds: 45),
+    );
+    return _badan(respons)['message'] as String;
+  }
+
   /// [baca] menerima isi `data` dari balasan `{ success, message, data, meta }`.
   Future<T> _kirim<T>(
     String metode,
@@ -149,9 +169,10 @@ class KlienApi {
     String metode,
     String path, {
     Map<String, dynamic>? query,
-    Map<String, dynamic>? isi,
+    Object? isi,
     ResponseType? sebagai,
     bool denganToken = true,
+    Duration? batasKirim,
   }) async {
     final tokenDipakai = denganToken ? token : null;
     try {
@@ -162,6 +183,7 @@ class KlienApi {
         options: Options(
           method: metode,
           responseType: sebagai,
+          sendTimeout: batasKirim,
           headers: {
             if (tokenDipakai != null) 'Authorization': 'Bearer $tokenDipakai',
           },

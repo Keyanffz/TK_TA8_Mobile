@@ -6,7 +6,7 @@ final penyimpananProvider = Provider<Penyimpanan>(
   (ref) => const Penyimpanan(FlutterSecureStorage()),
 );
 
-enum KunciSimpan { token, anakTerpilih, pushDitawarkan }
+enum KunciSimpan { token, anakTerpilih, pushDitawarkan, fotoDitunggu }
 
 /// Terenkripsi dengan kunci dari Android Keystore.
 ///
@@ -22,6 +22,9 @@ class Penyimpanan {
 
   Future<void> tulis(KunciSimpan kunci, String nilai) =>
       _coba(() => _simpanan.write(key: kunci.name, value: nilai));
+
+  Future<void> hapus(KunciSimpan kunci) =>
+      _coba(() => _simpanan.delete(key: kunci.name));
 
   Future<void> kosongkan() => _coba(_simpanan.deleteAll);
 

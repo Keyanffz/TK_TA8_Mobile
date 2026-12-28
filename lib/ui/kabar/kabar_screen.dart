@@ -7,6 +7,7 @@ import '../../utils/format.dart';
 import '../core/daftar_bertahap.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/pemilih_bulan.dart';
 import '../core/tema/warna.dart';
 import '../notifikasi/lonceng.dart';
 import '../sesi/sesi_view_model.dart';
@@ -201,39 +202,10 @@ class _AgendaState extends ConsumerState<_Agenda> {
     _bulan = DateTime(kini.year, kini.month);
   }
 
-  void _geser(int langkah) =>
-      setState(() => _bulan = DateTime(_bulan.year, _bulan.month + langkah));
-
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-        child: Row(
-          children: [
-            IconButton(
-              onPressed: () => _geser(-1),
-              tooltip: 'Bulan sebelumnya',
-              icon: const Icon(Icons.chevron_left_rounded),
-            ),
-            Expanded(
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  formatBulan(_bulan),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-            ),
-            IconButton(
-              onPressed: () => _geser(1),
-              tooltip: 'Bulan berikutnya',
-              icon: const Icon(Icons.chevron_right_rounded),
-            ),
-          ],
-        ),
-      ),
+      PemilihBulan(_bulan, saatPilih: (b) => setState(() => _bulan = b)),
       Expanded(
         child: IsiDariBackend(
           nilai: ref.watch(agendaProvider(_bulan)),

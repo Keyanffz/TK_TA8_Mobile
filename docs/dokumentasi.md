@@ -2,6 +2,30 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Fase 7, absensi guru dan Kepala Sekolah
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/domain/models/absensi.dart` | baru | status hari ini, langkah absen sesuai jam server, jarak ke sekolah, riwayat per hari |
+| `lib/data/repositories/absensi_repository.dart` | baru | status hari ini, absen, susulan, riwayat |
+| `lib/data/services/lokasi_hp.dart` | baru | izin dan lokasi HP; menunggu bacaan yang cukup tepat, paling lama 20 detik |
+| `lib/data/services/kamera_hp.dart` | baru | swafoto dan galeri, foto yang tertinggal saat app dimatikan Android, membuang foto |
+| `lib/data/services/klien_api.dart` | ubah | `kirimFoto`, multipart dengan batas waktu kirim 45 detik |
+| `lib/data/services/penyimpanan.dart` | ubah | `hapus`, dan catatan alur yang menunggu foto |
+| `lib/ui/absensi/` | baru | kartu absen, alur absen, kotak lokasi, riwayat |
+| `lib/ui/staf/beranda_staf.dart` | baru | kerangka beranda staf: absen paling atas, ringkasannya dimuat terpisah |
+| `lib/ui/staf/beranda_guru_screen.dart`, `beranda_kepala_sekolah_screen.dart` | ubah | kelas dan "Perlu tindakan Anda" turun jadi bagian biasa |
+| `lib/ui/menu/menu_utama.dart`, `lib/ui/sesi/sesi_view_model.dart` | ubah | alur yang terputus dilanjutkan; foto dibuang saat keluar |
+| `lib/routing/` | ubah | halaman `/absen/...` khusus staf, tautan notifikasi absensi |
+| `lib/ui/core/pemilih_bulan.dart`, `form/pilihan_radio.dart`, `KotakCatatan` di `kartu.dart` | baru | dipisah dari Kabar, Tambah Anak, dan Tagihan supaya dipakai bersama |
+| `lib/ui/core/lencana_status.dart`, `lib/utils/format.dart` | ubah | lencana status absensi, `formatJam` |
+| `android/app/src/main/AndroidManifest.xml`, `pubspec.yaml` | ubah | izin lokasi kasar dan presisi; paket `geolocator` dan `image_picker` |
+| `test/domain/absensi_test.dart`, `test/data/absensi_repository_test.dart`, `test/data/services/lokasi_hp_test.dart`, `kamera_hp_test.dart`, `test/ui/absensi_test.dart` | baru | tiap keadaan langkah absen, lokasi, kamera, dan alurnya |
+| `test/ui/staf_test.dart`, `test/ui/sesi/`, `test/routing/`, `testing/` | ubah | beranda staf yang baru, GPS dan kamera tiruan |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md`, `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | pola absen dan statusnya |
+
+Manifest gabungan sudah diperiksa: kedua paket tidak menambah izin lain.
+
 ## 2026-12-28: Ajakan ke web dibuang
 
 | File | Jenis | Ringkasan |

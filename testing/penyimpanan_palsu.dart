@@ -13,5 +13,8 @@ class PenyimpananPalsu implements Penyimpanan {
       isi[kunci] = nilai;
 
   @override
+  Future<void> hapus(KunciSimpan kunci) async => isi.remove(kunci);
+
+  @override
   Future<void> kosongkan() async => isi.clear();
 }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'adaptor_palsu.dart';
 import 'aplikasi_uji.dart';
+import 'hp_palsu.dart';
 import 'pembuka_palsu.dart';
 import 'penyimpanan_palsu.dart';
 import 'push_palsu.dart';
@@ -34,6 +35,8 @@ class LayarUji {
     Map<String, Object?> data, {
     Size ukuran = const Size(360, 1300),
     PushPalsu? push,
+    LokasiPalsu? lokasi,
+    KameraPalsu? kamera,
   }) async {
     tester.view.physicalSize = ukuran;
     tester.view.devicePixelRatio = 1;
@@ -51,6 +54,8 @@ class LayarUji {
         pembuka: layar.pembuka,
         tautan: layar.tautan,
         push: push,
+        lokasi: lokasi,
+        kamera: kamera,
       ),
     );
     await tester.pumpAndSettle();

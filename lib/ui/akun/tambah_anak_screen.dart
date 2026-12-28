@@ -8,11 +8,11 @@ import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
+import '../core/form/pilihan_radio.dart';
 import '../core/form/tombol_kirim.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tema/tema.dart';
-import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 
 final _formProvider = NotifierProvider.autoDispose<FormViewModel, KeadaanForm>(
@@ -128,7 +128,10 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _PilihHubungan(
+                PilihanRadio(
+                  label: 'Anda sebagai',
+                  pilihan: {for (final h in HubunganAnak.values) h: h.label},
+                  pesanKosong: 'Pilih hubungan Anda dengan anak.',
                   galat: keadaan.pesanIsian('hubungan'),
                   saatBerubah: (h) {
                     _hubungan = h;
@@ -148,50 +151,6 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PilihHubungan extends StatelessWidget {
-  const _PilihHubungan({required this.saatBerubah, required this.galat});
-
-  final ValueChanged<HubunganAnak> saatBerubah;
-  final String? galat;
-
-  @override
-  Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
-    return FormField<HubunganAnak>(
-      validator: (nilai) =>
-          nilai == null ? 'Pilih hubungan Anda dengan anak.' : null,
-      forceErrorText: galat,
-      builder: (kolom) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Anda sebagai', style: huruf.labelLarge),
-          RadioGroup<HubunganAnak>(
-            groupValue: kolom.value,
-            onChanged: (nilai) {
-              if (nilai == null) return;
-              kolom.didChange(nilai);
-              saatBerubah(nilai);
-            },
-            child: Column(
-              children: [
-                for (final h in HubunganAnak.values)
-                  RadioListTile(
-                    value: h,
-                    title: Text(h.label, style: huruf.bodyLarge),
-                    contentPadding: EdgeInsets.zero,
-                    dense: true,
-                  ),
-              ],
-            ),
-          ),
-          if (kolom.errorText case final pesan?)
-            Text(pesan, style: huruf.bodyMedium?.copyWith(color: Warna.bahaya)),
-        ],
       ),
     );
   }

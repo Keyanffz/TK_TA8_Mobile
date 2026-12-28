@@ -1,0 +1,67 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../domain/models/pengguna.dart';
+import '../absensi/absensi_view_model.dart';
+import '../absensi/kartu_absen.dart';
+import '../beranda/bagian_kabar.dart';
+import '../core/halaman.dart';
+import '../core/kartu.dart';
+import '../core/tampilan_galat.dart';
+
+/// Kerangka beranda guru dan Kepala Sekolah: absen paling atas, lalu [bagian] dari ringkasan masing-masing.
+/// Keduanya dimuat terpisah, supaya absen tetap bisa dibuka saat ringkasannya gagal.
+class BerandaStaf<T> extends ConsumerWidget {
+  const BerandaStaf(
+    this.staf, {
+    required this.ringkasan,
+    required this.bagian,
+    super.key,
+  });
+
+  final Staf staf;
+  final FutureProvider<T> ringkasan;
+  final List<Widget> Function(T ringkasan) bagian;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isi = ref.watch(ringkasan);
+    return Halaman(
+      sapaan: 'Halo,',
+      judul: staf.nama,
+      isi: IsiDariBackend(
+        nilai: ref.watch(absensiHariIniProvider),
+        muatUlang: () => Future.wait([
+          ref.refresh(absensiHariIniProvider.future),
+          ref.refresh(ringkasan.future),
+        ]),
+        utama: (hariIni) =>
+            KartuAbsen(hariIni, kepalaSekolah: staf.kepalaSekolah),
+        lainnya: (hariIni) => [
+          TautanAbsensi(hariIni.susulan),
+          const SizedBox(height: 24),
+          const BarisBelumDibaca(),
+          ...switch (isi) {
+            AsyncValue(:final value, hasValue: true) => bagian(value as T),
+            AsyncError(:final error, isLoading: false) => [
+              Grup([
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: TampilanGalat(
+                    galat: error,
+                    cobaLagi: () => ref.invalidate(ringkasan),
+                  ),
+                ),
+              ]),
+            ],
+            _ => [
+              const Center(
+                child: CircularProgressIndicator(semanticsLabel: 'Memuat'),
+              ),
+            ],
+          },
+        ],
+      ),
+    );
+  }
+}

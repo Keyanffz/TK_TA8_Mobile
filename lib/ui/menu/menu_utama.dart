@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/services/kamera_hp.dart';
 import '../../data/services/push_hp.dart';
 import '../../routing/rute.dart';
+import '../absensi/absen_view_model.dart';
+import '../absensi/absensi_view_model.dart';
 import '../akun/versi_view_model.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/titik_penanda.dart';
@@ -40,12 +43,15 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(berandaProvider)
           ..invalidate(berandaGuruProvider)
           ..invalidate(berandaKepalaSekolahProvider)
+          ..invalidate(absensiHariIniProvider)
+          ..invalidate(riwayatAbsensiProvider)
           ..invalidate(jumlahBelumDibacaProvider)
           ..invalidate(daftarTagihanProvider)
           ..invalidate(detailTagihanProvider)
           ..invalidate(riwayatPembayaranProvider)
           ..invalidate(versiTerbaruProvider);
         ref.read(pushProvider.notifier).periksaLagi();
+        _lanjutkanAbsen();
       },
     );
     _ketukan = ref.read(pushHpProvider).ketukan.listen(_bukaDariPush);
@@ -56,6 +62,18 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
       }
       tawarkanPush(context, ref);
     });
+    if (ref.read(sesiProvider).value is StafMasuk) {
+      ref.read(kameraHpProvider).bersihkanSisa().then((_) => _lanjutkanAbsen());
+    }
+  }
+
+  /// Android bisa mematikan app selama kamera terbuka. Fotonya tidak hilang, jadi alurnya dibuka lagi.
+  Future<void> _lanjutkanAbsen() async {
+    if (!mounted || ref.read(sesiProvider).value is! StafMasuk) return;
+    final terputus = await pulihkanAbsen(ref.read(kameraHpProvider));
+    if (terputus == null || !mounted) return;
+    final IsianAbsen(:mode, :idSusulan) = terputus.isian;
+    context.go(Rute.absen(mode, idSusulan), extra: terputus);
   }
 
   void _bukaDariPush(KetukanPush ketukan) {

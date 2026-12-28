@@ -6,6 +6,7 @@ import '../../data/repositories/anak_repository.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/services/akun_google.dart';
 import '../../data/services/galat_api.dart';
+import '../../data/services/kamera_hp.dart';
 import '../../data/services/klien_api.dart';
 import '../../data/services/pembuka_berkas.dart';
 import '../../data/services/penyimpanan.dart';
@@ -174,6 +175,7 @@ class SesiViewModel extends AsyncNotifier<Sesi> {
     unawaited(ref.read(pushHpProvider).lupakan());
     await _penyimpanan.kosongkan();
     await ref.read(pembukaBerkasProvider).bersihkan();
+    await ref.read(kameraHpProvider).buang();
     return BelumMasuk(
       pesan: switch (sebab?.kode) {
         null => null,

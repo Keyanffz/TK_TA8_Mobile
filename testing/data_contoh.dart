@@ -303,3 +303,92 @@ Map<String, dynamic> dataAnakContoh({bool lengkap = false}) => {
     'wali': null,
   },
 };
+
+/// Dari balasan `GET /absensi/hari-ini` BE lokal. [jam] adalah jam server hari Senin, 28 Desember 2026.
+Map<String, dynamic> absensiHariIniContoh({
+  String jam = '07:00',
+  Map<String, dynamic>? masuk,
+  Map<String, dynamic>? pulang,
+  bool hariKerja = true,
+  bool libur = false,
+  String? tanggalMulai = '2026-12-01',
+  Map<String, dynamic>? lokasi = const {
+    'latitude': -6.9903,
+    'longitude': 110.4229,
+  },
+  List<Map<String, dynamic>> susulan = const [],
+}) {
+  bool di(String buka, String tutup) =>
+      hariKerja && jam.compareTo(buka) >= 0 && jam.compareTo(tutup) <= 0;
+  return {
+    'tanggal': '2026-12-28',
+    'waktu_server': '2026-12-28T$jam:10+07:00',
+    'hari_kerja': hariKerja,
+    'tanggal_libur': libur,
+    'tanggal_mulai': tanggalMulai,
+    'lokasi': lokasi,
+    'radius_meter': 100,
+    'batas_akurasi_meter': 100,
+    'masuk': {
+      'buka': '06:30',
+      'batas_terlambat': '07:15',
+      'tutup': '09:00',
+      'terbuka': di('06:30', '09:00'),
+      'absensi': masuk,
+    },
+    'pulang': {
+      'buka': '11:00',
+      'tutup': '15:00',
+      'terbuka': di('11:00', '15:00'),
+      'absensi': pulang,
+      'boleh_lebih_awal':
+          hariKerja &&
+          jam.compareTo('11:00') < 0 &&
+          pulang == null &&
+          const ['hadir', 'terlambat'].contains(masuk?['status']),
+    },
+    'susulan': susulan,
+  };
+}
+
+Map<String, dynamic> absensiContoh({
+  int id = 40,
+  String tanggal = '2026-12-28',
+  String jenis = 'masuk',
+  String? status = 'hadir',
+  String? jam = '06:58',
+  String? keterangan,
+  bool pulangAwal = false,
+  bool susulan = false,
+  String? catatan,
+}) => {
+  'id': id,
+  'user_id': 3,
+  'tanggal': tanggal,
+  'jenis': jenis,
+  'status': jenis == 'pulang' ? null : status,
+  'waktu': jam == null ? null : '${tanggal}T$jam:20+07:00',
+  'latitude': -6.9903,
+  'longitude': 110.4229,
+  'akurasi_meter': 12,
+  'jarak_meter': 11,
+  'ada_foto': jam != null,
+  'keterangan': keterangan,
+  'pulang_awal': pulangAwal,
+  'susulan': susulan,
+  'lampiran': null,
+  'catatan_koreksi': catatan,
+  'dikoreksi_oleh': catatan == null ? null : {'id': 1, 'nama': 'Siti Aminah'},
+  'dikoreksi_at': catatan == null ? null : '${tanggal}T12:00:00+07:00',
+};
+
+Map<String, dynamic> susulanContoh({int id = 5, String jenis = 'masuk'}) => {
+  'id': id,
+  'user_id': 3,
+  'tanggal': '2026-12-26',
+  'jenis': jenis,
+  'catatan': 'Wifi sekolah mati',
+  'berlaku_sampai': '2026-12-28T23:59:59+07:00',
+  'dipakai_at': null,
+  'diberikan_oleh': {'id': 1, 'nama': 'Siti Aminah'},
+};

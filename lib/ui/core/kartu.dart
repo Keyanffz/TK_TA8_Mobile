@@ -60,6 +60,42 @@ class Grup extends StatelessWidget {
   }
 }
 
+/// Catatan di dalam `KartuUtama`: ikon, satu atau dua kalimat, dan tombol kalau ada yang bisa dilakukan.
+class KotakCatatan extends StatelessWidget {
+  const KotakCatatan(this.teks, {required this.ikon, this.tombol, super.key});
+
+  final String teks;
+  final Widget ikon;
+  final Widget? tombol;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: Warna.latarMenu,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ikon,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(teks, style: Theme.of(context).textTheme.bodyMedium),
+                ?tombol,
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 /// Lingkaran 40 di kiri baris atau kartu: ikon status, atau huruf awal nama.
 class Bulatan extends StatelessWidget {
   const Bulatan({

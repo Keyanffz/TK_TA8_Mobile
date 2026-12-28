@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/models/absensi.dart' show ModeAbsen;
 import '../ui/sesi/sesi_view_model.dart';
 
 abstract final class Rute {
@@ -8,6 +9,7 @@ abstract final class Rute {
   static const gantiPassword = '/ganti-password';
   static const lengkapiProfil = '/lengkapi-profil';
   static const beranda = '/';
+  static const riwayatAbsensi = '/absen/riwayat';
   static const tagihan = '/tagihan';
   static const riwayatPembayaran = '/tagihan/riwayat';
   static const kabar = '/kabar';
@@ -21,6 +23,8 @@ abstract final class Rute {
   static const versi = '/akun/versi';
   static const tambahAnak = '/akun/tambah-anak';
 
+  static String absen(ModeAbsen mode, [int? idSusulan]) =>
+      ['/absen/${mode.path}', ?idSusulan].join('/');
   static String detailTagihan(int id) => '/tagihan/$id';
   static String detailKegiatan(int id) => '/kabar/kegiatan/$id';
   static String detailPengumuman(int id) => '/kabar/pengumuman/$id';
@@ -33,6 +37,8 @@ abstract final class Rute {
     lengkapiProfil,
   };
 
+  static bool _hanyaStaf(String lokasi) => lokasi.startsWith('/absen/');
+
   static bool _hanyaWali(String lokasi) =>
       lokasi.startsWith(tagihan) ||
       (lokasi.startsWith('$akun/') && lokasi != versi);
@@ -40,6 +46,10 @@ abstract final class Rute {
 
 /// Halaman app untuk path web di notifikasi, atau null kalau halamannya hanya ada di web.
 String? ruteDariWeb(String path) {
+  // Bulannya tidak diikuti: riwayat dibuka di bulan ini.
+  if (path.split('?').first == '/mudarris/absensi/riwayat') {
+    return Rute.riwayatAbsensi;
+  }
   final cocok = RegExp(r'^/(dashboard|mudarris)/([a-z-]+)(?:/(\d+))?/?$')
       .firstMatch(path.split('?').first);
   final id = int.tryParse(cocok?[3] ?? '');
@@ -49,6 +59,7 @@ String? ruteDariWeb(String path) {
     ('kegiatan', null) => Rute.semuaKegiatan,
     ('kegiatan', final id?) => Rute.detailKegiatan(id),
     ('agenda', _) => Rute.semuaAgenda,
+    ('absensi', null) when cocok?[1] == 'mudarris' => Rute.beranda,
     // Halaman guru dan Kepala Sekolah yang lain masih hanya ada di web.
     _ when cocok?[1] == 'mudarris' => null,
     ('tagihan', null) => Rute.tagihan,
@@ -76,7 +87,9 @@ String? arahkan(AsyncValue<Sesi> sesi, String lokasi) {
     WaliMasuk(:final pengguna) when !pengguna.profilLengkap =>
       Rute.lengkapiProfil,
     WaliMasuk() =>
-      Rute._sebelumBeranda.contains(lokasi) ? Rute.beranda : lokasi,
+      Rute._sebelumBeranda.contains(lokasi) || Rute._hanyaStaf(lokasi)
+          ? Rute.beranda
+          : lokasi,
   };
   return tujuan == lokasi ? null : tujuan;
 }

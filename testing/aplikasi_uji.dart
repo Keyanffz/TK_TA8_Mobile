@@ -1,6 +1,8 @@
 import 'package:app/data/services/akun_google.dart';
 import 'package:app/data/services/galat_api.dart';
+import 'package:app/data/services/kamera_hp.dart';
 import 'package:app/data/services/klien_api.dart';
+import 'package:app/data/services/lokasi_hp.dart';
 import 'package:app/data/services/pembuka_berkas.dart';
 import 'package:app/data/services/pembuka_tautan.dart';
 import 'package:app/data/services/penyimpanan.dart';
@@ -13,6 +15,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'adaptor_palsu.dart';
+import 'hp_palsu.dart';
 import 'pembuka_palsu.dart';
 import 'penyimpanan_palsu.dart';
 import 'push_palsu.dart';
@@ -25,6 +28,8 @@ Widget aplikasiUji(
   PembukaTautan tautan = const PembukaTautan(),
   PushPalsu? push,
   Future<String?> Function()? google,
+  LokasiPalsu? lokasi,
+  KameraPalsu? kamera,
 }) => ProviderScope(
   retry: jedaCobaUlang,
   overrides: [
@@ -39,6 +44,8 @@ Widget aplikasiUji(
     akunGoogleProvider.overrideWithValue(
       AkunGoogle(google ?? () async => 'id-token-google'),
     ),
+    lokasiHpProvider.overrideWithValue(lokasi ?? LokasiPalsu()),
+    kameraHpProvider.overrideWithValue(kamera ?? KameraPalsu()),
     versiTerpasangProvider.overrideWithValue(
       const VersiApp(nama: '1.0.0', kode: 1),
     ),

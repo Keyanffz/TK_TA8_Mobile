@@ -35,6 +35,7 @@ void main() {
     '/dashboard':
         beranda ??
         (peran == 'guru' ? berandaGuruContoh() : berandaKepalaSekolahContoh()),
+    '/absensi/hari-ini': absensiHariIniContoh(),
     '/notifikasi/belum-dibaca': {'jumlah': 0},
     '/notifikasi': <Object>[],
     '/kegiatan': <Object>[],
@@ -173,7 +174,9 @@ void main() {
       );
     });
 
-    testWidgets('tidak ada yang tertunda', (tester) async {
+    testWidgets('bagian perlu tindakan tidak tampil kalau kosong', (
+      tester,
+    ) async {
       await buka(
         tester,
         sudahMasuk: true,
@@ -184,10 +187,8 @@ void main() {
           ),
         ),
       );
-      expect(
-        find.text('Tidak ada yang menunggu tindakan Anda'),
-        findsOneWidget,
-      );
+      expect(find.text('Sekolah'), findsOneWidget);
+      expect(find.text('Perlu tindakan Anda'), findsNothing);
     });
   });
 
@@ -246,7 +247,10 @@ void main() {
       sudahMasuk: true,
       balas: backend(isi(beranda: berandaGuruContoh(kelas: const []))),
     );
-    expect(find.textContaining('belum mengampu kelas'), findsOneWidget);
+    expect(
+      find.textContaining('Kepala Sekolah yang menentukan wali kelas'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('pengumuman yang masih draf tetap bisa ditampilkan', (
