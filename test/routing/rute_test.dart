@@ -23,6 +23,10 @@ void main() {
     ),
   );
 
+  const kepalaSekolahMasuk = AsyncData<Sesi>(
+    StafMasuk(Staf(nama: 'Siti', email: 'siti@gmail.com', kepalaSekolah: true)),
+  );
+
   for (final (nama, sesi, lokasi, tujuan) in [
     ('sesi masih dimuat', const AsyncLoading<Sesi>(), '/', Rute.pembuka),
     ('belum masuk', belumMasuk, '/', Rute.masuk),
@@ -49,6 +53,16 @@ void main() {
     ('guru membuka tagihan', guruMasuk, '/tagihan/12', Rute.beranda),
     ('guru membuka profil wali', guruMasuk, Rute.profil, Rute.beranda),
     ('guru membuka versi aplikasi', guruMasuk, Rute.versi, null),
+    ('guru membuka kelas', guruMasuk, Rute.kelas, null),
+    ('guru membuka data murid', guruMasuk, '/kelas/murid/5', null),
+    ('wali membuka kelas', masuk(), Rute.kelas, Rute.beranda),
+    ('wali membuka data murid', masuk(), '/kelas/murid/5', Rute.beranda),
+    (
+      'Kepala Sekolah membuka kelas',
+      kepalaSekolahMasuk,
+      Rute.kelas,
+      Rute.beranda,
+    ),
     ('guru membuka pengumuman', guruMasuk, '/kabar/pengumuman/7', null),
   ]) {
     test(nama, () => expect(arahkan(sesi, lokasi), tujuan));

@@ -138,12 +138,15 @@ class Halaman extends StatelessWidget {
 /// Isi halaman yang bergulir di bawah blok hijau: kartu [utama] dulu, lalu [lainnya].
 class GulirHalaman extends StatelessWidget {
   const GulirHalaman({
+    this.kepala,
     this.utama,
     this.lainnya = const [],
     this.jarakAtas = 20,
     super.key,
   });
 
+  /// Pemilih bulan atau tanggal yang ikut bergulir, untuk layar yang terlalu pendek untuk menahannya di atas.
+  final Widget? kepala;
   final Widget? utama;
   final List<Widget> lainnya;
   final double jarakAtas;
@@ -153,6 +156,7 @@ class GulirHalaman extends StatelessWidget {
     physics: const AlwaysScrollableScrollPhysics(),
     padding: EdgeInsets.fromLTRB(20, jarakAtas, 20, 24),
     children: [
+      ?kepala,
       if (utama != null) ...[utama!, const SizedBox(height: 24)],
       ...lainnya,
     ],
@@ -166,6 +170,7 @@ class IsiDariBackend<T> extends StatelessWidget {
     required this.nilai,
     required this.muatUlang,
     required this.lainnya,
+    this.kepala,
     this.utama,
     this.jarakAtas = 20,
     super.key,
@@ -173,6 +178,9 @@ class IsiDariBackend<T> extends StatelessWidget {
 
   final AsyncValue<T> nilai;
   final Future<void> Function() muatUlang;
+
+  /// Lihat [GulirHalaman.kepala]. Tetap ada selama memuat dan saat galat.
+  final Widget? kepala;
   final Widget Function(T data)? utama;
   final double jarakAtas;
   final List<Widget> Function(T data) lainnya;
@@ -188,6 +196,7 @@ class IsiDariBackend<T> extends StatelessWidget {
       return RefreshIndicator(
         onRefresh: () => _tarik(context),
         child: GulirHalaman(
+          kepala: kepala,
           utama: utama?.call(data),
           lainnya: lainnya(data),
           jarakAtas: jarakAtas,
@@ -208,7 +217,7 @@ class IsiDariBackend<T> extends StatelessWidget {
         ),
       },
     );
-    return GulirHalaman(utama: pengganti, jarakAtas: jarakAtas);
+    return GulirHalaman(kepala: kepala, utama: pengganti, jarakAtas: jarakAtas);
   }
 
   Future<void> _tarik(BuildContext context) async {

@@ -2,6 +2,26 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Fase 8, tab Kelas untuk guru
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/domain/models/kelas.dart` | baru | murid kelas, absensi satu tanggal (tersimpan dan isian), rekap bulanan |
+| `lib/data/repositories/kelas_repository.dart` | baru | murid, absensi, simpan semua murid aktif, rekap |
+| `lib/ui/kelas/` | baru | halaman Kelas, isian absensi, rekap, data murid dengan telepon dan WhatsApp, peringatan belum disimpan |
+| `lib/ui/menu/menu_utama.dart`, `lib/routing/` | ubah | tab kedua per peran, `/kelas` khusus guru, tombol kembali bertanya kalau ada isian |
+| `lib/ui/staf/beranda_guru_screen.dart` | ubah | baris kelas bisa diketuk dan menyebut absensi hari ini sudah atau belum dicatat |
+| `lib/ui/sesi/tombol_keluar.dart` | ubah | keluar bertanya kalau ada absensi yang belum disimpan |
+| `lib/domain/models/data_anak.dart`, `lib/utils/format.dart` | ubah | kontak wali tanpa nomor dobel, `nomorWhatsApp`, `hariIniDiSekolah` |
+| `lib/ui/core/pil_bagian.dart`, `tombol_pilih.dart`, `lib/ui/akun/rincian_anak.dart` | baru | dipisah dari Kabar, tombol anak, dan Data Anak supaya dipakai bersama |
+| `lib/ui/core/kartu.dart`, `pemilih_bulan.dart`, `halaman.dart`, `lencana_status.dart`, `tema/tema.dart` | ubah | `KotakKosong`, `KepalaNama`, `PemilihTanggal`, `kepala` yang ikut bergulir, lencana absensi murid, tema `SegmentedButton`; bulan yang dipilih jadi simpul sendiri bagi pembaca layar |
+| `lib/ui/kabar/kabar_screen.dart`, `lib/ui/beranda/pemilih_anak.dart`, `lib/ui/akun/akun_screen.dart`, `data_anak_screen.dart`, `lib/ui/staf/akun_staf_screen.dart`, `lib/ui/absensi/riwayat_absensi_screen.dart` | ubah | memakai komponen yang dipisah, tampilannya sama |
+| `test/domain/kelas_test.dart`, `data_anak_test.dart`, `test/data/kelas_repository_test.dart`, `test/ui/kelas/` | baru | model, repository, ViewModel, dan tiap halaman |
+| `test/ui/staf_test.dart`, `test/routing/rute_test.dart`, `test/utils/format_test.dart`, `testing/data_contoh.dart` | ubah | tab per peran, rute kelas, nomor WhatsApp, data contoh kelas |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md`, `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | pola baru dan keputusan menu tiap peran |
+
+Tanpa paket dan izin Android baru.
+
 ## 2026-12-28: Animasi saat mengisi dan mengirim
 
 | File | Jenis | Ringkasan |

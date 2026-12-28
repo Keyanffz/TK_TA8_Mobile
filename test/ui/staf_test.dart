@@ -86,12 +86,18 @@ void main() {
     expect(find.text('14 murid'), findsOneWidget);
   });
 
-  testWidgets('menu guru tanpa Tagihan, dan tab lainnya membuka halamannya', (
+  List<String> tab(WidgetTester tester) => [
+    for (final t in tester.widgetList<NavigationDestination>(
+      find.byType(NavigationDestination),
+    ))
+      t.label,
+  ];
+
+  testWidgets('menu guru berisi Kelas, dan tab lainnya membuka halamannya', (
     tester,
   ) async {
     await buka(tester, sudahMasuk: true);
-    expect(find.byType(NavigationDestination), findsNWidgets(3));
-    expect(find.text('Tagihan'), findsNothing);
+    expect(tab(tester), ['Beranda', 'Kelas', 'Kabar', 'Akun']);
 
     await ketuk(tester, 'Kabar');
     expect(find.text('Belum ada kegiatan kelas.'), findsOneWidget);
@@ -165,7 +171,7 @@ void main() {
       await buka(tester, balas: backend(isi(peran: 'super_admin')));
       await ketuk(tester, 'Masuk dengan Google');
       expect(find.text('Perlu tindakan Anda'), findsOneWidget);
-      expect(find.byType(NavigationDestination), findsNWidgets(3));
+      expect(tab(tester), ['Beranda', 'Kabar', 'Akun']);
 
       await ketuk(tester, 'Akun');
       expect(

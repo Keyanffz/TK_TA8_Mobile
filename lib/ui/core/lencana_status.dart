@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/absensi.dart';
+import '../../domain/models/kelas.dart';
 import '../../domain/models/tagihan.dart';
 import 'kartu.dart';
 import 'tema/warna.dart';
@@ -34,6 +35,12 @@ enum _Nada {
     StatusAbsensi.izin || StatusAbsensi.sakit || StatusAbsensi.lain => netral,
   };
 
+  factory _Nada.absensiMurid(StatusAbsensiMurid status) => switch (status) {
+    StatusAbsensiMurid.hadir => sukses,
+    StatusAbsensiMurid.alpa => bahaya,
+    StatusAbsensiMurid.izin || StatusAbsensiMurid.sakit => netral,
+  };
+
   final Color warna;
   final Color latar;
   final IconData ikon;
@@ -51,6 +58,15 @@ class LencanaStatus extends StatelessWidget {
   LencanaStatus.absensi(StatusAbsensi status, {super.key})
     : label = status.label,
       _nada = _Nada.absensi(status);
+
+  LencanaStatus.absensiMurid(StatusAbsensiMurid status, {super.key})
+    : label = status.label,
+      _nada = _Nada.absensiMurid(status);
+
+  /// Absensi murid satu kelas di satu tanggal.
+  const LencanaStatus.tercatat({required bool sudah, super.key})
+    : label = sudah ? 'Sudah dicatat' : 'Belum dicatat',
+      _nada = sudah ? _Nada.sukses : _Nada.menunggu;
 
   final String label;
   final _Nada _nada;

@@ -5,12 +5,11 @@ import '../../config/konfigurasi.dart';
 import '../../data/repositories/anak_repository.dart';
 import '../../data/services/pembuka_tautan.dart';
 import '../../domain/models/data_anak.dart';
-import '../../utils/format.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
-import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
+import 'rincian_anak.dart';
 
 final dataAnakProvider = FutureProvider.autoDispose.family<DataAnak, int>(
   (ref, id) => ref.watch(anakRepositoryProvider).detail(id),
@@ -39,28 +38,7 @@ class DataAnakScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MergeSemantics(
-            child: Row(
-              children: [
-                Bulatan.inisial(a.namaLengkap),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(a.namaLengkap, style: huruf.titleLarge),
-                      Text(
-                        a.keterangan,
-                        style: huruf.bodyMedium?.copyWith(
-                          color: Warna.teksRedup,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          KepalaNama(a.namaLengkap, keterangan: a.keterangan),
           if (!a.lengkap) ...[
             const SizedBox(height: 16),
             Text(
@@ -89,22 +67,8 @@ class DataAnakScreen extends ConsumerWidget {
 
   List<Widget> _lainnya(BuildContext context, DataAnak a) {
     final huruf = Theme.of(context).textTheme;
-    final lahir = formatTanggal(a.tanggalLahir);
-    final tempat = a.tempatLahir;
     return [
-      Grup.menyatu([
-        if (a.nis case final nis?)
-          BarisRincian('NIS', nis, gaya: hurufKode)
-        else
-          const BarisRincian('NIS', 'Belum diisi sekolah'),
-        BarisRincian('Jenis kelamin', a.jenisKelamin),
-        BarisRincian('Lahir', tempat == null ? lahir : '$tempat, $lahir'),
-        if (a.alamat case final alamat?) BarisRincian('Alamat', alamat),
-        if (a.riwayatPenyakit case final penyakit?)
-          BarisRincian('Riwayat penyakit', penyakit),
-        if (a.catatanKhusus case final catatan?)
-          BarisRincian('Catatan khusus', catatan),
-      ]),
+      RincianAnak(a),
       if (a.ayah != null || a.ibu != null) ...[
         const SizedBox(height: 24),
         Text('Orang tua', style: huruf.titleLarge),

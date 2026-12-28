@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +8,7 @@ import '../core/daftar_bertahap.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/pemilih_bulan.dart';
-import '../core/tema/warna.dart';
+import '../core/pil_bagian.dart';
 import '../notifikasi/lonceng.dart';
 import '../sesi/sesi_view_model.dart';
 import 'baris_agenda.dart';
@@ -42,7 +41,7 @@ class _KabarScreenState extends State<KabarScreen>
   late final _pengendali = TabController(
     length: BagianKabar.values.length,
     initialIndex: widget.bagian?.index ?? 0,
-    animationDuration: const Duration(milliseconds: 250),
+    animationDuration: lamaGeserBagian,
     vsync: this,
   );
 
@@ -63,77 +62,22 @@ class _KabarScreenState extends State<KabarScreen>
 
   @override
   Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
-    final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 11;
     return Halaman(
       judul: 'Kabar',
       aksi: const Lonceng(),
-      bawah: TabBar(
-        controller: _pengendali,
-        onTap: (_) {
-          if (_pengendali.indexIsChanging) HapticFeedback.selectionClick();
-        },
-        isScrollable: hurufBesar,
-        tabAlignment: hurufBesar ? TabAlignment.start : TabAlignment.fill,
-        dividerColor: Colors.transparent,
-        indicatorSize: TabBarIndicatorSize.tab,
-        indicator: BoxDecoration(
-          color: Warna.kartu,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        splashBorderRadius: BorderRadius.circular(24),
-        labelPadding: EdgeInsets.symmetric(horizontal: hurufBesar ? 16 : 4),
-        labelColor: Warna.hijauTua,
-        unselectedLabelColor: Colors.white,
-        labelStyle: huruf.labelLarge,
-        unselectedLabelStyle: huruf.labelLarge,
-        tabs: [for (final b in BagianKabar.values) Tab(text: b.label)],
-      ),
+      bawah: PilBagian(_pengendali, [
+        for (final b in BagianKabar.values) b.label,
+      ]),
       isi: TabBarView(
         controller: _pengendali,
         children: const [
-          _Tetap(child: _Kegiatan()),
-          _Tetap(child: _Pengumuman()),
-          _Tetap(child: _Agenda()),
+          BagianTetap(child: _Kegiatan()),
+          BagianTetap(child: _Pengumuman()),
+          BagianTetap(child: _Agenda()),
         ],
       ),
     );
   }
-}
-
-/// Bagian yang sudah dibuka tidak dimuat ulang saat digeser kembali.
-class _Tetap extends StatefulWidget {
-  const _Tetap({required this.child});
-
-  final Widget child;
-
-  @override
-  State<_Tetap> createState() => _TetapState();
-}
-
-class _TetapState extends State<_Tetap> with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
-  @override
-  Widget build(BuildContext context) {
-    super.build(context);
-    return widget.child;
-  }
-}
-
-class _Kosong extends StatelessWidget {
-  const _Kosong(this.teks);
-
-  final String teks;
-
-  @override
-  Widget build(BuildContext context) => Grup([
-    Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(teks, style: Theme.of(context).textTheme.bodyLarge),
-    ),
-  ]);
 }
 
 class _Kegiatan extends ConsumerWidget {
@@ -145,7 +89,7 @@ class _Kegiatan extends ConsumerWidget {
     muatUlang: () => ref.refresh(daftarKegiatanProvider.future),
     lainnya: (data) => [
       if (data.isi.isEmpty)
-        _Kosong(
+        KotakKosong(
           ref.watch(sesiProvider).value is StafMasuk
               ? 'Belum ada kegiatan kelas.'
               : 'Belum ada kegiatan. Foto dan cerita kegiatan kelas dari guru akan muncul di sini.',
@@ -173,7 +117,7 @@ class _Pengumuman extends ConsumerWidget {
     muatUlang: () => ref.refresh(daftarPengumumanProvider.future),
     lainnya: (data) => [
       if (data.isi.isEmpty)
-        const _Kosong('Belum ada pengumuman dari sekolah.')
+        const KotakKosong('Belum ada pengumuman dari sekolah.')
       else
         Grup([
           for (final p in data.isi)
@@ -218,7 +162,7 @@ class _AgendaState extends ConsumerState<_Agenda> {
           jarakAtas: 12,
           lainnya: (agenda) => [
             if (agenda.isEmpty)
-              const _Kosong('Tidak ada agenda sekolah di bulan ini.')
+              const KotakKosong('Tidak ada agenda sekolah di bulan ini.')
             else
               Grup([
                 for (final a in agenda) BarisAgenda(a, denganDeskripsi: true),

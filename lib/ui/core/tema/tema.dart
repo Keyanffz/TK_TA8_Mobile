@@ -131,6 +131,17 @@ final temaTk = ThemeData(
       minimumSize: const Size(48, 48),
     ),
   ),
+  segmentedButtonTheme: SegmentedButtonThemeData(
+    style: SegmentedButton.styleFrom(
+      foregroundColor: Warna.teks,
+      selectedForegroundColor: Colors.white,
+      selectedBackgroundColor: Warna.hijau,
+      side: const BorderSide(color: Warna.garisIsian),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      minimumSize: const Size(48, 48),
+    ),
+  ),
   filledButtonTheme: FilledButtonThemeData(
     style: FilledButton.styleFrom(
       minimumSize: const Size(64, 48),

@@ -1,13 +1,13 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/pengguna.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
+import '../core/tombol_pilih.dart';
 import '../sesi/sesi_view_model.dart';
 
-/// Anak yang datanya sedang ditampilkan, di pojok kanan atas. Menunya hanya ada kalau anaknya lebih dari satu.
+/// Anak yang datanya sedang ditampilkan, lewat `aksi` di `Halaman`.
 class PemilihAnak extends ConsumerWidget {
   const PemilihAnak(this.sesi, {super.key});
 
@@ -17,65 +17,13 @@ class PemilihAnak extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final aktif = sesi.anakAktif;
     if (aktif == null) return const SizedBox.shrink();
-    final semua = sesi.pengguna.anak;
-    final bisaGanti = semua.length > 1;
-    final isi = Padding(
-      padding: EdgeInsets.fromLTRB(6, 6, bisaGanti ? 10 : 18, 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(child: _Anak(aktif, satuBaris: true)),
-          if (bisaGanti) ...[
-            const SizedBox(width: 4),
-            const Icon(Icons.expand_more_rounded, color: Warna.hijauTua),
-          ],
-        ],
-      ),
-    );
-    return Material(
-      color: Warna.kartu,
-      borderRadius: BorderRadius.circular(28),
-      clipBehavior: Clip.antiAlias,
-      child: bisaGanti
-          ? Semantics(
-              container: true,
-              button: true,
-              child: PopupMenuButton<int>(
-                tooltip: 'Ganti anak',
-                position: PopupMenuPosition.under,
-                offset: const Offset(0, 8),
-                constraints: const BoxConstraints(minWidth: 220, maxWidth: 320),
-                onSelected: (id) {
-                  HapticFeedback.selectionClick();
-                  ref.read(sesiProvider.notifier).pilihAnak(id);
-                },
-                itemBuilder: (_) => [
-                  for (final anak in semua)
-                    PopupMenuItem(
-                      value: anak.id,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      child: Semantics(
-                        selected: anak.id == aktif.id,
-                        child: Row(
-                          children: [
-                            Expanded(child: _Anak(anak)),
-                            if (anak.id == aktif.id)
-                              const Icon(
-                                Icons.check_rounded,
-                                color: Warna.hijauTua,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-                child: isi,
-              ),
-            )
-          : MergeSemantics(child: isi),
+    return TombolPilih(
+      pilihan: sesi.pengguna.anak,
+      aktif: aktif,
+      tampil: _Anak.new,
+      tooltip: 'Ganti anak',
+      jarakKiri: 6,
+      saatPilih: (anak) => ref.read(sesiProvider.notifier).pilihAnak(anak.id),
     );
   }
 }
@@ -93,7 +41,7 @@ class BelumAdaAnak extends StatelessWidget {
 }
 
 class _Anak extends StatelessWidget {
-  const _Anak(this.anak, {this.satuBaris = false});
+  const _Anak(this.anak, {required this.satuBaris});
 
   final Anak anak;
   final bool satuBaris;

@@ -60,6 +60,54 @@ class Grup extends StatelessWidget {
   }
 }
 
+/// Satu kalimat pengganti daftar yang kosong atau tidak bisa ditampilkan.
+class KotakKosong extends StatelessWidget {
+  const KotakKosong(this.teks, {super.key});
+
+  final String teks;
+
+  @override
+  Widget build(BuildContext context) => Grup([
+    Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(teks, style: Theme.of(context).textTheme.bodyLarge),
+    ),
+  ]);
+}
+
+/// Pemilik halaman di `KartuUtama`: huruf awal, nama, dan satu keterangan.
+class KepalaNama extends StatelessWidget {
+  const KepalaNama(this.nama, {required this.keterangan, super.key});
+
+  final String nama;
+  final String keterangan;
+
+  @override
+  Widget build(BuildContext context) {
+    final huruf = Theme.of(context).textTheme;
+    return MergeSemantics(
+      child: Row(
+        children: [
+          Bulatan.inisial(nama),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(nama, style: huruf.titleLarge),
+                Text(
+                  keterangan,
+                  style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Catatan di dalam `KartuUtama`: ikon, satu atau dua kalimat, dan tombol kalau ada yang bisa dilakukan.
 class KotakCatatan extends StatelessWidget {
   const KotakCatatan(this.teks, {required this.ikon, this.tombol, super.key});

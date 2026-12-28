@@ -282,7 +282,11 @@ Map<String, dynamic> notifikasiContoh({
   'created_at': '2026-12-20T07:30:00+07:00',
 };
 
-Map<String, dynamic> dataAnakContoh({bool lengkap = false}) => {
+Map<String, dynamic> dataAnakContoh({
+  bool lengkap = false,
+  List<Map<String, dynamic>> wali = const [],
+  Map<String, dynamic>? orangTua,
+}) => {
   'id': 1,
   'nis': 'TA20260001',
   'nama_lengkap': 'Asman Contoh',
@@ -297,11 +301,101 @@ Map<String, dynamic> dataAnakContoh({bool lengkap = false}) => {
   'catatan_khusus': 'Alergi udang',
   'data_lengkap': lengkap,
   'nik': '3374000000000001',
-  'orang_tua': {
-    'ayah': {'nama': 'Budi', 'no_hp': '081200000001'},
-    'ibu': {'nama': 'Sri', 'no_hp': null},
-    'wali': null,
-  },
+  'orang_tua':
+      orangTua ??
+      {
+        'ayah': {'nama': 'Budi', 'no_hp': '081200000001'},
+        'ibu': {'nama': 'Sri', 'no_hp': null},
+        'wali': null,
+      },
+  'wali': wali,
+};
+
+/// Satu akun wali di `wali` balasan `GET /murid/{id}`.
+Map<String, dynamic> waliContoh({
+  String nama = 'Sri Wahyuni',
+  String hubungan = 'ibu',
+  String? noHp = '081200000002',
+  bool utama = true,
+}) => {
+  'id': 1,
+  'nama': nama,
+  'email': null,
+  'username': 'TA20260001',
+  'no_hp': noHp,
+  'hubungan': hubungan,
+  'is_kontak_utama': utama,
+  'tertaut_at': '2026-07-10T08:00:00+07:00',
+};
+
+const muridContoh = ['Asman Contoh', 'Bilqis Contoh', 'Citra Contoh'];
+
+/// Dari balasan `GET /kelas/{id}` BE lokal. Id murid urut dari 1. [pindah] tetap ada di daftar dengan status keluar.
+Map<String, dynamic> kelasContoh({
+  int id = 1,
+  String nama = 'TK A1',
+  List<String> murid = muridContoh,
+  Set<int> pindah = const {},
+}) => {
+  'id': id,
+  'nama': nama,
+  'tingkat': 'A',
+  'kapasitas': 30,
+  'jumlah_murid': murid.length - pindah.length,
+  'tahun_ajaran': {'id': 1, 'nama': '2026/2027', 'is_aktif': true},
+  'wali_kelas': {'id': 2, 'nama': 'Sari Wulandari'},
+  'guru_pendamping': null,
+  'created_at': '2026-07-01T08:00:00+07:00',
+  'murid': [
+    for (final (i, m) in murid.indexed)
+      {
+        'id': i + 1,
+        'nis': 'TA2026000${i + 1}',
+        'nama_lengkap': m,
+        'nama_panggilan': m.split(' ').first,
+        'jenis_kelamin': 'P',
+        'status': 'aktif',
+        'status_kelas': pindah.contains(i + 1) ? 'keluar' : 'aktif',
+        'foto_url': null,
+      },
+  ],
+};
+
+/// Dari balasan `GET /kelas/{id}/absensi-murid` BE lokal. [status] kosong kalau belum dicatat.
+Map<String, dynamic> absensiMuridContoh({
+  String tanggal = '2026-12-28',
+  String? alasan,
+  List<String> murid = muridContoh,
+  Map<int, (String, String?)> status = const {},
+}) => {
+  'tanggal': tanggal,
+  'bisa_dicatat': alasan == null,
+  'alasan': alasan,
+  'murid': [
+    for (final (i, m) in murid.indexed)
+      {
+        'murid': {'id': i + 1, 'nis': 'TA2026000${i + 1}', 'nama_lengkap': m},
+        'status': status[i + 1]?.$1,
+        'keterangan': status[i + 1]?.$2,
+      },
+  ],
+};
+
+const semuaHadir = {1: ('hadir', null), 2: ('hadir', null), 3: ('hadir', null)};
+
+Map<String, dynamic> rekapMuridContoh({int hari = 18}) => {
+  'bulan': '2026-12',
+  'hari_tercatat': hari,
+  'murid': [
+    for (final (i, m) in muridContoh.indexed)
+      {
+        'murid': {'id': i + 1, 'nis': null, 'nama_lengkap': m},
+        'hadir': i == 2 ? 0 : hari - i,
+        'izin': 0,
+        'sakit': i == 1 ? 1 : 0,
+        'alpa': 0,
+      },
+  ],
 };
 
 /// Dari balasan `GET /absensi/hari-ini` BE lokal. [jam] adalah jam server hari Senin, 28 Desember 2026.

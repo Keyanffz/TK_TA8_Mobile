@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,8 @@ import '../absensi/absensi_view_model.dart';
 import '../akun/versi_view_model.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/titik_penanda.dart';
+import '../kelas/kelas_view_model.dart';
+import '../kelas/tinggalkan_isian.dart';
 import '../notifikasi/lonceng.dart';
 import '../notifikasi/notifikasi_view_model.dart';
 import '../notifikasi/push_view_model.dart';
@@ -33,6 +36,9 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
   late final AppLifecycleListener _siklus;
   late final StreamSubscription<KetukanPush> _ketukan;
 
+  /// Tetap selama menu ini ada: menunya dibuang saat keluar, dan akun berikutnya mendapat yang baru.
+  late final Sesi? _sesi = ref.read(sesiProvider).value;
+
   @override
   void initState() {
     super.initState();
@@ -49,7 +55,10 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(daftarTagihanProvider)
           ..invalidate(detailTagihanProvider)
           ..invalidate(riwayatPembayaranProvider)
-          ..invalidate(versiTerbaruProvider);
+          ..invalidate(versiTerbaruProvider)
+          ..invalidate(absensiKelasProvider)
+          ..invalidate(muridKelasProvider)
+          ..invalidate(rekapKelasProvider);
         ref.read(pushProvider.notifier).periksaLagi();
         _lanjutkanAbsen();
       },
@@ -93,11 +102,19 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
   Widget build(BuildContext context) {
     final cangkang = widget.cangkang;
     final belumDibaca = ref.watch(jumlahBelumDibacaProvider).value ?? 0;
-    final staf = ref.watch(sesiProvider).value is StafMasuk;
-    // Nomor cabang di router untuk tiap tujuan yang tampil.
-    final cabang = staf ? const [0, 2, 3] : const [0, 1, 2, 3];
     final artiTitik = ref.watch(adaUpdateProvider) ? 'Ada update' : null;
-    return Scaffold(
+    final belumDisimpan = ref.watch(belumDisimpanProvider) != null;
+    // Tab kedua berisi yang diurus tiap peran, dengan nomor cabangnya di router. Null kalau halamannya belum ada.
+    final urusan = switch (_sesi) {
+      WaliMasuk() => (cabang: 1, tujuan: _tagihan),
+      StafMasuk(:final staf) when !staf.kepalaSekolah => (
+        cabang: 4,
+        tujuan: _kelas(belumDisimpan: belumDisimpan),
+      ),
+      _ => null,
+    };
+    final cabang = [0, ?urusan?.cabang, 2, 3];
+    final menu = Scaffold(
       body: cangkang,
       bottomNavigationBar: NavigationBar(
         selectedIndex: cabang.indexOf(cangkang.currentIndex),
@@ -111,12 +128,7 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
             selectedIcon: Icon(Icons.home),
             label: 'Beranda',
           ),
-          if (!staf)
-            const NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long),
-              label: 'Tagihan',
-            ),
+          ?urusan?.tujuan,
           NavigationDestination(
             icon: LencanaJumlah(
               belumDibaca,
@@ -141,6 +153,30 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ),
         ],
       ),
+    );
+    return PopScope(
+      canPop: !belumDisimpan,
+      onPopInvokedWithResult: (sudah, _) async {
+        if (!sudah && await tinggalkanIsian(context, ref)) {
+          await SystemNavigator.pop();
+        }
+      },
+      child: menu,
+    );
+  }
+
+  static const _tagihan = NavigationDestination(
+    icon: Icon(Icons.receipt_long_outlined),
+    selectedIcon: Icon(Icons.receipt_long),
+    label: 'Tagihan',
+  );
+
+  static NavigationDestination _kelas({required bool belumDisimpan}) {
+    final arti = belumDisimpan ? 'Absensi belum disimpan' : null;
+    return NavigationDestination(
+      icon: TitikPenanda(arti, child: const Icon(Icons.groups_outlined)),
+      selectedIcon: TitikPenanda(arti, child: const Icon(Icons.groups)),
+      label: 'Kelas',
     );
   }
 }

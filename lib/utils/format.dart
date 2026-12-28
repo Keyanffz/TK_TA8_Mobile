@@ -67,6 +67,20 @@ String formatUkuran(int byte) {
 DateTime sekarangDiSekolah() =>
     DateTime.now().toUtc().add(const Duration(hours: 7));
 
+/// Tanggal hari ini di sekolah, tanpa jam.
+DateTime hariIniDiSekolah() {
+  final kini = sekarangDiSekolah();
+  return DateTime(kini.year, kini.month, kini.day);
+}
+
 /// Waktu dari backend dalam jam sekolah (WIB), apa pun zona waktu HP-nya.
 DateTime waktuSekolah(String iso) =>
     DateTime.parse(iso).toUtc().add(const Duration(hours: 7));
+
+/// "081234567890", "+62 812-3456-7890", dan "812 3456 7890" menjadi "6281234567890", bentuk yang diminta WhatsApp.
+/// Null kalau bukan nomor HP Indonesia, misalnya telepon rumah.
+String? nomorWhatsApp(String nomor) {
+  final angka = nomor.replaceAll(RegExp(r'\D'), '');
+  final hp = RegExp(r'^(?:(?:00)?62)?0?(8\d{8,13})$').firstMatch(angka)?[1];
+  return hp == null ? null : '62$hp';
+}

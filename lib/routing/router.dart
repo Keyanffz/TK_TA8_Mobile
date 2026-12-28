@@ -16,6 +16,8 @@ import '../ui/ganti_password/ganti_password_screen.dart';
 import '../ui/kabar/detail_kegiatan_screen.dart';
 import '../ui/kabar/detail_pengumuman_screen.dart';
 import '../ui/kabar/kabar_screen.dart';
+import '../ui/kelas/detail_murid_screen.dart';
+import '../ui/kelas/kelas_screen.dart';
 import '../ui/lengkapi_profil/lengkapi_profil_screen.dart';
 import '../ui/masuk/masuk_screen.dart';
 import '../ui/menu/menu_utama.dart';
@@ -137,6 +139,19 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   _detail('anak', Rute.akun, DataAnakScreen.new),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Rute.kelas,
+                builder: (_, keadaan) => KelasScreen(
+                  idKelas: int.tryParse(
+                    keadaan.uri.queryParameters['id'] ?? '',
+                  ),
+                ),
+                routes: [_detail('murid', Rute.kelas, DetailMuridScreen.new)],
               ),
             ],
           ),

@@ -1,10 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/models/beranda_guru.dart';
 import '../../domain/models/pengguna.dart';
+import '../../utils/format.dart';
 import '../beranda/bagian_kabar.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/baris.dart';
 import '../core/kartu.dart';
+import '../kelas/kelas_view_model.dart';
+import '../kelas/tinggalkan_isian.dart';
 import 'beranda_staf.dart';
 
 class BerandaGuruScreen extends StatelessWidget {
@@ -30,8 +35,7 @@ class BerandaGuruScreen extends StatelessWidget {
                 style: huruf.bodyLarge,
               ),
             ),
-          for (final k in beranda.kelas)
-            BarisRincian(k.nama, '${k.jumlahMurid} murid'),
+          for (final k in beranda.kelas) _BarisKelas(k),
         ]),
         const SizedBox(height: 24),
         ...bagianKabar(
@@ -41,6 +45,33 @@ class BerandaGuruScreen extends StatelessWidget {
           agenda: beranda.agenda,
         ),
       ],
+    );
+  }
+}
+
+class _BarisKelas extends ConsumerWidget {
+  const _BarisKelas(this.kelas);
+
+  final KelasDiampu kelas;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Lembar yang sama dengan tab Kelas, jadi membukanya dari sini tidak memuat lagi. Kalau gagal, cukup jumlah muridnya.
+    final absensi = ref
+        .watch(
+          absensiKelasProvider((kelas: kelas.id, tanggal: hariIniDiSekolah())),
+        )
+        .value;
+    final perluDicatat =
+        absensi != null && absensi.alasan == null && absensi.murid.isNotEmpty;
+    return BarisTautan(
+      judul: kelas.nama,
+      keterangan: [
+        '${kelas.jumlahMurid} murid',
+        if (perluDicatat)
+          'absensi hari ini ${absensi.tercatat ? 'sudah' : 'belum'} dicatat',
+      ].join(', '),
+      saatDiketuk: () => bukaKelas(context, ref, kelas.id),
     );
   }
 }

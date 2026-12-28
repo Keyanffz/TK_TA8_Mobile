@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Menu tiap peran dan tab Kelas
+- Perubahan: tab kedua berbeda tiap peran; tab Kelas untuk guru dengan pil Absensi, Murid, dan Rekap; daftar absensi dengan pilihan yang terbuka di bawah nama; tombol simpan menetap di bawah daftar; hadir bawaan dibedakan dari hadir yang tercatat
+- Alasan: kebutuhan tiap peran berbeda (permintaan Key). Absensi dibuka paling dulu karena dipakai tiap pagi di depan kelas, dan kelas yang semuanya hadir cukup dua ketukan dari Beranda
+- Tidak dipakai: empat tombol status di setiap baris seperti di web, karena 30 murid jadi dua kali lebih panjang dan mudah tersentuh saat menggulir. Foto murid, karena menampilkannya berarti menyimpannya di HP
+- Dampak: menu bawah, Beranda guru, tab Kelas. `PilBagian`, `TombolPilih`, `KepalaNama`, dan `KotakKosong` dipisah dari halaman lama tanpa mengubah tampilannya
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Animasi saat mengisi dan mengirim
 - Perubahan: tombol kirim punya putaran dan centang serta tetap hijau selama mengirim; pesan galat, kotak lokasi, kartu absen, dan pemuatan pertama berganti halus; getar pendek saat memilih dan saat galat
 - Alasan: Key ingin app terasa lebih hidup. Animasinya dipasang di komponen bersama dan hanya menjawab tindakan pengguna, supaya tidak jadi hiasan

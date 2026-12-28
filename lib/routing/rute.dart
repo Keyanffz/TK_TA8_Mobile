@@ -17,6 +17,7 @@ abstract final class Rute {
   static const semuaAgenda = '/kabar?bagian=agenda';
   static const semuaKegiatan = '/kabar?bagian=kegiatan';
   static const notifikasi = '/kabar/notifikasi';
+  static const kelas = '/kelas';
   static const akun = '/akun';
   static const profil = '/akun/profil';
   static const password = '/akun/password';
@@ -28,6 +29,8 @@ abstract final class Rute {
   static String detailTagihan(int id) => '/tagihan/$id';
   static String detailKegiatan(int id) => '/kabar/kegiatan/$id';
   static String detailPengumuman(int id) => '/kabar/pengumuman/$id';
+  static String kelasDiampu(int id) => '/kelas?id=$id';
+  static String muridKelas(int id) => '/kelas/murid/$id';
   static String dataAnak(int id) => '/akun/anak/$id';
 
   static const _sebelumBeranda = {
@@ -38,6 +41,8 @@ abstract final class Rute {
   };
 
   static bool _hanyaStaf(String lokasi) => lokasi.startsWith('/absen/');
+
+  static bool _hanyaGuru(String lokasi) => lokasi.startsWith(kelas);
 
   static bool _hanyaWali(String lokasi) =>
       lokasi.startsWith(tagihan) ||
@@ -78,8 +83,10 @@ String? arahkan(AsyncValue<Sesi> sesi, String lokasi) {
   final tujuan = switch (sesi.value) {
     null => Rute.pembuka,
     BelumMasuk() => Rute.masuk,
-    StafMasuk() =>
-      Rute._sebelumBeranda.contains(lokasi) || Rute._hanyaWali(lokasi)
+    StafMasuk(:final staf) =>
+      Rute._sebelumBeranda.contains(lokasi) ||
+              Rute._hanyaWali(lokasi) ||
+              (staf.kepalaSekolah && Rute._hanyaGuru(lokasi))
           ? Rute.beranda
           : lokasi,
     WaliMasuk(:final pengguna) when pengguna.wajibGantiPassword =>
@@ -87,7 +94,9 @@ String? arahkan(AsyncValue<Sesi> sesi, String lokasi) {
     WaliMasuk(:final pengguna) when !pengguna.profilLengkap =>
       Rute.lengkapiProfil,
     WaliMasuk() =>
-      Rute._sebelumBeranda.contains(lokasi) || Rute._hanyaStaf(lokasi)
+      Rute._sebelumBeranda.contains(lokasi) ||
+              Rute._hanyaStaf(lokasi) ||
+              Rute._hanyaGuru(lokasi)
           ? Rute.beranda
           : lokasi,
   };

@@ -1,3 +1,4 @@
+import '../../utils/format.dart';
 import 'pengguna.dart';
 
 class OrangTua {
@@ -15,6 +16,9 @@ class OrangTua {
   final String? noHp;
 }
 
+/// Yang bisa dihubungi guru. Nomornya selalu ada.
+typedef KontakWali = ({String nama, HubunganAnak hubungan, String noHp});
+
 /// Data satu anak dari `GET /murid/{id}`. NIK sengaja tidak dibaca karena tidak ditampilkan.
 class DataAnak {
   const DataAnak({
@@ -31,6 +35,7 @@ class DataAnak {
     required this.ayah,
     required this.ibu,
     required this.lengkap,
+    required this.kontak,
   });
 
   factory DataAnak.fromJson(Map<String, dynamic> json) {
@@ -51,7 +56,38 @@ class DataAnak {
       ayah: OrangTua.dariJson(orangTua['ayah']),
       ibu: OrangTua.dariJson(orangTua['ibu']),
       lengkap: json['data_lengkap'] as bool,
+      kontak: _kontak(json['wali'] as List, orangTua),
     );
+  }
+
+  /// Akun wali yang tertaut, kontak utama dulu, lalu orang tua di formulir yang nomornya belum disebut.
+  static List<KontakWali> _kontak(List wali, Map<String, dynamic> orangTua) {
+    final tertaut = wali.cast<Map<String, dynamic>>();
+    final perNomor = <String, KontakWali>{};
+    void tambah(Object? nama, String hubungan, Object? noHp) {
+      if (noHp is! String || noHp.trim().isEmpty) return;
+      final sebutan = HubunganAnak.values.byName(hubungan);
+      perNomor.putIfAbsent(
+        nomorWhatsApp(noHp) ?? noHp,
+        () => (
+          nama: nama is String ? nama : sebutan.label,
+          hubungan: sebutan,
+          noHp: noHp.trim(),
+        ),
+      );
+    }
+
+    for (final utama in [true, false]) {
+      for (final w in tertaut.where((w) => w['is_kontak_utama'] == utama)) {
+        tambah(w['nama'], w['hubungan'] as String, w['no_hp']);
+      }
+    }
+    for (final h in HubunganAnak.values) {
+      if (orangTua[h.name] case final Map<String, dynamic> orang) {
+        tambah(orang['nama'], h.name, orang['no_hp']);
+      }
+    }
+    return perNomor.values.toList();
   }
 
   final int id;
@@ -69,6 +105,7 @@ class DataAnak {
 
   /// False kalau masih ada isian wajib formulir yang kosong.
   final bool lengkap;
+  final List<KontakWali> kontak;
 }
 
 enum HubunganAnak {

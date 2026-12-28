@@ -6,7 +6,6 @@ import '../../routing/rute.dart';
 import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
-import '../core/tema/warna.dart';
 import '../staf/akun_staf_screen.dart';
 import '../sesi/sesi_view_model.dart';
 import '../sesi/tombol_keluar.dart';
@@ -27,27 +26,9 @@ class AkunScreen extends ConsumerWidget {
       judul: 'Akun',
       isi: GulirHalaman(
         utama: KartuUtama(
-          child: MergeSemantics(
-            child: Row(
-              children: [
-                Bulatan.inisial(pengguna.nama),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(pengguna.nama, style: huruf.titleLarge),
-                      Text(
-                        'Masuk dengan NIS ${pengguna.username}',
-                        style: huruf.bodyMedium?.copyWith(
-                          color: Warna.teksRedup,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+          child: KepalaNama(
+            pengguna.nama,
+            keterangan: 'Masuk dengan NIS ${pengguna.username}',
           ),
         ),
         lainnya: [

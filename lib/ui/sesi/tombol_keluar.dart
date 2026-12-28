@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../kelas/tinggalkan_isian.dart';
 import 'sesi_view_model.dart';
 
 class TombolKeluar extends ConsumerStatefulWidget {
@@ -16,6 +17,7 @@ class _TombolKeluarState extends ConsumerState<TombolKeluar> {
   bool _keluar = false;
 
   Future<void> _konfirmasi() async {
+    if (!await tinggalkanIsian(context, ref) || !mounted) return;
     final staf = ref.read(sesiProvider).value is StafMasuk;
     final yakin = await showDialog<bool>(
       context: context,
