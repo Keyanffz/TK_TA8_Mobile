@@ -4,9 +4,16 @@ import 'tema/warna.dart';
 
 /// Hal terpenting di halaman. Satu-satunya yang berbayangan, supaya terbaca lebih dulu.
 class KartuUtama extends StatelessWidget {
-  const KartuUtama({required this.child, super.key});
+  const KartuUtama({
+    required this.child,
+    this.diakhiriTombolTeks = false,
+    super.key,
+  });
 
   final Widget child;
+
+  /// Tombol teks sudah membawa ruang kosongnya sendiri, jadi jarak ke tepi bawah kartunya dikurangi.
+  final bool diakhiriTombolTeks;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -20,7 +27,10 @@ class KartuUtama extends StatelessWidget {
     // Material supaya riak sentuhan tombol di dalamnya terlihat.
     child: Material(
       type: MaterialType.transparency,
-      child: Padding(padding: const EdgeInsets.all(20), child: child),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 20, 20, diakhiriTombolTeks ? 8 : 20),
+        child: child,
+      ),
     ),
   );
 }
@@ -123,7 +133,7 @@ class KotakCatatan extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
     ),
     child: Padding(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.fromLTRB(12, 12, 12, tombol == null ? 12 : 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

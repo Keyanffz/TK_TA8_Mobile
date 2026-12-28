@@ -91,7 +91,7 @@ class _Kontak extends ConsumerWidget {
           runSpacing: 8,
           children: [
             if (nomorWa != null)
-              FilledButton.icon(
+              FilledButton.tonalIcon(
                 onPressed: () => _buka(
                   context,
                   ref,

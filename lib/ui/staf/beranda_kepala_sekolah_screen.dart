@@ -27,15 +27,19 @@ class BerandaKepalaSekolahScreen extends ConsumerWidget {
     bagian: (beranda) => [
       Grup([_BarisAbsensiGuru(staf.id)]),
       const SizedBox(height: 24),
-      if (beranda.perluTindakan.isNotEmpty)
-        ..._hitungan(context, 'Perlu tindakan Anda', beranda.perluTindakan),
-      ..._hitungan(context, 'Sekolah', beranda.sekolah),
+      if (beranda.belumSelesai.isNotEmpty) ...[
+        ..._hitungan(context, 'Belum selesai', beranda.belumSelesai),
+        const SizedBox(height: 24),
+      ],
       ...bagianKabar(
         context,
         kegiatan: const [],
         pengumuman: beranda.pengumuman,
         agenda: beranda.agenda,
       ),
+      const SizedBox(height: 24),
+      // Jarang berubah, jadi paling bawah.
+      ..._hitungan(context, 'Sekolah', beranda.sekolah),
     ],
   );
 
@@ -46,8 +50,7 @@ class BerandaKepalaSekolahScreen extends ConsumerWidget {
   ) => [
     Text(judul, style: Theme.of(context).textTheme.titleLarge),
     const SizedBox(height: 8),
-    Grup.menyatu([for (final h in isi) BarisRincian(h.label, '${h.jumlah}')]),
-    const SizedBox(height: 24),
+    Grup.menyatu([for (final h in isi) BarisJumlah(h.label, h.jumlah)]),
   ];
 }
 
@@ -61,8 +64,7 @@ class _BarisAbsensiGuru extends ConsumerWidget {
     // Daftar yang sama dengan tab Guru, jadi membukanya dari sini tidak memuat lagi.
     final harian = ref.watch(absensiHarianProvider(hariIniDiSekolah()));
     return BarisTautan(
-      judul: 'Absensi guru hari ini',
-      keterangan: switch (harian) {
+      judul: switch (harian) {
         AsyncValue(:final value?) => switch (value.guru(idSendiri)) {
           _ when value.alasan != null => 'Tidak ada absensi hari ini',
           [] => 'Belum ada guru yang akunnya aktif',
@@ -71,6 +73,7 @@ class _BarisAbsensiGuru extends ConsumerWidget {
         AsyncError(isLoading: false) => 'Belum bisa dimuat',
         _ => 'Memuat...',
       },
+      keterangan: 'Absensi guru hari ini',
       saatDiketuk: () => context.go(Rute.absensiGuru()),
     );
   }

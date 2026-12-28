@@ -66,7 +66,7 @@ class BerandaScreen extends ConsumerWidget {
         )
       : FilledButton(
           onPressed: () => context.go(Rute.tagihan),
-          child: Text('Lihat ${tagihan.length} Tagihan'),
+          child: const Text('Lihat Tagihan'),
         );
 
   List<Widget> _lainnya(

@@ -1,4 +1,5 @@
 import 'package:app/ui/core/form/kolom_ketuk.dart';
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:app/ui/core/tema/tema.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +10,7 @@ import '../../../../testing/gerak_uji.dart';
 void main() {
   const pilihan = {'sd': 'SD', 'smp': 'SMP'};
   final kolom = find.widgetWithText(InputDecorator, 'Pendidikan');
-  final teks = find.widgetWithText(TextFormField, 'Nama');
+  final teks = find.widgetWithText(KolomTeks, 'Nama');
 
   Future<List<String?>> pasang(
     WidgetTester tester, {
@@ -25,9 +26,7 @@ void main() {
             key: form,
             child: Column(
               children: [
-                TextFormField(
-                  decoration: const InputDecoration(labelText: 'Nama'),
-                ),
+                KolomTeks(decoration: const InputDecoration(labelText: 'Nama')),
                 KolomPilihan(
                   label: 'Pendidikan',
                   pilihan: pilihan,

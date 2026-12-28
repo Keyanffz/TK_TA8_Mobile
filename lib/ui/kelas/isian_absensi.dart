@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/kelas.dart';
 import '../../utils/format.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/tombol_kirim.dart';
 import '../core/gerak.dart';
@@ -392,7 +393,7 @@ class _BarisMuridState extends State<_BarisMurid> {
           const SizedBox(height: 12),
           Semantics(
             container: true,
-            child: TextFormField(
+            child: KolomTeks(
               initialValue: isian.keterangan,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,

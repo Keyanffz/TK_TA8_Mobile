@@ -1,11 +1,12 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'halaman.dart';
 import 'tema/warna.dart';
 
-/// Lama geser antarbagian, untuk `animationDuration` di [TabController]-nya.
-const lamaGeserBagian = Duration(milliseconds: 250);
+const _lamaGeser = Duration(milliseconds: 250);
 
 /// Pil putih di blok hijau untuk memilih bagian halaman, lewat `Halaman.bawah`.
 class PilBagian extends StatelessWidget {
@@ -15,16 +16,30 @@ class PilBagian extends StatelessWidget {
   final List<String> label;
 
   @override
-  Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
-    final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 11;
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, batas) => _pil(context, batas.maxWidth));
+
+  Widget _pil(BuildContext context, double lebar) {
+    final huruf = Theme.of(context).textTheme.labelLarge;
+    final lebarTulisan = [
+      for (final l in label)
+        TextPainter.computeMaxIntrinsicWidth(
+          text: TextSpan(text: l, style: huruf),
+          textDirection: TextDirection.ltr,
+          textScaler: MediaQuery.textScalerOf(context),
+        ).ceil(),
+    ].reduce((a, b) => a + b);
     return TabBar(
       controller: pengendali,
       onTap: (_) {
         if (pengendali.indexIsChanging) HapticFeedback.selectionClick();
       },
-      isScrollable: hurufBesar,
-      tabAlignment: hurufBesar ? TabAlignment.start : TabAlignment.fill,
+      // Sisa lebarnya dibagi rata di kiri dan kanan tulisan, supaya yang panjang tidak terpotong di layar kecil.
+      isScrollable: true,
+      tabAlignment: TabAlignment.start,
+      labelPadding: EdgeInsets.symmetric(
+        horizontal: max(10, (lebar - lebarTulisan) / (2 * label.length)),
+      ),
       dividerColor: Colors.transparent,
       indicatorSize: TabBarIndicatorSize.tab,
       indicator: BoxDecoration(
@@ -32,11 +47,10 @@ class PilBagian extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
       ),
       splashBorderRadius: BorderRadius.circular(24),
-      labelPadding: EdgeInsets.symmetric(horizontal: hurufBesar ? 16 : 4),
       labelColor: Warna.hijauTua,
       unselectedLabelColor: Colors.white,
-      labelStyle: huruf.labelLarge,
-      unselectedLabelStyle: huruf.labelLarge,
+      labelStyle: huruf,
+      unselectedLabelStyle: huruf,
       tabs: [for (final l in label) Tab(text: l)],
     );
   }
@@ -73,7 +87,7 @@ class _HalamanBagianState extends State<HalamanBagian>
   late final _pengendali = TabController(
     length: widget.bagian.length,
     initialIndex: widget.terbuka ?? 0,
-    animationDuration: lamaGeserBagian,
+    animationDuration: _lamaGeser,
     vsync: this,
   )..addListener(_catat);
 
@@ -103,23 +117,23 @@ class _HalamanBagianState extends State<HalamanBagian>
     isi: TabBarView(
       controller: _pengendali,
       children: [
-        for (final isi in widget.bagian.values) BagianTetap(child: isi),
+        for (final isi in widget.bagian.values) _BagianTetap(child: isi),
       ],
     ),
   );
 }
 
 /// Bagian yang sudah dibuka tidak dimuat ulang saat digeser kembali.
-class BagianTetap extends StatefulWidget {
-  const BagianTetap({required this.child, super.key});
+class _BagianTetap extends StatefulWidget {
+  const _BagianTetap({required this.child});
 
   final Widget child;
 
   @override
-  State<BagianTetap> createState() => _BagianTetapState();
+  State<_BagianTetap> createState() => _BagianTetapState();
 }
 
-class _BagianTetapState extends State<BagianTetap>
+class _BagianTetapState extends State<_BagianTetap>
     with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;

@@ -12,11 +12,16 @@ class BarisTautan extends StatelessWidget {
     this.keterangan,
     this.lencana,
     this.penanda,
+    this.tindakan,
     super.key,
   });
 
   final String judul;
   final String? keterangan;
+
+  /// Judulnya hijau untuk tindakan, hitam untuk nama orang atau benda. Kalau tidak disebut, yang tanpa keterangan dan
+  /// lencana dianggap tindakan.
+  final bool? tindakan;
 
   /// Status di kanan baris, atau di bawah teksnya kalau huruf HP dibesarkan. Keterangannya jadi paling banyak dua baris.
   final Widget? lencana;
@@ -49,8 +54,8 @@ class BarisTautan extends StatelessWidget {
                     Text(
                       judul,
                       style: huruf.labelLarge?.copyWith(
-                        // Hijau untuk tindakan, hitam untuk nama orang atau benda.
-                        color: keterangan == null && lencana == null
+                        color:
+                            tindakan ?? (keterangan == null && lencana == null)
                             ? Warna.hijauTua
                             : Warna.teks,
                       ),
@@ -85,6 +90,31 @@ class BarisTautan extends StatelessWidget {
               const Icon(Icons.chevron_right_rounded, color: Warna.hijauTua),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Satu jumlah di dalam `Grup`: labelnya selebar baris, angkanya rata kanan supaya mudah dibandingkan.
+class BarisJumlah extends StatelessWidget {
+  const BarisJumlah(this.label, this.jumlah, {super.key});
+
+  final String label;
+  final int jumlah;
+
+  @override
+  Widget build(BuildContext context) {
+    final huruf = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: MergeSemantics(
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: huruf.bodyLarge)),
+            const SizedBox(width: 12),
+            Text('$jumlah', style: huruf.labelLarge),
+          ],
         ),
       ),
     );

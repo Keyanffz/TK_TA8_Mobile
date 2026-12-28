@@ -8,6 +8,7 @@ import '../../utils/format.dart';
 import '../core/foto_sekolah.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
+import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import 'isian_kegiatan_view_model.dart';
@@ -52,6 +53,7 @@ class DetailKegiatanScreen extends ConsumerWidget {
     final tema = k.tema;
     final deskripsi = k.deskripsi;
     return KartuUtama(
+      diakhiriTombolTeks: bisaDiurus,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -59,7 +61,7 @@ class DetailKegiatanScreen extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
             '${k.kelas}, ${formatTanggal(k.tanggal)}',
-            style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
+            style: huruf.bodyMedium?.copyWith(color: Warna.teksRedup),
           ),
           Text(
             [if (tema != null) 'Tema $tema', 'dari ${k.guru}'].join(', '),
@@ -116,11 +118,6 @@ class _Urus extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final menghapus = ref.watch(hapusKegiatanProvider).mengirim;
-    // Rata dengan teks di atasnya.
-    final gaya = TextButton.styleFrom(
-      padding: EdgeInsets.zero,
-      alignment: Alignment.centerLeft,
-    );
     return Wrap(
       spacing: 16,
       children: [
@@ -128,12 +125,12 @@ class _Urus extends ConsumerWidget {
           onPressed: menghapus
               ? null
               : () => context.go(Rute.ubahKegiatan(kegiatan.id)),
-          style: gaya,
+          style: tombolTeksRata,
           child: const Text('Ubah'),
         ),
         TextButton(
           onPressed: menghapus ? null : () => _hapus(context, ref),
-          style: gaya,
+          style: tombolTeksRata,
           child: Text(menghapus ? 'Menghapus...' : 'Hapus'),
         ),
       ],

@@ -8,6 +8,7 @@ import '../../routing/rute.dart';
 import '../../utils/format.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/pilihan_radio.dart';
@@ -126,6 +127,10 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
   @override
   Widget build(BuildContext context) {
     ref.listen(absensiHariIniProvider, (_, status) => _periksa(status));
+    // Penolakan karena jarak tidak berlaku lagi untuk lokasi yang baru dicari.
+    ref.listen(absenProvider.select((a) => a.lokasi), (_, lokasi) {
+      if (lokasi is LokasiDicari) ref.read(_formProvider.notifier).hapusGalat();
+    });
     final huruf = Theme.of(context).textTheme;
     final (:lokasi, :foto, :galatFoto) = ref.watch(absenProvider);
     final form = ref.watch(_formProvider);
@@ -144,6 +149,7 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
         bisaKembali: true,
         isi: GulirHalaman(
           utama: KartuUtama(
+            diakhiriTombolTeks: _bolehGaleri && foto == null,
             child: Form(
               key: _form,
               child: Column(
@@ -176,7 +182,7 @@ class _AbsenScreenState extends ConsumerState<AbsenScreen> {
                     const SizedBox(height: 16),
                   ],
                   if (_mode.butuhKeterangan) ...[
-                    TextFormField(
+                    KolomTeks(
                       controller: _keterangan,
                       minLines: 3,
                       maxLines: 6,

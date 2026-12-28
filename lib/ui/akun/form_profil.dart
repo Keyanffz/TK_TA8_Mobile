@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/pengguna.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/tombol_kirim.dart';
@@ -79,7 +80,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextFormField(
+          KolomTeks(
             controller: _nama,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.next,
@@ -87,13 +88,13 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             onChanged: (_) => hapusGalat(),
             validator: AturanIsian.wajib('Nama', maksimal: 255),
             forceErrorText: keadaan.pesanIsian('nama'),
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Nama Anda',
-              helperText: 'Nama dari sekolah bisa masih sementara. Tulis nama lengkap Anda, misalnya Budi Santoso.',
+              helperText: widget.pengguna.profilLengkap ? null : 'Nama dari sekolah bisa masih sementara. Tulis nama lengkap Anda, misalnya Budi Santoso.',
             ),
           ),
           const SizedBox(height: 16),
-          TextFormField(
+          KolomTeks(
             controller: _noHp,
             keyboardType: TextInputType.phone,
             textInputAction: TextInputAction.next,
@@ -108,7 +109,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             ),
           ),
           const SizedBox(height: 16),
-          TextFormField(
+          KolomTeks(
             controller: _alamat,
             minLines: 2,
             maxLines: 4,
@@ -117,10 +118,13 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             onChanged: (_) => hapusGalat(),
             validator: AturanIsian.wajib('Alamat', maksimal: 500),
             forceErrorText: keadaan.pesanIsian('alamat'),
-            decoration: const InputDecoration(labelText: 'Alamat rumah'),
+            decoration: const InputDecoration(
+              labelText: 'Alamat rumah',
+              alignLabelWithHint: true,
+            ),
           ),
           const SizedBox(height: 16),
-          TextFormField(
+          KolomTeks(
             controller: _pekerjaan,
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.next,
@@ -130,7 +134,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             decoration: const InputDecoration(labelText: 'Pekerjaan'),
           ),
           const SizedBox(height: 16),
-          TextFormField(
+          KolomTeks(
             controller: _nik,
             style: hurufKode,
             keyboardType: TextInputType.number,
@@ -145,7 +149,7 @@ class _FormProfilState extends ConsumerState<FormProfil> {
             forceErrorText: keadaan.pesanIsian('nik'),
             decoration: const InputDecoration(
               labelText: 'NIK (opsional)',
-              helperText: '16 angka sesuai KTP. Boleh dikosongkan.',
+              helperText: '16 angka sesuai KTP.',
             ),
           ),
           const SizedBox(height: 20),

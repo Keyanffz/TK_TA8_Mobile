@@ -5,6 +5,7 @@ import '../../domain/models/kegiatan.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/foto_sekolah.dart';
 import '../core/gerak.dart';
+import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import 'isian_kegiatan_view_model.dart';
 
@@ -99,14 +100,17 @@ class IsianFoto extends ConsumerWidget {
         const SizedBox(height: 4),
         if (sisa > 0)
           Wrap(
+            spacing: 20,
             children: [
               TextButton.icon(
                 onPressed: mati ? null : () => saatTambah(galeri: false),
+                style: tombolTeksRata,
                 icon: const Icon(Icons.photo_camera_outlined, size: 20),
                 label: const Text('Ambil Foto'),
               ),
               TextButton.icon(
                 onPressed: mati ? null : () => saatTambah(galeri: true),
+                style: tombolTeksRata,
                 icon: const Icon(Icons.photo_library_outlined, size: 20),
                 label: const Text('Pilih dari Galeri'),
               ),

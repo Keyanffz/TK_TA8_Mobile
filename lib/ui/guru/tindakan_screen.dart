@@ -7,6 +7,7 @@ import '../../domain/models/absensi_guru.dart';
 import '../../routing/rute.dart';
 import '../../utils/format.dart';
 import '../core/form/aturan_isian.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/pilihan_radio.dart';
@@ -15,6 +16,7 @@ import '../core/gerak.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/pratinjau_foto.dart';
+import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import 'detail_absensi_screen.dart';
@@ -197,7 +199,7 @@ class _FormState extends ConsumerState<_Form> {
             ),
             const SizedBox(height: 16),
           ],
-          TextFormField(
+          KolomTeks(
             controller: _catatan,
             minLines: 3,
             maxLines: 6,
@@ -291,9 +293,11 @@ class _IsianLampiran extends ConsumerWidget {
       children: [
         if (foto != null) ...[const SizedBox(height: 8), PratinjauFoto(foto)],
         Wrap(
+          spacing: 20,
           children: [
             TextButton.icon(
               onPressed: mati ? null : aksi.pilih,
+              style: tombolTeksRata,
               icon: const Icon(Icons.attach_file_rounded, size: 20),
               label: Text(
                 foto != null
@@ -306,6 +310,7 @@ class _IsianLampiran extends ConsumerWidget {
             if (foto != null)
               TextButton(
                 onPressed: mati ? null : aksi.lepas,
+                style: tombolTeksRata,
                 child: const Text('Hapus Foto'),
               ),
           ],

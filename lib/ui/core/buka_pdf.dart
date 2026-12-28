@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/galat_api.dart';
 import '../../data/services/pembuka_berkas.dart';
-import 'tema/warna.dart';
 
 /// Mengunduh PDF lalu membukanya di aplikasi PDF milik HP.
 class TombolBukaPdf extends ConsumerStatefulWidget {
@@ -56,8 +55,6 @@ class _TombolBukaPdfState extends ConsumerState<TombolBukaPdf> {
   @override
   Widget build(BuildContext context) => FilledButton.tonal(
     style: FilledButton.styleFrom(
-      backgroundColor: Warna.hijauLembut,
-      foregroundColor: Warna.hijauTua,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       // Area sentuhnya tetap 48.
       minimumSize: const Size(64, 40),

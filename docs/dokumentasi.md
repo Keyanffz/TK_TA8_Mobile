@@ -2,6 +2,27 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Perapian UI/UX seluruh app
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/form/kolom_teks.dart` | baru | `KolomTeks`, dipakai semua isian teks: galat hilang begitu dibetulkan |
+| `lib/ui/core/form/kolom_password.dart`, `lib/ui/masuk/masuk_screen.dart`, `lib/ui/akun/form_profil.dart`, `tambah_anak_screen.dart`, `isian_anak.dart`, `lib/ui/absensi/absen_screen.dart`, `lib/ui/guru/tindakan_screen.dart`, `lib/ui/kabar/isian_kegiatan_screen.dart`, `lib/ui/kelas/isian_absensi.dart` | ubah | memakai `KolomTeks` |
+| `lib/ui/core/pil_bagian.dart` | ubah | lebar pil mengikuti tulisannya, "Pengumuman" tidak terpotong di 320 dp |
+| `lib/ui/core/halaman.dart` | ubah | isi blok hijau rata dengan kartu; tombol pojok turun hanya kalau tidak muat |
+| `lib/ui/core/baris.dart`, `kartu.dart`, `tema/tema.dart`, `lencana_status.dart`, `buka_pdf.dart` | ubah | `BarisJumlah`, warna judul baris bisa disebut, jarak bawah kartu yang diakhiri tombol teks, `tombolTeksRata`, warna `FilledButton.tonal` di tema, "Belum Dicatat" |
+| `lib/ui/absensi/absen_screen.dart`, `kotak_lokasi.dart` | ubah | penolakan lama hilang saat lokasi dicari lagi |
+| `lib/ui/absensi/kartu_absen.dart`, `lib/ui/staf/`, `lib/domain/models/beranda_kepala_sekolah.dart` | ubah | urutan dan judul Beranda guru dan Kepala Sekolah; Riwayat Absensi di Akun |
+| `lib/ui/kelas/kelas_screen.dart`, `tinggalkan_isian.dart`, `detail_murid_screen.dart` | ubah | bagian yang terbuka tercatat di alamat, dari Beranda selalu Absensi; panggilan yang sudah ada di nama tidak diulang; tombol WhatsApp hijau muda |
+| `lib/routing/rute.dart`, `router.dart` | ubah | `/akun/riwayat-absensi` menggantikan `/absen/riwayat`; `bagian` di `/kelas` |
+| `lib/domain/models/absensi_guru.dart`, `lib/ui/guru/detail_absensi_screen.dart` | ubah | keterangan di tiap tindakan |
+| `lib/ui/akun/form_profil.dart`, `lib/ui/lengkapi_profil/`, `lib/ui/beranda/beranda_screen.dart`, `lib/ui/notifikasi/`, `lib/ui/kabar/isian_foto.dart`, `detail_kegiatan_screen.dart` | ubah | teks bantu, label tombol, dan perataan |
+| `test/ui/core/form/kolom_teks_test.dart`, `test/ui/core/pil_bagian_test.dart` | baru | galat isian, semua isian memakai `KolomTeks`, pil di 320 sampai 411 dp, letak lonceng |
+| `test/` lainnya | ubah | mengikuti urutan, label, dan rute yang baru |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md`, `docs/prd/aplikasi-mobile-v2-guru.md` | ubah | aturan dari hasil perapian |
+
+Tanpa paket, izin Android, dan perubahan API baru.
+
 ## 2026-12-28: Fase 9, kegiatan dan push untuk guru dan Kepala Sekolah
 
 | File | Jenis | Ringkasan |

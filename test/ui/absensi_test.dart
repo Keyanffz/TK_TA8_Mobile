@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:app/data/services/lokasi_hp.dart';
 import 'package:app/ui/absensi/absen_screen.dart';
 import 'package:app/ui/absensi/kartu_absen.dart';
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,7 +115,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('Perlu tindakan Anda'), findsOneWidget);
+      expect(find.text('Belum selesai'), findsOneWidget);
       expect(
         find.textContaining(RegExp(r'\bweb\b|Rekap', caseSensitive: false)),
         findsNothing,
@@ -217,6 +218,8 @@ void main() {
       kiriman = null;
       await ketuk(tester, 'Cari Lagi');
       expect(find.text('Lokasi terbaca, 12 m dari sekolah.'), findsOneWidget);
+      // Penolakan yang lama tidak boleh bertentangan dengan lokasi yang baru.
+      expect(find.textContaining('Anda berada 1146 m'), findsNothing);
       await ketuk(tester, 'Kirim Absen');
       expect(isian()['latitude'], '-6.9902');
     });
@@ -254,7 +257,7 @@ void main() {
       await buka(tester, ukuran: const Size(360, 640));
       await ketuk(tester, 'Izin atau Sakit');
       await ketuk(tester, 'Sakit');
-      await tester.enterText(find.byType(TextFormField), 'Demam');
+      await tester.enterText(find.byType(KolomTeks), 'Demam');
       await ketuk(tester, 'Ambil Foto');
       await ketuk(tester, 'Kirim Keterangan');
       expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
@@ -450,7 +453,7 @@ void main() {
     expect(kali('POST', '/absensi'), 0);
 
     await ketuk(tester, 'Sakit');
-    await tester.enterText(find.byType(TextFormField), ' Demam ');
+    await tester.enterText(find.byType(KolomTeks), ' Demam ');
     await ketuk(tester, 'Kirim Keterangan');
     expect(isian(), {
       'jenis': 'masuk',
@@ -468,7 +471,7 @@ void main() {
     );
     await ketuk(tester, 'Absen Pulang');
     expect(kamera.dibuka, hasLength(1));
-    expect(find.byType(TextFormField), findsNothing);
+    expect(find.byType(KolomTeks), findsNothing);
     await ketuk(tester, 'Kirim Absen');
     expect(isian(), {
       'jenis': 'pulang',
@@ -488,7 +491,7 @@ void main() {
     await ketuk(tester, 'Kirim Absen');
     expect(find.text('Alasan wajib diisi.'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextFormField), 'Menjemput anak');
+    await tester.enterText(find.byType(KolomTeks), 'Menjemput anak');
     await ketuk(tester, 'Kirim Absen');
     expect(isian(), containsPair('jenis', 'pulang'));
     expect(isian(), containsPair('keterangan', 'Menjemput anak'));
@@ -575,6 +578,7 @@ void main() {
 
     testWidgets('per hari, dengan jumlah tiap status', (tester) async {
       await buka(tester, riwayat: contoh);
+      await ketuk(tester, 'Akun');
       await ketuk(tester, 'Riwayat Absensi');
       expect(
         find.text('2 hadir, 1 terlambat, 1 izin, 1 tidak hadir'),
@@ -592,6 +596,7 @@ void main() {
       tester,
     ) async {
       await buka(tester);
+      await ketuk(tester, 'Akun');
       await ketuk(tester, 'Riwayat Absensi');
       expect(find.text('Belum ada absensi di bulan ini.'), findsOneWidget);
       IconButton tombol(String nama) => tester.widget(
@@ -665,6 +670,7 @@ void main() {
             absensiContoh(tanggal: '2026-12-26', catatan: 'Lupa absen'),
           ],
         );
+        await ketuk(t, 'Akun');
         await ketuk(t, 'Riwayat Absensi');
       },
     ),

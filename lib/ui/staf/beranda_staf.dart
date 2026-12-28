@@ -45,8 +45,10 @@ class BerandaStaf<T> extends ConsumerWidget {
         utama: (hariIni) =>
             KartuAbsen(hariIni, kepalaSekolah: staf.kepalaSekolah),
         lainnya: (hariIni) => [
-          TautanAbsensi(hariIni.susulan),
-          const SizedBox(height: 24),
+          if (hariIni.susulan.isNotEmpty) ...[
+            TautanSusulan(hariIni.susulan),
+            const SizedBox(height: 24),
+          ],
           const BarisBelumDibaca(),
           ...switch (isi) {
             AsyncValue(:final value, hasValue: true) => bagian(value as T),

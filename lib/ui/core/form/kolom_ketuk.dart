@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../utils/format.dart';
 import '../tema/warna.dart';
 
-/// Isian yang nilainya dipilih, bukan diketik. Bentuknya sama dengan `TextFormField` di sebelahnya, tetapi berupa tombol,
+/// Isian yang nilainya dipilih, bukan diketik. Bentuknya sama dengan `KolomTeks` di sebelahnya, tetapi berupa tombol,
 /// supaya bisa dibuka dengan keyboard dan dikenali pembaca layar.
 class _KolomKetuk extends StatefulWidget {
   const _KolomKetuk({

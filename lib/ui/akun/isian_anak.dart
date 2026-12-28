@@ -5,6 +5,7 @@ import '../../domain/models/formulir_anak.dart';
 import '../../utils/format.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/kolom_ketuk.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/pilihan_radio.dart';
 import '../core/tema/tema.dart';
 
@@ -282,7 +283,7 @@ class IsianAnak extends StatelessWidget {
     TextStyle? gaya,
     String? contoh,
     int baris = 1,
-  }) => TextFormField(
+  }) => KolomTeks(
     initialValue: nilai as String?,
     style: gaya,
     keyboardType: papan,
@@ -295,7 +296,6 @@ class IsianAnak extends StatelessWidget {
     enableIMEPersonalizedLearning: false,
     onChanged: saatBerubah,
     validator: _aturan(bentuk),
-    autovalidateMode: AutovalidateMode.onUserInteractionIfError,
     forceErrorText: galat,
     decoration: InputDecoration(
       labelText: _tulisan,

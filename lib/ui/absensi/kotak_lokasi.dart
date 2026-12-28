@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/gerak.dart';
 import '../core/kartu.dart';
+import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import 'absen_view_model.dart';
 import 'absensi_view_model.dart';
@@ -30,7 +31,7 @@ class KotakLokasi extends ConsumerWidget {
 
     Widget tombol(String label, VoidCallback saatDitekan) => TextButton(
       onPressed: saatDitekan,
-      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+      style: tombolTeksRata,
       child: Text(label),
     );
 

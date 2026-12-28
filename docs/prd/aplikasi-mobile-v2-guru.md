@@ -30,8 +30,8 @@ Di luar scope: mode offline, iPhone.
 
 - **Absen guru sendiri tetap di Beranda.** Tab Kelas untuk murid-muridnya.
 - **Tanpa ajakan ke web** (permintaan Key 2026-12-28): pekerjaan yang tetap di web tidak disebut atau ditautkan di app.
-- **Beranda Kepala Sekolah:** jumlah hal yang menunggu tindakannya, jumlah murid, guru, kelas, dan wali, lalu pengumuman dan agenda. Kartu utamanya absen hari ini, sama dengan guru.
-- **Beranda guru:** kartu utamanya absen hari ini, dengan satu tombol sesuai jamnya, atau alasan kenapa belum bisa absen. Di bawahnya kelas yang diampu, pengumuman, dan agenda.
+- **Beranda Kepala Sekolah:** kartu utamanya absen hari ini, sama dengan guru. Di bawahnya berapa guru yang belum absen, jumlah yang belum selesai (rapor, PPDB, NIS, data murid), pengumuman, agenda, lalu jumlah murid, guru, kelas, dan wali.
+- **Beranda guru:** kartu utamanya absen hari ini, dengan satu tombol sesuai jamnya, atau alasan kenapa belum bisa absen. Di bawahnya kelas yang diampu beserta status absensinya, pengumuman, dan agenda. Riwayat absensinya sendiri di menu Akun.
 - **Alur absen:** lokasi dicari sambil guru mengambil swafoto, lalu Kirim. Izin dan sakit tidak meminta lokasi. Diterima atau ditolak selalu keputusan backend, dan pesannya ditampilkan apa adanya.
 - **Kelas:** pilih kelas kalau lebih dari satu, daftar murid, tombol telepon dan WhatsApp ke wali, lalu absensi murid. Semua murid bawaannya hadir, guru hanya mengubah yang tidak masuk.
 - **Guru** (tab Kepala Sekolah): absensi semua guru hari ini, yang belum absen paling atas, lalu koreksi dan akses susulan dari nama gurunya. Dipilih karena dibutuhkan tiap hari dan mendesak di pagi hari. Absen Kepala Sekolah sendiri tampil terpisah di bawah dan tidak ikut dihitung.

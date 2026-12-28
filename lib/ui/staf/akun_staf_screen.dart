@@ -1,7 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/pengguna.dart';
+import '../../routing/rute.dart';
 import '../akun/baris_versi.dart';
+import '../core/baris.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../sesi/tombol_keluar.dart';
@@ -22,10 +25,14 @@ class AkunStafScreen extends StatelessWidget {
             keterangan: '${staf.jabatan}, ${staf.email}',
           ),
         ),
-        lainnya: const [
+        lainnya: [
           Grup.menyatu([
-            BarisVersi(),
-            TombolKeluar(padding: EdgeInsets.all(16)),
+            BarisTautan(
+              judul: 'Riwayat Absensi',
+              saatDiketuk: () => context.go(Rute.riwayatAbsensi),
+            ),
+            const BarisVersi(),
+            const TombolKeluar(padding: EdgeInsets.all(16)),
           ]),
         ],
       ),

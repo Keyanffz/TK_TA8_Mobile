@@ -1,3 +1,4 @@
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:app/ui/core/form/tombol_kirim.dart';
 import 'package:app/ui/core/lencana_status.dart';
 import 'package:app/ui/kelas/isian_absensi.dart';
@@ -115,10 +116,8 @@ void main() {
       tester,
     ) async {
       await buka(tester, keKelas: false);
-      expect(
-        find.text('3 murid, absensi hari ini belum dicatat'),
-        findsOneWidget,
-      );
+      expect(find.text('Absensi 3 murid'), findsOneWidget);
+      expect(find.text('Belum Dicatat'), findsOneWidget);
       await ketuk(tester, 'TK A1');
       await ketuk(tester, 'Simpan Absensi');
 
@@ -129,20 +128,32 @@ void main() {
             {'murid_id': id, 'status': 'hadir', 'keterangan': null},
         ],
       });
-      expect(find.text('Sudah dicatat'), findsOneWidget);
+      expect(find.text('Sudah Dicatat'), findsOneWidget);
       expect(find.byType(TombolKirim), findsNothing);
       await ketuk(tester, 'Beranda');
-      expect(
-        find.text('3 murid, absensi hari ini sudah dicatat'),
-        findsOneWidget,
-      );
+      expect(find.text('Sudah Dicatat'), findsOneWidget);
+    });
+
+    testWidgets('dari Beranda selalu terbuka di Absensi', (tester) async {
+      await buka(tester);
+      await ketuk(tester, 'Rekap');
+      expect(find.text('18 hari tercatat'), findsOneWidget);
+      await ketuk(tester, 'Beranda');
+      await ketuk(tester, 'Kelas');
+      // Lewat menu, bagian yang terakhir dibuka dipertahankan.
+      expect(find.text('18 hari tercatat'), findsOneWidget);
+
+      await ketuk(tester, 'Beranda');
+      await ketuk(tester, 'TK A1');
+      expect(find.text('Simpan Absensi'), findsOneWidget);
+      expect(find.text('18 hari tercatat'), findsNothing);
     });
 
     testWidgets('hadir bawaan terbaca beda dari hadir yang tercatat', (
       tester,
     ) async {
       await buka(tester);
-      expect(find.text('Belum dicatat'), findsOneWidget);
+      expect(find.text('Belum Dicatat'), findsOneWidget);
       expect(find.text('Hadir'), findsNWidgets(3));
       expect(lencanaBaris, findsNothing);
       await ketuk(tester, 'Simpan Absensi');
@@ -156,10 +167,10 @@ void main() {
       final getar = catatGetar(tester);
       await buka(tester);
       await ketuk(tester, 'Bilqis Contoh');
-      expect(find.byType(TextFormField), findsNothing);
+      expect(find.byType(KolomTeks), findsNothing);
       await ketuk(tester, 'Sakit');
       expect(getar.last, getarPilihan);
-      await tester.enterText(find.byType(TextFormField), ' demam ');
+      await tester.enterText(find.byType(KolomTeks), ' demam ');
       await tester.pump();
       expect(find.text('2 hadir, 1 sakit'), findsOneWidget);
       await ketuk(tester, 'Simpan Absensi');
@@ -191,11 +202,11 @@ void main() {
       await ketuk(tester, 'Simpan Absensi');
       expect(find.textContaining('Tidak bisa terhubung'), findsOneWidget);
       expect(find.text('2 hadir, 1 izin'), findsOneWidget);
-      expect(find.text('Belum dicatat'), findsOneWidget);
+      expect(find.text('Belum Dicatat'), findsOneWidget);
 
       putus = false;
       await ketuk(tester, 'Simpan Absensi');
-      expect(find.text('Sudah dicatat'), findsOneWidget);
+      expect(find.text('Sudah Dicatat'), findsOneWidget);
       expect(find.textContaining('Tidak bisa terhubung'), findsNothing);
       expect(tersimpan[iso(hariIni)]![3], ('izin', null));
     });
@@ -243,7 +254,7 @@ void main() {
       await tester.tap(find.byTooltip('Tanggal berikutnya'));
       await tester.pumpAndSettle();
       expect(find.text('Hari ini'), findsOneWidget);
-      expect(find.text('Belum dicatat'), findsOneWidget);
+      expect(find.text('Belum Dicatat'), findsOneWidget);
     });
 
     testWidgets('kalender tidak menawarkan tanggal sesudah hari ini', (
@@ -470,6 +481,17 @@ void main() {
         find.textContaining(RegExp(r'\bweb\b', caseSensitive: false)),
         findsNothing,
       );
+    });
+
+    testWidgets('panggilan hanya ditulis kalau belum ada di namanya', (
+      tester,
+    ) async {
+      await buka(tester);
+      data['/kelas/1'] = kelasContoh()..['murid'][1]['nama_panggilan'] = 'Neng';
+      await ketuk(tester, 'Murid');
+      expect(find.text('Asman Contoh'), findsOneWidget);
+      expect(find.text('Asman'), findsNothing);
+      expect(find.text('Neng'), findsOneWidget);
     });
 
     testWidgets('tanpa nomor HP wali', (tester) async {

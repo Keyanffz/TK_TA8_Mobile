@@ -6,7 +6,7 @@ typedef Hitungan = ({String label, int jumlah});
 /// Balasan `GET /dashboard` untuk Kepala Sekolah. Keuangan dan grafiknya tetap dilihat di web.
 class BerandaKepalaSekolah {
   const BerandaKepalaSekolah({
-    required this.perluTindakan,
+    required this.belumSelesai,
     required this.sekolah,
     required this.pengumuman,
     required this.agenda,
@@ -16,7 +16,7 @@ class BerandaKepalaSekolah {
     final tertunda = json['tertunda'] as Map<String, dynamic>;
     final statistik = json['statistik'] as Map<String, dynamic>;
     return BerandaKepalaSekolah(
-      perluTindakan: [
+      belumSelesai: [
         for (final (kunci, label) in const [
           ('rapor_diajukan', 'Rapor menunggu review'),
           ('pendaftaran_baru', 'Pendaftar PPDB baru'),
@@ -47,7 +47,7 @@ class BerandaKepalaSekolah {
   }
 
   /// Hanya yang jumlahnya lebih dari nol.
-  final List<Hitungan> perluTindakan;
+  final List<Hitungan> belumSelesai;
   final List<Hitungan> sekolah;
   final List<Pengumuman> pengumuman;
   final List<Agenda> agenda;

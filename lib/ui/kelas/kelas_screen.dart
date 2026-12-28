@@ -18,35 +18,26 @@ import 'tinggalkan_isian.dart';
 
 /// Kelas yang diampu guru: absensi hari ini, muridnya, dan rekap bulanan.
 class KelasScreen extends ConsumerStatefulWidget {
-  const KelasScreen({required this.idKelas, super.key});
+  const KelasScreen({required this.idKelas, required this.bagian, super.key});
 
   /// Null kalau halamannya dibuka dari menu.
   final int? idKelas;
+  final BagianKelas? bagian;
 
   @override
   ConsumerState<KelasScreen> createState() => _KelasScreenState();
 }
 
-class _KelasScreenState extends ConsumerState<KelasScreen>
-    with SingleTickerProviderStateMixin {
-  late final _pengendali = TabController(
-    length: 3,
-    animationDuration: lamaGeserBagian,
-    vsync: this,
-  );
+class _KelasScreenState extends ConsumerState<KelasScreen> {
   late int? _dipilih = widget.idKelas;
+  late BagianKelas _bagian = widget.bagian ?? BagianKelas.absensi;
 
   @override
   void didUpdateWidget(KelasScreen lama) {
     super.didUpdateWidget(lama);
     // Null juga selama halaman detail murid terbuka di atasnya, jadi yang terakhir dipertahankan.
     _dipilih = widget.idKelas ?? _dipilih;
-  }
-
-  @override
-  void dispose() {
-    _pengendali.dispose();
-    super.dispose();
+    _bagian = widget.bagian ?? _bagian;
   }
 
   @override
@@ -72,7 +63,7 @@ class _KelasScreenState extends ConsumerState<KelasScreen>
       orElse: () => semua.first,
     );
     final satu = semua.length == 1;
-    return Halaman(
+    return HalamanBagian(
       judul: satu ? kelas.nama : 'Kelas',
       aksi: satu
           ? null
@@ -81,31 +72,22 @@ class _KelasScreenState extends ConsumerState<KelasScreen>
               aktif: kelas,
               tampil: _NamaKelas.new,
               tooltip: 'Ganti kelas',
-              saatPilih: (k) => bukaKelas(context, ref, k.id),
+              saatPilih: (k) => bukaKelas(context, ref, k.id, _bagian),
             ),
-      bawah: PilBagian(_pengendali, const ['Absensi', 'Murid', 'Rekap']),
-      isi: TabBarView(
-        controller: _pengendali,
-        children: [
-          BagianTetap(
-            key: ValueKey(('absensi', kelas.id)),
-            child: IsianAbsensi(kelas.id),
-          ),
-          BagianTetap(
-            key: ValueKey(('murid', kelas.id)),
-            child: _DaftarMurid(kelas.id),
-          ),
-          BagianTetap(
-            key: ValueKey(('rekap', kelas.id)),
-            child: RekapBulanan(
-              (bulan) => rekapKelasProvider((kelas: kelas.id, bulan: bulan)),
-              baris: (rekap) =>
-                  rekap.hariTercatat == 0 ? const [] : rekap.murid,
-              keterangan: (rekap) => '${rekap.hariTercatat} hari tercatat',
-            ),
-          ),
-        ],
-      ),
+      // Urutannya sama dengan [BagianKelas]. Isinya dimulai lagi saat kelasnya diganti.
+      bagian: {
+        'Absensi': IsianAbsensi(kelas.id, key: ValueKey(kelas.id)),
+        'Murid': _DaftarMurid(kelas.id, key: ValueKey(kelas.id)),
+        'Rekap': RekapBulanan(
+          (bulan) => rekapKelasProvider((kelas: kelas.id, bulan: bulan)),
+          key: ValueKey(kelas.id),
+          baris: (rekap) => rekap.hariTercatat == 0 ? const [] : rekap.murid,
+          keterangan: (rekap) => '${rekap.hariTercatat} hari tercatat',
+        ),
+      },
+      terbuka: _bagian.index,
+      saatPindah: (i) =>
+          context.go(Rute.kelasDiampu(kelas.id, BagianKelas.values[i])),
     );
   }
 }
@@ -126,7 +108,7 @@ class _NamaKelas extends StatelessWidget {
 }
 
 class _DaftarMurid extends ConsumerWidget {
-  const _DaftarMurid(this.idKelas);
+  const _DaftarMurid(this.idKelas, {super.key});
 
   final int idKelas;
 
@@ -142,7 +124,15 @@ class _DaftarMurid extends ConsumerWidget {
           for (final m in murid)
             BarisTautan(
               judul: m.nama,
-              keterangan: m.panggilan,
+              // Panggilan yang sudah ada di namanya tidak ditulis dua kali.
+              keterangan:
+                  m.nama
+                      .toLowerCase()
+                      .split(' ')
+                      .contains(m.panggilan.toLowerCase())
+                  ? null
+                  : m.panggilan,
+              tindakan: false,
               saatDiketuk: () => context.go(Rute.muridKelas(m.id)),
             ),
         ]),

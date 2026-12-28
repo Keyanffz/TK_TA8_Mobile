@@ -1,3 +1,4 @@
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,7 +30,7 @@ void main() {
   }
 
   Future<void> tulis(WidgetTester tester, String label, String nilai) async {
-    await tester.enterText(find.widgetWithText(TextFormField, label), nilai);
+    await tester.enterText(find.widgetWithText(KolomTeks, label), nilai);
   }
 
   testWidgets('profil terisi, disimpan, lalu kembali ke Akun', (tester) async {

@@ -20,7 +20,7 @@ class LengkapiProfilScreen extends ConsumerWidget {
       isi: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          FormProfil(sesi.pengguna, labelSimpan: 'Simpan dan Lanjutkan'),
+          FormProfil(sesi.pengguna, labelSimpan: 'Simpan dan Lanjut'),
           const SizedBox(height: 8),
           const TombolKeluar(),
         ],

@@ -25,10 +25,15 @@ Future<bool> tinggalkanIsian(BuildContext context, WidgetRef ref) async {
   return true;
 }
 
-Future<void> bukaKelas(BuildContext context, WidgetRef ref, int id) async {
+Future<void> bukaKelas(
+  BuildContext context,
+  WidgetRef ref,
+  int id, [
+  BagianKelas bagian = BagianKelas.absensi,
+]) async {
   if (ref.read(belumDisimpanProvider)?.kelas != id &&
       !await tinggalkanIsian(context, ref)) {
     return;
   }
-  if (context.mounted) context.go(Rute.kelasDiampu(id));
+  if (context.mounted) context.go(Rute.kelasDiampu(id, bagian));
 }

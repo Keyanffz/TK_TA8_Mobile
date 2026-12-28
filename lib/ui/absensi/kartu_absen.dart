@@ -28,15 +28,17 @@ class _KartuAbsenState extends State<KartuAbsen> {
   Widget build(BuildContext context) {
     final penutup =
         ModalRoute.of(context)?.secondaryAnimation ?? kAlwaysDismissedAnimation;
-    return KartuUtama(
-      child: AnimatedBuilder(
-        animation: penutup,
-        builder: (context, _) {
-          // Selama halaman absen masih di atasnya, perubahannya menunggu supaya terlihat.
-          if (penutup.isDismissed) _tampil = widget.hariIni;
-          return GantiHalus(child: _isi(context, _tampil));
-        },
-      ),
+    return AnimatedBuilder(
+      animation: penutup,
+      builder: (context, _) {
+        // Selama halaman absen masih di atasnya, perubahannya menunggu supaya terlihat.
+        if (penutup.isDismissed) _tampil = widget.hariIni;
+        return KartuUtama(
+          diakhiriTombolTeks:
+              _tampil.bolehBerhalangan || _tampil.bolehPulangAwal,
+          child: GantiHalus(child: _isi(context, _tampil)),
+        );
+      },
     );
   }
 
@@ -59,7 +61,10 @@ class _KartuAbsenState extends State<KartuAbsen> {
           children: [
             Text(
               'Absensi hari ini',
-              style: huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
+              // Jadi judul kartunya selama belum ada jam yang tercatat.
+              style: tercatat == null
+                  ? huruf.titleLarge
+                  : huruf.bodyLarge?.copyWith(color: Warna.teksRedup),
             ),
             if (status != null) LencanaStatus.absensi(status),
           ],
@@ -97,9 +102,9 @@ class _KartuAbsenState extends State<KartuAbsen> {
   }
 }
 
-/// Akses susulan yang belum dipakai, lalu riwayatnya. Di bawah [KartuAbsen].
-class TautanAbsensi extends StatelessWidget {
-  const TautanAbsensi(this.susulan, {super.key});
+/// Akses susulan yang belum dipakai. Di bawah [KartuAbsen].
+class TautanSusulan extends StatelessWidget {
+  const TautanSusulan(this.susulan, {super.key});
 
   final List<AksesSusulan> susulan;
 
@@ -113,9 +118,5 @@ class TautanAbsensi extends StatelessWidget {
             'Bisa dikirim sampai pukul ${formatJam(a.berlakuSampai)} hari ini. Catatan: ${a.catatan}',
         saatDiketuk: () => context.go(Rute.absen(ModeAbsen.susulan, a.id)),
       ),
-    BarisTautan(
-      judul: 'Riwayat Absensi',
-      saatDiketuk: () => context.go(Rute.riwayatAbsensi),
-    ),
   ]);
 }

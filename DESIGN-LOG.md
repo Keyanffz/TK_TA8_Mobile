@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Perapian UI/UX seluruh app
+- Perubahan: Riwayat Absensi pindah dari Beranda staf ke Akun; di Beranda Kepala Sekolah jumlah guru yang belum absen jadi judul baris pertama, "Perlu tindakan Anda" jadi "Belum selesai", angkanya rata kanan, dan jumlah murid sampai wali pindah ke paling bawah; status absensi kelas di Beranda guru jadi lencana; kartu absen punya judul; pil bagian selebar tulisannya; tombol yang berulang per baris jadi hijau muda; galat isian hilang begitu dibetulkan
+- Alasan: dinilai sebagai satu app lewat screenshot. Yang dicari tiap pagi kalah tempat dari yang jarang dibuka, dan judul "Perlu tindakan Anda" menjanjikan tindakan yang tidak ada di app
+- Tidak dipakai: menghapus "Belum selesai" (tetap berguna sebagai pengingat); pengumuman di atas foto kegiatan di Beranda (urutan lama sudah dikenal wali, dan pengumuman baru sudah muncul lewat baris notifikasi); "Keterangan (opsional)" di absensi murid, karena terpotong saat huruf dua kali lipat
+- Dampak: semua form, Beranda staf, Akun staf, tab Kelas, Kabar di layar kecil. Halaman wali hanya berubah di tombol "Lihat Tagihan" dan teks bantu Profil Saya
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Formulir kegiatan dan fotonya
 - Perubahan: tombol "Tambah Kegiatan" di atas daftar kegiatan; satu formulir untuk kegiatan baru dan mengubahnya, menutupi menu bawah; foto dalam petak tiga kolom; kemajuan kiriman di tombolnya; "Ubah" dan "Hapus" di detail kegiatan
 - Alasan: menu bawah yang tetap ada berarti lima jalan keluar yang masing-masing harus bertanya, dan kiriman foto yang selesai saat guru di tab lain akan menarik halamannya. Dengan ditutupi, jalan keluarnya satu

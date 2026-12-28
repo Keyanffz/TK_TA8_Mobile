@@ -8,6 +8,7 @@ import '../beranda/bagian_kabar.dart';
 import '../beranda/beranda_view_model.dart';
 import '../core/baris.dart';
 import '../core/kartu.dart';
+import '../core/lencana_status.dart';
 import '../kelas/kelas_view_model.dart';
 import '../kelas/tinggalkan_isian.dart';
 import 'beranda_staf.dart';
@@ -66,11 +67,10 @@ class _BarisKelas extends ConsumerWidget {
         absensi != null && absensi.alasan == null && absensi.murid.isNotEmpty;
     return BarisTautan(
       judul: kelas.nama,
-      keterangan: [
-        '${kelas.jumlahMurid} murid',
-        if (perluDicatat)
-          'absensi hari ini ${absensi.tercatat ? 'sudah' : 'belum'} dicatat',
-      ].join(', '),
+      keterangan: '${perluDicatat ? 'Absensi ' : ''}${kelas.jumlahMurid} murid',
+      lencana: perluDicatat
+          ? LencanaStatus.tercatat(sudah: absensi.tercatat)
+          : null,
       saatDiketuk: () => bukaKelas(context, ref, kelas.id),
     );
   }

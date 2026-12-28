@@ -3,15 +3,22 @@ import 'absensi.dart';
 
 /// Yang bisa dilakukan Kepala Sekolah di absensi satu orang pada satu tanggal.
 enum TindakanAbsen {
-  koreksi('koreksi', 'Koreksi Status'),
-  catatMasuk('catat-masuk', 'Catat Absen Masuk'),
-  catatPulang('catat-pulang', 'Catat Absen Pulang'),
-  susulan('susulan', 'Beri Akses Susulan');
+  koreksi('koreksi', 'Koreksi Status', 'Mengganti status yang tercatat'),
+  catatMasuk('catat-masuk', 'Catat Absen Masuk', 'Anda yang mencatatnya'),
+  catatPulang('catat-pulang', 'Catat Absen Pulang', 'Anda yang mencatatnya'),
+  susulan(
+    'susulan',
+    'Beri Akses Susulan',
+    'Guru mengirim absennya sendiri dengan swafoto',
+  );
 
-  const TindakanAbsen(this.path, this.judul);
+  const TindakanAbsen(this.path, this.judul, this.keterangan);
 
   final String path;
   final String judul;
+
+  /// Supaya "Catat" dan "Beri Akses" terbaca bedanya sebelum dibuka.
+  final String keterangan;
 }
 
 /// Absensi satu guru atau Kepala Sekolah di satu tanggal.

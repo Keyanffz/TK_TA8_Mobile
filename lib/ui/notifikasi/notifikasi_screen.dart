@@ -53,9 +53,11 @@ class NotifikasiScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  ref.watch(sesiProvider).value is StafMasuk
-                      ? 'Belum ada notifikasi. Kabar absensi dan pengumuman akan muncul di sini.'
-                      : 'Belum ada notifikasi. Kabar tagihan, pembayaran, dan pengumuman akan muncul di sini.',
+                  'Belum ada notifikasi. ${switch (ref.watch(sesiProvider).value) {
+                    StafMasuk(:final staf) when staf.kepalaSekolah => 'Pendaftar PPDB, wali murid yang menautkan anaknya, dan rapor yang diajukan',
+                    StafMasuk() => 'Kabar absensi dan pengumuman',
+                    _ => 'Kabar tagihan, pembayaran, dan pengumuman',
+                  }} akan muncul di sini.',
                   style: huruf.bodyLarge,
                 ),
               ),

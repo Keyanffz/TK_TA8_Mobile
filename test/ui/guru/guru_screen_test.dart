@@ -1,3 +1,4 @@
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:app/ui/core/form/tombol_kirim.dart';
 import 'package:app/ui/core/kartu.dart';
 import 'package:app/ui/core/lencana_status.dart';
@@ -138,7 +139,7 @@ void main() {
   }
 
   Future<void> tulisCatatan(WidgetTester tester, String teks) async {
-    await tester.enterText(find.byType(TextFormField), teks);
+    await tester.enterText(find.byType(KolomTeks), teks);
     await tester.pumpAndSettle();
   }
 

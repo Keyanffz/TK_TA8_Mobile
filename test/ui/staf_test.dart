@@ -1,5 +1,6 @@
 import 'package:app/data/services/penyimpanan.dart';
 import 'package:app/data/services/push_hp.dart';
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -65,7 +66,7 @@ void main() {
   }
 
   Future<void> tulis(WidgetTester tester, String label, String nilai) async {
-    await tester.enterText(find.widgetWithText(TextFormField, label), nilai);
+    await tester.enterText(find.widgetWithText(KolomTeks, label), nilai);
     await tester.pump();
   }
 
@@ -160,21 +161,28 @@ void main() {
           'perangkat': 'mobile',
         },
       );
-      expect(find.text('Perlu tindakan Anda'), findsOneWidget);
+      expect(find.text('Belum selesai'), findsOneWidget);
       expect(find.text('Rapor menunggu review'), findsOneWidget);
       expect(find.text('Pendaftar PPDB baru'), findsNothing);
       expect(
         find.textContaining(RegExp(r'\bweb\b', caseSensitive: false)),
         findsNothing,
       );
+      // Jumlah yang jarang berubah ada di paling bawah, sesudah agenda.
+      await tester.scrollUntilVisible(find.text('Murid aktif'), 200);
       expect(find.text('Murid aktif'), findsOneWidget);
     });
 
     testWidgets('masuk dengan Google, lalu melihat akunnya', (tester) async {
       await buka(tester, balas: backend(isi(peran: 'super_admin')));
       await ketuk(tester, 'Masuk dengan Google');
-      expect(find.text('Perlu tindakan Anda'), findsOneWidget);
+      expect(find.text('Belum selesai'), findsOneWidget);
       expect(tab(tester), ['Beranda', 'Guru', 'Kabar', 'Akun']);
+
+      await ketuk(tester, 'Kabar');
+      await tester.tap(find.byTooltip('Notifikasi'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Pendaftar PPDB'), findsOneWidget);
 
       await ketuk(tester, 'Akun');
       expect(
@@ -183,7 +191,7 @@ void main() {
       );
     });
 
-    testWidgets('bagian perlu tindakan tidak tampil kalau kosong', (
+    testWidgets('bagian belum selesai tidak tampil kalau kosong', (
       tester,
     ) async {
       await buka(
@@ -197,7 +205,7 @@ void main() {
         ),
       );
       expect(find.text('Sekolah'), findsOneWidget);
-      expect(find.text('Perlu tindakan Anda'), findsNothing);
+      expect(find.text('Belum selesai'), findsNothing);
     });
   });
 

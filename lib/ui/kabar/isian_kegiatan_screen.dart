@@ -10,6 +10,7 @@ import '../beranda/beranda_view_model.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
 import '../core/form/kolom_ketuk.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/tanya_buang.dart';
@@ -240,12 +241,11 @@ class _FormState extends ConsumerState<_Form> {
                   style: huruf.bodyLarge,
                 ),
               const SizedBox(height: 16),
-              TextFormField(
+              KolomTeks(
                 controller: _judul,
                 textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.next,
                 onChanged: (_) => _berubah(),
-                autovalidateMode: AutovalidateMode.onUserInteractionIfError,
                 validator: AturanIsian.wajib('Judul', maksimal: 255),
                 forceErrorText: form.pesanIsian('judul'),
                 decoration: const InputDecoration(
@@ -254,11 +254,10 @@ class _FormState extends ConsumerState<_Form> {
                 ),
               ),
               const SizedBox(height: 16),
-              TextFormField(
+              KolomTeks(
                 controller: _tema,
                 textCapitalization: TextCapitalization.sentences,
                 onChanged: (_) => _berubah(),
-                autovalidateMode: AutovalidateMode.onUserInteractionIfError,
                 validator: AturanIsian.paling('Tema', 100),
                 forceErrorText: form.pesanIsian('tema'),
                 decoration: const InputDecoration(
@@ -281,13 +280,12 @@ class _FormState extends ConsumerState<_Form> {
                 },
               ),
               const SizedBox(height: 16),
-              TextFormField(
+              KolomTeks(
                 controller: _cerita,
                 minLines: 3,
                 maxLines: 8,
                 textCapitalization: TextCapitalization.sentences,
                 onChanged: (_) => _berubah(),
-                autovalidateMode: AutovalidateMode.onUserInteractionIfError,
                 validator: AturanIsian.paling('Cerita', 5000),
                 forceErrorText: form.pesanIsian('deskripsi'),
                 decoration: const InputDecoration(

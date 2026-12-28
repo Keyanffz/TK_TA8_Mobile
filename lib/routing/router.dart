@@ -64,14 +64,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 Rute.beranda,
                 const BerandaScreen(),
                 turunan: [
-                  GoRoute(
-                    path: 'absen/riwayat',
-                    builder: (_, keadaan) => RiwayatAbsensiScreen(
-                      bulan: _tanggal(
-                        '${keadaan.uri.queryParameters['bulan']}-01',
-                      ),
-                    ),
-                  ),
                   for (final mode in ModeAbsen.values)
                     GoRoute(
                       path: mode == ModeAbsen.susulan
@@ -162,6 +154,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (_, _) => const PasswordScreen(),
                   ),
                   GoRoute(
+                    path: 'riwayat-absensi',
+                    builder: (_, keadaan) => RiwayatAbsensiScreen(
+                      bulan: _tanggal(
+                        '${keadaan.uri.queryParameters['bulan']}-01',
+                      ),
+                    ),
+                  ),
+                  GoRoute(
                     path: 'versi',
                     builder: (_, _) => const VersiScreen(),
                   ),
@@ -198,6 +198,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   idKelas: int.tryParse(
                     keadaan.uri.queryParameters['id'] ?? '',
                   ),
+                  bagian: BagianKelas.values
+                      .asNameMap()[keadaan.uri.queryParameters['bagian']],
                 ),
                 routes: [_detail('murid', Rute.kelas, DetailMuridScreen.new)],
               ),

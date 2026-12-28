@@ -26,7 +26,7 @@ class Halaman extends StatelessWidget {
   /// Baris kecil di atas judul.
   final String? sapaan;
 
-  /// Di pojok kanan atas, atau di bawah judul kalau huruf HP dibesarkan.
+  /// Di pojok kanan atas, atau di bawah judul kalau hurufnya besar dan tidak muat di sampingnya.
   final Widget? aksi;
 
   /// Pilihan bagian di bawah judul, masih di blok hijau.
@@ -82,9 +82,12 @@ class Halaman extends StatelessWidget {
                       ? const EdgeInsets.fromLTRB(4, 4, 20, 4)
                       : const EdgeInsets.fromLTRB(20, 12, 20, 16),
                   child: aksi != null && hurufBesar
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [kepala, const SizedBox(height: 8), aksi],
+                      ? Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 12,
+                          runSpacing: 8,
+                          children: [kepala, aksi],
                         )
                       : ConstrainedBox(
                           // Setinggi tombol anak, supaya judul tiap tab sebaris.
@@ -114,7 +117,7 @@ class Halaman extends StatelessWidget {
               ColoredBox(
                 color: Warna.hijau,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                   child: Material(
                     type: MaterialType.transparency,
                     child: bawah,

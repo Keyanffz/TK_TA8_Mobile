@@ -13,6 +13,7 @@ import '../core/buka_pdf.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/lencana_status.dart';
+import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import 'foto_absensi.dart';
@@ -56,6 +57,8 @@ class DetailAbsensiScreen extends ConsumerWidget {
                 for (final t in tindakan)
                   BarisTautan(
                     judul: t.judul,
+                    keterangan: t.keterangan,
+                    tindakan: true,
                     saatDiketuk: () =>
                         context.go(Rute.absensiSeorang(id, tanggal, t)),
                   ),
@@ -152,7 +155,7 @@ class _AksesAktif extends ConsumerWidget {
             ),
             TextButton(
               onPressed: mencabut ? null : () => _cabut(context, ref),
-              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              style: tombolTeksRata,
               child: Text(
                 mencabut ? 'Mencabut...' : 'Cabut Akses',
                 semanticsLabel: mencabut

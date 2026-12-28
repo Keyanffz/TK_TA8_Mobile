@@ -6,6 +6,7 @@ import '../../data/services/galat_api.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
 import '../core/form/kolom_password.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/tombol_kirim.dart';
@@ -106,7 +107,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
               PesanGalat(
                 sesi is BelumMasuk && !_sudahMencoba ? sesi.pesan : null,
               ),
-              TextFormField(
+              KolomTeks(
                 style: hurufKode,
                 controller: _nama,
                 autocorrect: false,

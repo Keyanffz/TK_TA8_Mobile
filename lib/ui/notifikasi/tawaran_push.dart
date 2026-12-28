@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/services/push_hp.dart';
+import '../core/tema/tema.dart';
 import '../core/tema/warna.dart';
 import '../sesi/sesi_view_model.dart';
 import 'push_view_model.dart';
@@ -70,7 +71,7 @@ class KotakPushMati extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => _nyalakan(context, ref),
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            style: tombolTeksRata,
             child: const Text('Nyalakan'),
           ),
         ],

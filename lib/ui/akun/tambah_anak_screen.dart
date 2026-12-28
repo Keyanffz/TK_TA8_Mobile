@@ -6,6 +6,7 @@ import '../../domain/models/data_anak.dart';
 import '../core/form/aturan_isian.dart';
 import '../core/form/form_view_model.dart';
 import '../core/form/kolom_ketuk.dart';
+import '../core/form/kolom_teks.dart';
 import '../core/form/periksa_form.dart';
 import '../core/form/pesan_galat.dart';
 import '../core/form/pilihan_radio.dart';
@@ -86,7 +87,7 @@ class _TambahAnakScreenState extends ConsumerState<TambahAnakScreen> {
                   style: huruf.bodyLarge,
                 ),
                 const SizedBox(height: 16),
-                TextFormField(
+                KolomTeks(
                   controller: _nis,
                   style: hurufKode,
                   autocorrect: false,

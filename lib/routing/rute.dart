@@ -6,13 +6,16 @@ import '../domain/models/formulir_anak.dart' show BagianFormulir;
 import '../ui/sesi/sesi_view_model.dart';
 import '../utils/format.dart';
 
+/// Bagian tab Kelas, dengan nama yang sama di alamatnya.
+enum BagianKelas { absensi, murid, rekap }
+
 abstract final class Rute {
   static const pembuka = '/pembuka';
   static const masuk = '/masuk';
   static const gantiPassword = '/ganti-password';
   static const lengkapiProfil = '/lengkapi-profil';
   static const beranda = '/';
-  static const riwayatAbsensi = '/absen/riwayat';
+  static const riwayatAbsensi = '/akun/riwayat-absensi';
   static const tagihan = '/tagihan';
   static const riwayatPembayaran = '/tagihan/riwayat';
   static const kabar = '/kabar';
@@ -40,7 +43,13 @@ abstract final class Rute {
       bulan == null ? riwayatAbsensi : '$riwayatAbsensi?bulan=$bulan';
 
   static String detailPengumuman(int id) => '/kabar/pengumuman/$id';
-  static String kelasDiampu(int id) => '/kelas?id=$id';
+
+  /// Tab Kelas di satu kelas. Bagiannya selalu disebut, supaya tautan dari Beranda tidak membuka bagian yang terakhir.
+  static String kelasDiampu(
+    int id, [
+    BagianKelas bagian = BagianKelas.absensi,
+  ]) => '/kelas?id=$id&bagian=${bagian.name}';
+
   static String muridKelas(int id) => '/kelas/murid/$id';
   static String dataAnak(int id) => '/akun/anak/$id';
 
@@ -84,6 +93,7 @@ abstract final class Rute {
 
   static bool _hanyaStaf(String lokasi) =>
       lokasi.startsWith('/absen/') ||
+      lokasi == riwayatAbsensi ||
       lokasi == tambahKegiatan ||
       (lokasi.startsWith('$kabar/') && lokasi.endsWith('/ubah'));
 
@@ -93,7 +103,9 @@ abstract final class Rute {
 
   static bool _hanyaWali(String lokasi) =>
       lokasi.startsWith(tagihan) ||
-      (lokasi.startsWith('$akun/') && lokasi != versi);
+      (lokasi.startsWith('$akun/') &&
+          lokasi != versi &&
+          lokasi != riwayatAbsensi);
 }
 
 /// Halaman app untuk path web di notifikasi, atau null kalau halamannya hanya ada di web.

@@ -153,7 +153,7 @@ void main() {
       expect(find.text('Rp\u00A0350.000'), findsOneWidget);
       expect(find.text('Uang Kegiatan'), findsNothing);
 
-      await ketuk(tester, 'Lihat 2 Tagihan');
+      await ketuk(tester, 'Lihat Tagihan');
       expect(find.text('Uang Kegiatan'), findsOneWidget);
       expect(find.text('Riwayat Pembayaran'), findsOneWidget);
     });

@@ -88,7 +88,7 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 
 ## Bagian di dalam tab
 
-`HalamanBagian` mencatat pil yang terbuka di alamat halaman (`/kabar?bagian=`, `/guru?bagian=rekap`). Tanpa itu, tautan ke bagian yang sama dianggap tidak berubah dan pilnya diam. Tab Kelas belum memakainya, jadi pilnya tetap di tempat terakhir saat dibuka dari Beranda.
+`HalamanBagian` mencatat pil yang terbuka di alamat halaman (`/kabar?bagian=`, `/kelas?id=&bagian=`, `/guru?bagian=rekap`). Tanpa itu, tautan ke bagian yang sama dianggap tidak berubah dan pilnya diam. `Rute.kelasDiampu` selalu menyebut bagiannya, jadi baris kelas di Beranda selalu membuka Absensi. Dibuka lewat menu, bagian terakhir dipertahankan.
 
 ## Menu dan data per anak
 

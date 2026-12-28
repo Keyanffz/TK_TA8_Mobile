@@ -66,7 +66,7 @@ class LencanaStatus extends StatelessWidget {
 
   /// Absensi murid satu kelas di satu tanggal.
   const LencanaStatus.tercatat({required bool sudah, super.key})
-    : label = sudah ? 'Sudah dicatat' : 'Belum dicatat',
+    : label = sudah ? 'Sudah Dicatat' : 'Belum Dicatat',
       _nada = sudah ? _Nada.sukses : _Nada.menunggu;
 
   final String label;

@@ -1,4 +1,5 @@
 import 'package:app/data/services/penyimpanan.dart';
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +38,7 @@ void main() {
   }
 
   Future<void> isi(WidgetTester tester, String label, String nilai) async {
-    final kolom = find.widgetWithText(TextFormField, label);
+    final kolom = find.widgetWithText(KolomTeks, label);
     await tester.ensureVisible(kolom);
     await tester.enterText(kolom, nilai);
   }
@@ -83,7 +84,7 @@ void main() {
     testWidgets('isian NIS tidak memakai jenis keyboard email', (tester) async {
       await buka(tester, adaToken: false);
       await tester.pumpAndSettle();
-      await tester.showKeyboard(find.byType(TextFormField).first);
+      await tester.showKeyboard(find.byType(KolomTeks).first);
       final isian = tester.testTextInput.setClientArgs!;
       // Email tanpa saran kata jadi jenis isian yang keliru di Android, dan ketikan hilang.
       expect(isian['enableSuggestions'], isFalse);
@@ -221,7 +222,7 @@ void main() {
     adaptor.balas = sudahMasuk();
     await isi(tester, 'Alamat rumah', ' Jl. Contoh 1 ');
     await isi(tester, 'Pekerjaan', 'Guru');
-    await ketuk(tester, 'Simpan dan Lanjutkan');
+    await ketuk(tester, 'Simpan dan Lanjut');
 
     final simpan = adaptor.permintaan.singleWhere(
       (p) => p.path == '/wali/profil',
@@ -246,7 +247,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await isi(tester, 'Nama Anda', '');
-    await ketuk(tester, 'Simpan dan Lanjutkan');
+    await ketuk(tester, 'Simpan dan Lanjut');
 
     expect(find.text('Nama wajib diisi.').hitTestable(), findsOneWidget);
   });

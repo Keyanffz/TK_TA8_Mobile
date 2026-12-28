@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app/data/services/push_hp.dart';
 import 'package:app/domain/models/kegiatan.dart';
 import 'package:app/ui/core/form/kolom_ketuk.dart';
+import 'package:app/ui/core/form/kolom_teks.dart';
 import 'package:app/ui/kabar/isian_kegiatan_view_model.dart';
 import 'package:app/utils/format.dart';
 import 'package:dio/dio.dart';
@@ -86,7 +87,7 @@ void main() {
   }
 
   Future<void> tulis(WidgetTester tester, String label, String teks) async {
-    await tester.enterText(find.widgetWithText(TextFormField, label), teks);
+    await tester.enterText(find.widgetWithText(KolomTeks, label), teks);
     await tester.pumpAndSettle();
   }
 

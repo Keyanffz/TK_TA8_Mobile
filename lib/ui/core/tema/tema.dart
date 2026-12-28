@@ -7,6 +7,12 @@ const _huruf = 'Gabarito';
 /// Untuk NIS, password, dan nomor tagihan: 0 dan O, juga l, I, dan 1, tidak bisa tertukar.
 const hurufKode = TextStyle(fontFamily: 'AtkinsonNext');
 
+/// Untuk tombol teks yang rata kiri dengan teks atau isian di atasnya.
+final tombolTeksRata = TextButton.styleFrom(
+  padding: EdgeInsets.zero,
+  alignment: Alignment.centerLeft,
+);
+
 OutlineInputBorder _garisIsian(Color warna, [double tebal = 1]) =>
     OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
@@ -22,6 +28,9 @@ final temaTk = ThemeData(
     onPrimaryContainer: Warna.hijauTua,
     secondary: Warna.hijauTua,
     onSecondary: Colors.white,
+    // Dipakai FilledButton.tonal.
+    secondaryContainer: Warna.hijauLembut,
+    onSecondaryContainer: Warna.hijauTua,
     surface: Warna.latar,
     onSurface: Warna.teks,
     onSurfaceVariant: Warna.teksRedup,
