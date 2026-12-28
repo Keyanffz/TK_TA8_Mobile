@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/pengguna.dart';
 import '../core/kartu.dart';
 import '../core/tema/warna.dart';
+import '../core/titik_penanda.dart';
 import '../core/tombol_pilih.dart';
 import '../sesi/sesi_view_model.dart';
+import '../tagihan/tagihan_view_model.dart';
 
 /// Anak yang datanya sedang ditampilkan, lewat `aksi` di `Halaman`.
 class PemilihAnak extends ConsumerWidget {
@@ -17,13 +19,33 @@ class PemilihAnak extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final aktif = sesi.anakAktif;
     if (aktif == null) return const SizedBox.shrink();
+    final semua = sesi.pengguna.anak;
+    final menunggak = semua.length > 1
+        ? ref.watch(anakMenunggakProvider).value ?? const {}
+        : const <int>{};
+    // Tagihan anak yang sedang tampil sudah terbaca di halamannya.
+    final lainnya = [
+      for (final anak in semua)
+        if (anak.id != aktif.id && menunggak.contains(anak.id))
+          anak.namaPanggilan,
+    ];
     return TombolPilih(
-      pilihan: sesi.pengguna.anak,
+      pilihan: semua,
       aktif: aktif,
-      tampil: _Anak.new,
+      tampil: (anak, {required satuBaris}) => _Anak(
+        anak,
+        satuBaris: satuBaris,
+        menunggak: !satuBaris && menunggak.contains(anak.id),
+      ),
       tooltip: 'Ganti anak',
       jarakKiri: 6,
-      saatPilih: (anak) => ref.read(sesiProvider.notifier).pilihAnak(anak.id),
+      penanda: lainnya.isEmpty
+          ? null
+          : 'Tagihan ${lainnya.join(', ')} terlambat',
+      saatPilih: (anak) {
+        ref.invalidate(anakMenunggakProvider);
+        ref.read(sesiProvider.notifier).pilihAnak(anak.id);
+      },
     );
   }
 }
@@ -41,10 +63,11 @@ class BelumAdaAnak extends StatelessWidget {
 }
 
 class _Anak extends StatelessWidget {
-  const _Anak(this.anak, {required this.satuBaris});
+  const _Anak(this.anak, {required this.satuBaris, required this.menunggak});
 
   final Anak anak;
   final bool satuBaris;
+  final bool menunggak;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +101,26 @@ class _Anak extends StatelessWidget {
                   height: 1.2,
                 ),
               ),
+              if (menunggak) ...[
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    const TitikPenanda('Tagihan terlambat'),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: ExcludeSemantics(
+                        child: Text(
+                          'Tagihan terlambat',
+                          style: huruf.bodyMedium?.copyWith(
+                            color: Warna.bahaya,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),

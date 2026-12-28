@@ -2,6 +2,16 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Penanda anak yang tagihannya terlambat
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/data/repositories/tagihan_repository.dart`, `lib/ui/tagihan/tagihan_view_model.dart` | ubah | `anakMenunggakProvider`: id anak yang punya tagihan terlambat, dari satu permintaan `GET /tagihan?filter[status]=terlambat` |
+| `lib/ui/beranda/pemilih_anak.dart`, `lib/ui/core/tombol_pilih.dart` | ubah | titik di panah untuk anak yang sedang tidak tampil, dan "Tagihan terlambat" di menunya |
+| `lib/ui/beranda/beranda_screen.dart`, `lib/ui/tagihan/tagihan_screen.dart`, `lib/ui/menu/menu_utama.dart` | ubah | penandanya ikut dimuat ulang saat halaman ditarik dan saat app dibuka kembali |
+| `test/ui/pemilih_anak_test.dart` | baru | titik, keterangan, hilang sesudah dibayar, gagal memuat, satu anak, huruf dua kali lipat |
+| `test/data/tagihan_repository_test.dart`, `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md` | ubah | test dan aturannya |
+
 ## 2026-12-28: Baris besar untuk guru, dan halaman tanpa layar kosong
 
 | File | Jenis | Ringkasan |

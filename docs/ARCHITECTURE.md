@@ -94,6 +94,7 @@ Mengikuti panduan arsitektur resmi Flutter (MVVM). Repo pasangan: `TK_TA8_BE` (L
 
 - Menu bawah memakai `StatefulShellRoute`: tiap tab menyimpan halamannya sendiri. Menu dibuang saat keluar, jadi data wali sebelumnya ikut hilang.
 - Beranda dan daftar tagihan mengikuti anak terpilih. Riwayat pembayaran dan Kabar berisi semua anak: `/pembayaran` tidak punya saringan murid, dan kegiatan sudah menyebut kelasnya.
+- `anakMenunggakProvider` hanya diminta kalau anaknya lebih dari satu, sekali untuk semua anak. Gagal memuatnya berarti tanpa penanda, halamannya tidak terganggu.
 - Saat app dibuka kembali, `MenuUtama` memuat ulang beranda, tagihan, dan jumlah notifikasi. Kabar tidak ikut, supaya daftar yang sedang digulir tidak kembali ke awal.
 - Provider di tab yang tidak terlihat dijeda Riverpod. Muat ulangnya baru berjalan saat tabnya dibuka.
 - Kegiatan, pengumuman, dan notifikasi memakai `DaftarBertahap`, 20 per halaman. Tagihan dan pembayaran diambil satu halaman berisi 100. Lebih dari itu belum ditampilkan (komentar `ponytail:` di `tagihan_repository.dart`).

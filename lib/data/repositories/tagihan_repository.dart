@@ -23,6 +23,20 @@ class TagihanRepository {
     query: {'filter[murid_id]': idAnak, 'per_page': _perHalaman},
   );
 
+  /// Id anak wali ini yang punya tagihan terlambat.
+  Future<Set<int>> anakMenunggak() => _klien.get(
+    '/tagihan',
+    (data) => {
+      for (final t in data as List)
+        ((t as Map<String, dynamic>)['murid'] as Map<String, dynamic>)['id']
+            as int,
+    },
+    query: {
+      'filter[status]': StatusTagihan.terlambat.kode,
+      'per_page': _perHalaman,
+    },
+  );
+
   Future<Tagihan> detail(int id) => _klien.get(
     '/tagihan/$id',
     (data) => Tagihan.fromJson(data as Map<String, dynamic>),

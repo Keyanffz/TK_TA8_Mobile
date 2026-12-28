@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Penanda anak yang tagihannya terlambat
+- Perubahan: titik merah di panah `PemilihAnak` kalau anak yang sedang tidak tampil punya tagihan terlambat; di menunya, anak yang terlambat diberi keterangan "Tagihan terlambat"
+- Alasan: Beranda dan tab Tagihan hanya menampilkan satu anak, jadi tunggakan anak yang lain tidak terlihat sampai diganti. Disetujui Key
+- Tidak dipakai: jumlah dua anak dijadikan satu, karena pembayarannya dicatat per anak; titik saja di menunya, karena artinya tidak tertulis; titik untuk tagihan yang belum jatuh tempo, karena hampir selalu ada
+- Dampak: Beranda dan Tagihan untuk wali dengan lebih dari satu anak. Wali dengan satu anak tidak melihat perubahan
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Baris besar untuk guru, dan halaman tanpa layar kosong
 - Perubahan: daftar murid dan guru memakai baris besar dengan huruf awal nama; NIS di bawah nama murid; detail absensi guru ditambah WhatsApp, Telepon, jumlah bulan itu, dan lima hari terakhir; Akun staf ditambah jumlah absensi bulan ini; swafoto absen dibesarkan; keadaan kosong mengisi halaman dengan ikon dan langkah berikutnya
 - Alasan: Key menilai halaman absensi, kelas, dan guru terlihat kosong, dan daftar murid jadi terlalu kecil sesudah panggilannya dibuang. Sebagian guru sudah sepuh

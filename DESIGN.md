@@ -161,12 +161,12 @@ Makin penting makin bulat: kartu utama dan lembar 24, `Grup` 20, tombol dan isia
 | `PetakTanggal` | `lib/ui/core/petak_tanggal.dart` | agenda dan riwayat, yang dicari berdasarkan tanggal | tanggal yang tahunnya tidak jelas dari sekitarnya |
 | `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan, pembayaran, absensi guru, dan absensi murid dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
-| `TitikPenanda` | `lib/ui/core/titik_penanda.dart` | satu hal yang menunggu pengguna: di ikon tab dan di baris menu yang harus ditekan | jumlah (pakai `LencanaJumlah`), hiasan |
+| `TitikPenanda` | `lib/ui/core/titik_penanda.dart` | satu hal yang menunggu pengguna: di ikon tab, di baris menu yang harus ditekan, dan di panah `TombolPilih` kalau halnya ada di pilihan yang sedang tidak tampil | jumlah (pakai `LencanaJumlah`), hiasan |
 | `bagianKabar`, `BarisBelumDibaca` | `lib/ui/beranda/bagian_kabar.dart` | bagian bawah beranda semua peran: notifikasi, kegiatan, pengumuman, agenda | halaman selain beranda |
 | `Lonceng`, `LencanaJumlah` | `lib/ui/notifikasi/lonceng.dart` | jumlah notifikasi yang belum dibaca | angka lain |
 | `tawarkanPush`, `KotakPushMati` | `lib/ui/notifikasi/tawaran_push.dart` | menawarkan izin notifikasi: dialog sekali setelah masuk, lalu kotak di halaman Notifikasi | izin lain |
 | `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |
-| `PemilihAnak` | `lib/ui/beranda/pemilih_anak.dart` | halaman yang isinya per anak, lewat `aksi`; menunya hanya ada kalau anaknya lebih dari satu | halaman yang berisi semua anak (riwayat pembayaran) |
+| `PemilihAnak` | `lib/ui/beranda/pemilih_anak.dart` | halaman yang isinya per anak, lewat `aksi`; menunya hanya ada kalau anaknya lebih dari satu, dan menandai anak yang tagihannya terlambat | halaman yang berisi semua anak (riwayat pembayaran) |
 | `TampilanGalat` | `lib/ui/core/tampilan_galat.dart` | data gagal dimuat, dengan tombol Coba Lagi | galat form |
 
 ## Do's and Don'ts

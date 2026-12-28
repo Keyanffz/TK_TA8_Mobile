@@ -58,6 +58,7 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
           ..invalidate(riwayatAbsensiProvider)
           ..invalidate(jumlahBelumDibacaProvider)
           ..invalidate(daftarTagihanProvider)
+          ..invalidate(anakMenunggakProvider)
           ..invalidate(detailTagihanProvider)
           ..invalidate(riwayatPembayaranProvider)
           ..invalidate(versiTerbaruProvider)

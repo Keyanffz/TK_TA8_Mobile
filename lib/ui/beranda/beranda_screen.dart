@@ -16,6 +16,7 @@ import '../sesi/sesi_view_model.dart';
 import '../staf/beranda_guru_screen.dart';
 import '../staf/beranda_kepala_sekolah_screen.dart';
 import '../tagihan/ringkasan_tagihan.dart';
+import '../tagihan/tagihan_view_model.dart';
 import 'bagian_kabar.dart';
 import 'beranda_view_model.dart';
 import 'pemilih_anak.dart';
@@ -42,7 +43,10 @@ class BerandaScreen extends ConsumerWidget {
           ? const GulirHalaman(utama: BelumAdaAnak())
           : IsiDariBackend(
               nilai: ref.watch(berandaProvider(anak.id)),
-              muatUlang: () => ref.refresh(berandaProvider(anak.id).future),
+              muatUlang: () {
+                ref.invalidate(anakMenunggakProvider);
+                return ref.refresh(berandaProvider(anak.id).future);
+              },
               utama: (beranda) => beranda.tagihan.isEmpty
                   ? TagihanBeres(
                       judul: 'Semua tagihan ${anak.namaPanggilan} sudah lunas',

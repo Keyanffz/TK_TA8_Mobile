@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../testing/adaptor_palsu.dart';
+import '../../testing/data_contoh.dart';
 
 void main() {
   (TagihanRepository, AdaptorPalsu) siapkan(
@@ -26,6 +27,21 @@ void main() {
 
     expect(adaptor.permintaan.single.queryParameters, {
       'filter[murid_id]': 31,
+      'per_page': 100,
+    });
+  });
+
+  test('anak yang menunggak diambil sekali untuk semua anak', () async {
+    final terlambat = tagihanContoh(status: 'terlambat');
+    final (repo, adaptor) = siapkan(
+      backend({
+        '/tagihan': [terlambat, terlambat],
+      }),
+    );
+
+    expect(await repo.anakMenunggak(), {1});
+    expect(adaptor.permintaan.single.queryParameters, {
+      'filter[status]': 'terlambat',
       'per_page': 100,
     });
   });

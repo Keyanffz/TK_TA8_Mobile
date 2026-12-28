@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'tema/warna.dart';
+import 'titik_penanda.dart';
 
 /// Yang datanya sedang ditampilkan, di pojok kanan atas halaman. Menunya hanya ada kalau pilihannya lebih dari satu.
 class TombolPilih<T extends Object> extends StatelessWidget {
@@ -12,6 +13,7 @@ class TombolPilih<T extends Object> extends StatelessWidget {
     required this.tooltip,
     required this.saatPilih,
     this.jarakKiri = 18,
+    this.penanda,
     super.key,
   });
 
@@ -23,6 +25,9 @@ class TombolPilih<T extends Object> extends StatelessWidget {
   final String tooltip;
   final ValueChanged<T> saatPilih;
   final double jarakKiri;
+
+  /// Hal yang menunggu di pilihan yang sedang tidak ditampilkan, untuk titik di panah menunya.
+  final String? penanda;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +42,14 @@ class TombolPilih<T extends Object> extends StatelessWidget {
             Flexible(child: tampil(aktif, satuBaris: true)),
             if (bisaGanti) ...[
               const SizedBox(width: 4),
-              const Icon(Icons.expand_more_rounded, color: Warna.hijauTua),
+              TitikPenanda(
+                penanda,
+                // Tanpa jarak ini titiknya menutupi panahnya.
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 6),
+                  child: Icon(Icons.expand_more_rounded, color: Warna.hijauTua),
+                ),
+              ),
             ],
           ],
         ),

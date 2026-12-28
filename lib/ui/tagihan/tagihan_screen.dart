@@ -31,8 +31,10 @@ class TagihanScreen extends ConsumerWidget {
           ? const GulirHalaman(utama: BelumAdaAnak())
           : IsiDariBackend(
               nilai: ref.watch(daftarTagihanProvider(anak.id)),
-              muatUlang: () =>
-                  ref.refresh(daftarTagihanProvider(anak.id).future),
+              muatUlang: () {
+                ref.invalidate(anakMenunggakProvider);
+                return ref.refresh(daftarTagihanProvider(anak.id).future);
+              },
               utama: (data) => data.belumLunas.isEmpty
                   ? TagihanBeres(
                       judul: data.selesai.isEmpty

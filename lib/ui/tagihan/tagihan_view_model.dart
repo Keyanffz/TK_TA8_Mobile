@@ -23,6 +23,11 @@ final daftarTagihanProvider = FutureProvider.autoDispose
       );
     });
 
+/// Untuk penanda di `PemilihAnak`. Gagal memuatnya tidak mengganggu halaman, penandanya saja yang tidak ada.
+final anakMenunggakProvider = FutureProvider.autoDispose<Set<int>>(
+  (ref) => ref.watch(tagihanRepositoryProvider).anakMenunggak(),
+);
+
 final detailTagihanProvider = FutureProvider.autoDispose.family<Tagihan, int>(
   (ref, id) => ref.watch(tagihanRepositoryProvider).detail(id),
 );
