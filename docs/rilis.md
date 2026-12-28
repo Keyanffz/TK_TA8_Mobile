@@ -29,12 +29,12 @@ Sebelum mulai:
 - Daftarkan aplikasinya di Google (`docs/google.md`). Tanpa itu guru tidak bisa masuk.
 - APK rilis tersambung ke situs asli, jadi semua yang disimpan adalah data sungguhan. Isi dengan yang sebenarnya, dan hapus kegiatan yang dibuat hanya untuk mencoba.
 - Nomor 7 sampai 9 butuh akun wali, yang baru ada sesudah sekolah mengisi NIS seorang murid.
-- Kalau HP-nya masih memakai 1.0.2, kerjakan nomor 9 dulu. Sesudah 1.1.0 terpasang, HP tidak bisa kembali ke 1.0.2 tanpa menghapus aplikasinya.
+- Kalau HP-nya masih memakai 1.1.0, kerjakan nomor 9 dulu. Sesudah 1.1.1 terpasang, HP tidak bisa kembali ke 1.1.0 tanpa menghapus aplikasinya.
 
 Daftar uji, dari yang paling penting:
 
 1. **Masuk sebagai guru.** Tekan Masuk dengan Google, lalu pilih akun guru.
-   Benar: Beranda terbuka dengan kartu "Absensi hari ini", dan menunya Beranda, Kelas, Kabar, Akun. Kalau muncul "Belum masuk" padahal akunnya sudah dipilih, periksa lagi nama paket dan sidik di `docs/google.md`.
+   Benar: Beranda terbuka dengan kartu "Absensi hari ini", dan menunya Beranda, Kelas, Kabar, Akun. Kalau muncul "Anda belum masuk" padahal akunnya sudah dipilih, periksa lagi nama paket dan sidik di `docs/google.md`.
 2. **Absen masuk.** Di sekolah, pada jam absen masuk: tekan Absen Masuk, izinkan lokasi yang akurat, ambil swafoto, lalu Kirim Absen.
    Benar: tertulis jarak ke sekolah, lalu "Absen masuk tercatat pukul ...", dan jamnya tampil di Beranda.
 3. **Absensi murid.** Buka Kelas, ketuk murid yang tidak masuk dan pilih sebabnya, lalu Simpan Absensi.
@@ -49,8 +49,10 @@ Daftar uji, dari yang paling penting:
    Benar: bagian berikutnya terbuka, dan bagian yang sudah disimpan tidak ditanyakan lagi saat formulirnya dibuka ulang.
 8. **Titik merah untuk wali dengan dua anak.** Pilih anak yang tagihannya tidak terlambat, sementara tagihan anak satunya terlambat.
    Benar: ada titik merah di tombol nama anak, dan "Tagihan terlambat" di bawah nama anak satunya. Kalau tidak ada wali dengan keadaan ini, lewati. Jangan membuat tagihan palsu.
-9. **Update dari 1.0.2.** Pasang [APK 1.0.2](https://github.com/Keyanffz/TK_TA8_Mobile/releases/download/v1.0.2/tk-ta8.apk), masuk sebagai wali, dan izinkan notifikasi. Lalu pasang APK 1.1.0 tanpa menghapus yang lama.
-   Benar: Beranda langsung terbuka tanpa masuk lagi, anak yang dipilih tetap sama, Versi Aplikasi di menu Akun menyebut 1.1.0, dan pengumuman baru dari sekolah tetap sampai sebagai notifikasi. Tombol Update Aplikasi baru bisa dicoba sesudah rilisnya terbit (bagian 5).
+9. **Update dari 1.1.0.** Di HP yang sudah masuk ke 1.1.0, pasang APK 1.1.1 tanpa menghapus yang lama. Kalau 1.1.0 belum terpasang, pakai [APK 1.1.0](https://github.com/Keyanffz/TK_TA8_Mobile/releases/download/v1.1.0/tk-ta8.apk).
+   Benar: Beranda langsung terbuka tanpa masuk lagi, Versi Aplikasi di menu Akun menyebut 1.1.1, dan pengumuman baru dari sekolah tetap sampai sebagai notifikasi. Tombol Update Aplikasi baru bisa dicoba sesudah rilisnya terbit (bagian 5).
+10. **Bagian jam dan baterai.** Buka aplikasinya, lalu nyalakan dan matikan mode gelap HP dari panel cepat.
+   Benar: latar jamnya hitam saat HP gelap dan putih saat HP terang, jam dan baterainya selalu terbaca, dan blok hijau mulai tepat di bawahnya. Coba juga di HP dengan Android di bawah 15 kalau ada.
 
 Kalau masih ada waktu: ikon dan nama aplikasi, kwitansi, pengumuman dengan lampiran, absen pulang, tombol WhatsApp ke wali, dan semua halaman utama dengan huruf HP dibesarkan.
 
@@ -62,26 +64,26 @@ Syarat untuk wali: NIS murid sudah diisi dan kartu akun sudah dibagikan sekolah.
 
 Pesan yang bisa dikirim ke guru:
 
-> Bapak/Ibu Guru, aplikasi TK Tarbiyatul Athfal 8 sekarang bisa dipakai guru. Lewat aplikasi ini Bapak/Ibu bisa absen, mencatat absensi murid, dan menambah kegiatan kelas beserta fotonya.
+> Bapak/Ibu Guru, aplikasi TK Tarbiyatul Athfal 8 sekarang dapat digunakan guru. Melalui aplikasi ini Bapak/Ibu dapat absen, mencatat absensi murid, dan menambah kegiatan kelas beserta fotonya.
 >
 > Cara memasang di HP Android:
 > 1. Unduh file yang kami kirim, lalu buka.
-> 2. Kalau HP meminta izin memasang aplikasi dari sumber ini, izinkan.
-> 3. Buka aplikasinya, tekan Masuk dengan Google, lalu pilih akun Google yang biasa dipakai untuk masuk ke web sekolah.
-> 4. Saat pertama kali absen, izinkan lokasi. Aplikasi memakainya hanya saat Bapak/Ibu absen, untuk memastikan absennya dari sekolah.
+> 2. Jika HP meminta izin memasang aplikasi dari sumber ini, izinkan.
+> 3. Buka aplikasinya, tekan Masuk dengan Google, lalu pilih akun Google yang biasa digunakan untuk masuk ke web sekolah.
+> 4. Saat pertama kali absen, izinkan lokasi. Aplikasi menggunakannya hanya saat Bapak/Ibu absen, untuk memastikan absennya dari sekolah.
 >
-> Kalau absen di aplikasi bermasalah, absen dulu lewat web seperti biasa, lalu kirim foto layarnya ke sini.
+> Jika absen di aplikasi bermasalah, silakan absen melalui web seperti biasa, lalu kirim foto layarnya ke sini.
 
 Pesan yang bisa dikirim ke wali:
 
-> Bapak/Ibu, TK Tarbiyatul Athfal 8 sedang mencoba aplikasi untuk wali murid. Lewat aplikasi ini Bapak/Ibu bisa melihat tagihan, pembayaran, kegiatan, dan pengumuman sekolah, serta melengkapi data anak.
+> Bapak/Ibu, TK Tarbiyatul Athfal 8 sedang mencoba aplikasi untuk wali murid. Melalui aplikasi ini Bapak/Ibu dapat melihat tagihan, pembayaran, kegiatan, dan pengumuman sekolah, serta melengkapi data anak.
 >
 > Cara memasang di HP Android:
 > 1. Unduh file yang kami kirim, lalu buka.
-> 2. Kalau HP meminta izin memasang aplikasi dari sumber ini, izinkan.
+> 2. Jika HP meminta izin memasang aplikasi dari sumber ini, izinkan.
 > 3. Buka aplikasinya, lalu masuk dengan NIS anak dan password di kartu akun.
 >
-> Kalau ada yang tidak jalan atau membingungkan, mohon kirim fotonya ke sini.
+> Jika ada yang tidak berfungsi atau membingungkan, mohon kirim fotonya ke sini.
 
 Yang perlu dicatat: berapa guru dan wali yang berhasil masuk tanpa dibantu, di langkah mana mereka berhenti, dan apakah notifikasinya sampai.
 
@@ -90,27 +92,20 @@ Yang perlu dicatat: berapa guru dan wali yang berhasil masuk tanpa dibantu, di l
 Langkah ini yang membuat tombol unduh di web dan tombol Update Aplikasi di app menemukan versi baru. `scripts/build-rilis.sh` sudah menyiapkan dua filenya di `build/rilis/`. Untuk versi berikutnya, ganti nomor versi dan catatannya:
 
 ```bash
-gh release create v1.1.0 build/rilis/tk-ta8.apk build/rilis/versi.json --title "Versi 1.1.0" --notes 'Untuk wali murid:
-- Data anak bisa dilengkapi langsung di aplikasi.
-- Kalau anak Anda lebih dari satu, titik merah di tombol nama anak berarti ada tagihan anak lain yang terlambat.
-- Tulisan dan tampilannya lebih mudah dibaca.
+gh release create v1.1.1 build/rilis/tk-ta8.apk build/rilis/versi.json --title "Versi 1.1.1" --notes 'Perubahan di versi ini:
+- Setiap kelas, murid, guru, dan menu berada di kotaknya sendiri, dengan tulisan yang lebih besar.
+- Bagian jam dan baterai mengikuti tema HP Anda, terang atau gelap.
+- Bahasa di aplikasi lebih resmi, dengan kalimat yang tetap pendek.
 
-Untuk guru dan Kepala Sekolah:
-- Aplikasi ini sekarang juga untuk guru dan Kepala Sekolah. Guru masuk dengan akun Google.
-- Absen masuk dan pulang dari HP, termasuk izin dan sakit.
-- Guru bisa mencatat absensi murid dan menambah kegiatan kelas beserta fotonya.
-- Kepala Sekolah bisa melihat dan mengoreksi absensi semua guru.
-
-Sudah punya aplikasinya? Buka Akun, lalu Versi Aplikasi, lalu tekan Update Aplikasi. Anda tidak perlu masuk lagi.
-Belum punya? Unduh tk-ta8.apk di bawah ini dengan HP Android.'
+Sudah memiliki aplikasinya? Buka Akun, pilih Versi Aplikasi, lalu tekan Update Aplikasi. Anda tidak perlu masuk kembali.
+Belum memilikinya? Unduh tk-ta8.apk di bawah ini dengan HP Android.'
 ```
 
-- Push commit versinya dulu, karena tag `v1.1.0` dibuat dari `main` yang ada di GitHub.
+- Push commit versinya dulu, karena tag `v1.1.1` dibuat dari `main` yang ada di GitHub.
 - Kedua file wajib ikut dan namanya tidak boleh diganti. Jangan ditandai sebagai pre-release, karena yang dibaca hanya rilis terbaru yang biasa.
 - Lakukan setelah APK yang sama lolos dicoba di HP sendiri (bagian 3). Begitu terbit, semua pengguna ditawari versi itu.
 - Kalau ternyata rusak, terbitkan perbaikannya dengan angka setelah `+` yang lebih besar. Menghapus rilisnya hanya menolong yang belum update, karena Android tidak bisa mundur ke versi lama.
-- Sesudah terbit, coba tombolnya di satu HP yang masih memakai 1.0.2: Akun, Versi Aplikasi, Update Aplikasi. Benar kalau 1.1.0 terpasang dan akunnya tetap masuk.
-- Web dengan label tombol unduh untuk guru di-deploy sesudah rilis ini terbit. Kalau terbalik, guru mengunduh 1.0.2, yang hanya menerima akun wali.
+- Sesudah terbit, coba tombolnya di satu HP yang masih memakai 1.1.0: Akun, Versi Aplikasi, Update Aplikasi. Benar kalau 1.1.1 terpasang dan akunnya tetap masuk.
 - Wali yang memakai 1.0.1 atau sebelumnya belum punya tombol update, jadi harus memasang versi terbaru sekali secara manual. Yang lama tidak perlu dihapus.
 
 ## 6. Jalur rilis
