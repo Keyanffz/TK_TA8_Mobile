@@ -21,6 +21,7 @@ import '../tagihan/tagihan_view_model.dart';
 import 'bagian_kabar.dart';
 import 'beranda_view_model.dart';
 import 'pemilih_anak.dart';
+import 'sapaan.dart';
 
 class BerandaScreen extends ConsumerWidget {
   const BerandaScreen({super.key});
@@ -35,14 +36,15 @@ class BerandaScreen extends ConsumerWidget {
     }
     if (sesi is! WaliMasuk) return const SizedBox.shrink();
     final anak = sesi.anakAktif;
+    final sapaan = Sapaan(sesi.pengguna.nama);
 
     return Halaman(
-      sapaan: 'Selamat datang,',
-      judul: sesi.pengguna.nama,
+      judul: 'Beranda',
       aksi: PemilihAnak(sesi),
       isi: anak == null
-          ? const GulirHalaman(utama: BelumAdaAnak())
+          ? GulirHalaman(kepala: sapaan, utama: const BelumAdaAnak())
           : IsiDariBackend(
+              kepala: sapaan,
               nilai: ref.watch(berandaProvider(anak.id)),
               muatUlang: () {
                 ref.invalidate(anakMenunggakProvider);

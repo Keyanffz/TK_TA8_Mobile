@@ -7,8 +7,9 @@ import 'halaman.dart';
 import 'tema/warna.dart';
 
 const _lamaGeser = Duration(milliseconds: 250);
+const _sudut = BorderRadius.all(Radius.circular(24));
 
-/// Pil putih di blok hijau untuk memilih bagian halaman, lewat `Halaman.bawah`.
+/// Pilihan bagian halaman tepat di bawah bar hijau, lewat `Halaman.bawah`. Yang terbuka berupa pil hijau.
 class PilBagian extends StatelessWidget {
   const PilBagian(this.pengendali, this.label, {super.key});
 
@@ -29,29 +30,34 @@ class PilBagian extends StatelessWidget {
           textScaler: MediaQuery.textScalerOf(context),
         ).ceil(),
     ].reduce((a, b) => a + b);
-    return TabBar(
-      controller: pengendali,
-      onTap: (_) {
-        if (pengendali.indexIsChanging) HapticFeedback.selectionClick();
-      },
-      // Sisa lebarnya dibagi rata di kiri dan kanan tulisan, supaya yang panjang tidak terpotong di layar kecil.
-      isScrollable: true,
-      tabAlignment: TabAlignment.start,
-      labelPadding: EdgeInsets.symmetric(
-        horizontal: max(10, (lebar - lebarTulisan) / (2 * label.length)),
+    return Material(
+      color: Warna.kartu,
+      borderRadius: _sudut,
+      clipBehavior: Clip.antiAlias,
+      child: TabBar(
+        controller: pengendali,
+        onTap: (_) {
+          if (pengendali.indexIsChanging) HapticFeedback.selectionClick();
+        },
+        // Sisa lebarnya dibagi rata di kiri dan kanan tulisan, supaya yang panjang tidak terpotong di layar kecil.
+        isScrollable: true,
+        tabAlignment: TabAlignment.start,
+        labelPadding: EdgeInsets.symmetric(
+          horizontal: max(10, (lebar - lebarTulisan) / (2 * label.length)),
+        ),
+        dividerColor: Colors.transparent,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: const BoxDecoration(
+          color: Warna.hijau,
+          borderRadius: _sudut,
+        ),
+        splashBorderRadius: _sudut,
+        labelColor: Colors.white,
+        unselectedLabelColor: Warna.teks,
+        labelStyle: huruf,
+        unselectedLabelStyle: huruf,
+        tabs: [for (final l in label) Tab(text: l)],
       ),
-      dividerColor: Colors.transparent,
-      indicatorSize: TabBarIndicatorSize.tab,
-      indicator: BoxDecoration(
-        color: Warna.kartu,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      splashBorderRadius: BorderRadius.circular(24),
-      labelColor: Warna.hijauTua,
-      unselectedLabelColor: Colors.white,
-      labelStyle: huruf,
-      unselectedLabelStyle: huruf,
-      tabs: [for (final l in label) Tab(text: l)],
     );
   }
 }

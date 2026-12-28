@@ -87,7 +87,7 @@ void main() {
       'perangkat': 'mobile',
     });
     expect(simpanan.isi, {KunciSimpan.token: 'token-staf'});
-    expect(find.text('Sari Wulandari'), findsOneWidget);
+    expect(find.textContaining('Sari Wulandari'), findsOneWidget);
     expect(find.text('TK A1'), findsOneWidget);
     expect(find.text('14 murid'), findsOneWidget);
   });

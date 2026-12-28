@@ -5,6 +5,7 @@ import '../../domain/models/pengguna.dart';
 import '../absensi/absensi_view_model.dart';
 import '../absensi/kartu_absen.dart';
 import '../beranda/bagian_kabar.dart';
+import '../beranda/sapaan.dart';
 import '../core/halaman.dart';
 import '../core/kartu.dart';
 import '../core/tampilan_galat.dart';
@@ -32,9 +33,9 @@ class BerandaStaf<T> extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isi = ref.watch(ringkasan);
     return Halaman(
-      sapaan: 'Selamat datang,',
-      judul: staf.nama,
+      judul: 'Beranda',
       isi: IsiDariBackend(
+        kepala: Sapaan(staf.nama),
         nilai: ref.watch(absensiHariIniProvider),
         muatUlang: () {
           saatDitarik?.call();

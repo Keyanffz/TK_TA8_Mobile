@@ -104,7 +104,7 @@ class LengkapiDataAnakScreen extends ConsumerWidget {
   }
 }
 
-/// Bagian ke berapa, di blok hijau supaya tetap terlihat saat isiannya digulir.
+/// Bagian ke berapa, di bawah bar hijau supaya tetap terlihat saat isiannya digulir.
 class _Kemajuan extends StatelessWidget {
   const _Kemajuan(this.keadaan);
 
@@ -119,7 +119,7 @@ class _Kemajuan extends StatelessWidget {
         Text(
           'Bagian ${dilewati.length + 1} dari $jumlah',
           style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: Colors.white),
+              ?.copyWith(color: Warna.teksRedup),
         ),
         const SizedBox(height: 6),
         ExcludeSemantics(
@@ -133,8 +133,8 @@ class _Kemajuan extends StatelessWidget {
               value: isi,
               minHeight: 6,
               borderRadius: BorderRadius.circular(3),
-              color: Colors.white,
-              backgroundColor: Warna.hijauTua,
+              color: Warna.hijau,
+              backgroundColor: Warna.hijauLembutTua,
             ),
           ),
         ),

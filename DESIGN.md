@@ -37,8 +37,8 @@ Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan men
 | Ukuran | Dipakai untuk |
 |---|---|
 | 36 | nominal di kartu utama, tidak di tempat lain |
-| 28 | judul halaman utama tab |
-| 20 | judul halaman turunan, judul bagian, judul kartu utama |
+| 28 | judul halaman sebelum beranda, judul isi pengumuman dan kegiatan, nomor versi |
+| 20 | judul di bar hijau semua halaman, judul bagian, judul kartu utama |
 | 18 tebal | judul baris di semua daftar: kelas, murid, guru, tagihan, pengumuman, agenda, notifikasi, menu |
 | 16 | semua kalimat dan keterangan di bawah judul |
 | 14 | hanya label pendek: lencana, petak tanggal, waktu, menu bawah, dan keterangan di bawah isian |
@@ -57,7 +57,9 @@ Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan men
 | isi ke tepi kiri dan kanan kotak | 18, juga di `KartuUtama`, supaya tulisannya sejajar |
 | antarkotak dalam satu daftar | 10 |
 | judul bagian, kalimat, atau tombol ke daftarnya | 12 |
-| antarbagian, dan dari blok hijau ke isi | 20 |
+| antarbagian, dan dari bar hijau ke isi | 20 |
+| tinggi bar hijau, tanpa bagian jam | 64 |
+| tepi kiri layar ke judul di bar | 64 |
 
 - Satu kotak per baris untuk yang berdiri sendiri atau bisa ditekan: kelas, murid, guru, menu, tindakan (pilihan Key 2026-12-28, gambar B). Jangan menyatukannya lagi jadi satu kotak bergaris.
 - Rincian satu benda (label dan nilai, jumlah tiap status) satu kotak tanpa garis, dipisahkan jarak 16. Yang bisa ditekan tidak ikut di dalamnya.
@@ -66,10 +68,15 @@ Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan men
 - Pembuka dan masuk memakai `denganMerek`: logo, nama sekolah, dan judul satu kelompok di tengah blok hijau. Halaman langkah berjudul rata kiri tepat di atas lembar.
 - Satu halaman masuk untuk semua orang: NIS anak atau email, password, tombol Masuk, lalu tombol Google. Jangan menanyakan peran; akunnya yang menentukan (permintaan Key 2026-12-28). Tombol Google hilang selama keyboard terbuka, supaya Masuk tetap tepat di atasnya.
 - Bagian jam dan baterai mengikuti tema HP, bukan warna app: putih dengan ikon gelap, atau hitam dengan ikon putih saat HP memakai mode gelap (permintaan Key 2026-12-28). Blok hijau mulai tepat di bawahnya. `BilahStatus` yang menggambarnya, di `Halaman` dan `KerangkaLembar`. Foto selayar penuh tetap hitam.
-- Halaman di dalam menu memakai `Halaman`: judul di blok hijau yang diam, isi bergulir di bawahnya. Semua kartu berada di bawah blok hijau dan tidak menumpang di tepinya (permintaan Key 2026-12-25). Kartu terpenting (`KartuUtama`) paling atas, satu per halaman. Halaman utama tab berjudul 28, halaman turunan berjudul 20 dengan tombol kembali. Beranda memakai sapaan 16 di atas nama 20, karena berbagi baris dengan tombol anak.
+- Halaman di dalam menu memakai `Halaman`: judul di bar hijau yang diam, isi bergulir di bawahnya. Semua kartu berada di bawah bar dan tidak menumpang di tepinya (permintaan Key 2026-12-25). Kartu terpenting (`KartuUtama`) paling atas, satu per halaman.
+- Tinggi bar dan letak judulnya sama persis di semua halaman semua peran, supaya tidak melompat saat pindah halaman (permintaan Key 2026-12-28). Isi bar hanya logo atau tombol kembali, judul, dan `aksi`. Jangan menaruh apa pun yang menambah tingginya. `test/ui/core/bar_halaman_test.dart` membuka setiap alamat halaman dan gagal kalau ada yang berbeda.
+- Logo 36 di kiri bar halaman utama tab mengisi tempat tombol kembali di halaman turunan. Tanpa itu judulnya bergeser ke samping saat tombol kembali muncul.
+- Judul tab sama dengan nama tabnya, kecuali tab Kelas untuk guru dengan satu kelas, yang memakai nama kelasnya. Sapaan ada di baris pertama isi Beranda (`Sapaan`), sehingga nama yang panjang tetap utuh.
+- Judul paling banyak dua baris. Yang lebih panjang otomatis jadi 16, tiga baris, dengan tinggi bar yang sama.
+- Huruf di bar membesar paling banyak 1,34 kali, sama dengan `AppBar` bawaan Flutter, dan tinggi bar ikut naik sampai sekitar 80 di semua halaman. Isi halamannya tetap mengikuti ukuran huruf HP sepenuhnya.
 - Menu bawah berbeda tiap peran, paling banyak empat tab. Tab kedua berisi yang diurus peran itu (Tagihan untuk wali, Kelas untuk guru, Guru untuk Kepala Sekolah), tiga lainnya tetap di tempatnya.
-- Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir. Kalau huruf HP dibesarkan dan tidak muat di samping judul, tombolnya turun ke bawahnya.
-- Bagian yang sejajar (Kegiatan, Pengumuman, Agenda; Absensi, Murid, Rekap; Absensi, Rekap) dipilih lewat `PilBagian` di blok hijau, di parameter `bawah`. Yang paling sering dipakai paling kiri. Lebar pil mengikuti tulisannya, supaya semuanya terbaca utuh di layar 320 dp.
+- Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir dan selalu di samping judul. Kalau huruf HP dibesarkan, huruf awal namanya disembunyikan supaya namanya muat. Nama yang tetap tidak muat terpotong di tombol dan utuh di menunya.
+- Bagian yang sejajar (Kegiatan, Pengumuman, Agenda; Absensi, Murid, Rekap; Absensi, Rekap) dipilih lewat `PilBagian` tepat di bawah bar hijau, di parameter `bawah`: jalur putih dengan pil hijau di bagian yang terbuka, dan tidak ikut bergulir. Yang paling sering dipakai paling kiri. Lebar pil mengikuti tulisannya, supaya semuanya terbaca utuh di layar 320 dp.
 - Halaman yang hanya berisi daftar tidak memakai kartu utama.
 - Daftar orang untuk guru dan Kepala Sekolah memakai `BarisTautan.orang`, dengan huruf awal nama dan status di bawah nama. Sebagian guru sudah sepuh, jadi barisnya jangan dikecilkan demi memuat lebih banyak (permintaan Key 2026-12-28).
 - Halaman jangan menyisakan layar kosong (permintaan Key 2026-12-28). Isi dengan yang membantu pekerjaan di halaman itu, misalnya kebiasaan absen bulan itu dan tombol menghubungi gurunya, bukan hiasan. Kalau memang tidak ada datanya, pakai `KotakKosong.sehalaman` dengan langkah berikutnya.
@@ -81,7 +88,7 @@ Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan men
 - Daftar yang diisi sekaligus (absensi murid): satu kotak per murid, pilihannya terbuka di dalam kotak itu sendiri, satu saja pada satu waktu. Tombol simpannya menetap di bawah daftar bersama ringkasannya, hanya ada selama ada yang perlu disimpan, dan menepi selama papan ketik terbuka.
 - Daftar yang dipantau (absensi guru): satu kalimat besar tentang yang paling mendesak ("3 guru belum absen"), jumlah status lain di bawahnya, lalu barisnya dengan yang perlu perhatian paling atas. Kalimat yang sama jadi judul baris Beranda yang membukanya.
 - Yang bisa dilakukan untuk satu orang ditaruh di halaman detailnya, satu kotak per tindakan, sesudah foto dan rinciannya. Yang tidak bisa dilakukan tidak ditampilkan. Dua tindakan yang namanya mirip diberi keterangan bedanya di barisnya.
-- Formulir panjang dibagi per bagian, satu bagian per layar, dan tiap bagian disimpan sendiri supaya bisa dilanjutkan kapan saja. Yang sudah terisi tidak ditanyakan lagi, dan bagian yang lengkap dilewati. "Bagian 2 dari 6" dan bilahnya di blok hijau, lewat `bawah`, supaya tetap terlihat saat digulir.
+- Formulir panjang dibagi per bagian, satu bagian per layar, dan tiap bagian disimpan sendiri supaya bisa dilanjutkan kapan saja. Yang sudah terisi tidak ditanyakan lagi, dan bagian yang lengkap dilewati. "Bagian 2 dari 6" dan bilahnya tepat di bawah bar hijau, lewat `bawah`, supaya tetap terlihat saat digulir.
 - Tombol utamanya "Simpan dan Lanjut", dan "Simpan" di bagian terakhir. Di bawahnya "Isi Nanti", atau "Isi Sisanya Nanti" kalau sebagian sudah diisi: yang sudah diisi disimpan, yang wajib menyusul. Bagian yang semuanya boleh kosong memakai "Lewati".
 - Formulir yang membuat atau mengubah satu benda (kegiatan) menutupi menu bawah, jadi keluarnya hanya lewat tombol kembali, dan papan ketik serta fotonya dapat tempat lebih. Yang sudah pasti tidak ditanyakan: kelas yang cuma satu ditulis sebagai kalimat.
 - Foto di formulir: petak tiga kolom dengan tombol hapus di pojoknya, urutannya sama dengan yang dilihat wali. Tombol "Ambil Foto" dan "Pilih dari Galeri" di bawahnya, dan diganti keterangan saat batasnya tercapai.
@@ -170,6 +177,7 @@ Makin penting makin bulat: kartu utama dan lembar 24; semua kotak lain, foto, to
 | `TombolGoogle` | `lib/ui/masuk/tombol_google.dart` | halaman masuk | tombol lain |
 | `PesanGalat` | `lib/ui/core/form/pesan_galat.dart` | galat form dan sebab sesi berakhir | galat satu isian (pakai `forceErrorText`) |
 | `Halaman` | `lib/ui/core/halaman.dart` | semua halaman di dalam menu bawah | halaman sebelum beranda (pakai `KerangkaLembar`) |
+| `BarHalaman` | `lib/ui/core/halaman.dart` | bar hijau di `Halaman`; satu-satunya tempat mengatur tinggi dan letak judul | dipasang langsung di halaman |
 | `IsiDariBackend` | `lib/ui/core/halaman.dart` | isi `Halaman` dari provider: memuat, galat, tarik untuk memuat ulang | data yang tidak berasal dari backend |
 | `KartuUtama` | `lib/ui/core/kartu.dart` | hal terpenting di halaman, lewat `utama` | kartu kedua di halaman yang sama |
 | `Grup` | `lib/ui/core/kartu.dart` | satu kotak per baris: kelas, murid, guru, tagihan, pengumuman, agenda, menu | rincian satu benda |
@@ -207,6 +215,7 @@ Makin penting makin bulat: kartu utama dan lembar 24; semua kotak lain, foto, to
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |
 | `TitikPenanda` | `lib/ui/core/titik_penanda.dart` | satu hal yang menunggu pengguna: di ikon tab, di baris menu yang harus ditekan, dan di panah `TombolPilih` kalau halnya ada di pilihan yang sedang tidak tampil | jumlah (pakai `LencanaJumlah`), hiasan |
 | `bagianKabar`, `BarisBelumDibaca` | `lib/ui/beranda/bagian_kabar.dart` | bagian bawah beranda semua peran: notifikasi, kegiatan, pengumuman, agenda | halaman selain beranda |
+| `Sapaan` | `lib/ui/beranda/sapaan.dart` | baris pertama beranda semua peran, lewat `kepala` | halaman selain beranda |
 | `Lonceng`, `LencanaJumlah` | `lib/ui/notifikasi/lonceng.dart` | jumlah notifikasi yang belum dibaca | angka lain |
 | `tawarkanPush`, `KotakPushMati` | `lib/ui/notifikasi/tawaran_push.dart` | menawarkan izin notifikasi: dialog sekali setelah masuk, lalu kotak di halaman Notifikasi | izin lain |
 | `RingkasanTagihan` | `lib/ui/tagihan/ringkasan_tagihan.dart` | kartu utama beranda dan tab Tagihan | detail satu tagihan (pakai `KepalaNominal`) |
@@ -230,3 +239,4 @@ Makin penting makin bulat: kartu utama dan lembar 24; semua kotak lain, foto, to
 3. Di dalam menu, pakai `Halaman` dan `IsiDariBackend`; keadaan memuat, galat, dan muat ulang sudah termasuk. Isi kosong punya kalimatnya sendiri.
 4. Form: `FormViewModel` untuk pengiriman, `periksaForm` untuk memeriksa isian dan menggulir ke yang salah. Di dalam aksi `kirim`, panggil `tandaiBerhasil()` tepat sebelum menutup halaman; jangan dipanggil kalau halamannya tetap terbuka.
 5. Tulis widget test untuk tiap keadaan, ditambah kontras, ukuran sentuh, dan huruf dua kali lipat (contoh: `test/ui/tagihan_test.dart`).
+6. Daftarkan alamatnya di `test/ui/core/bar_halaman_test.dart`. Test itu gagal selama ada halaman yang belum terdaftar.

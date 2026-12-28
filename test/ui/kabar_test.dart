@@ -1,5 +1,5 @@
 import 'package:app/data/services/klien_api.dart';
-import 'package:app/ui/beranda/pemilih_anak.dart';
+import 'package:app/ui/core/halaman.dart';
 import 'package:app/ui/core/kartu.dart';
 import 'package:app/ui/core/tema/ukuran.dart';
 import 'package:app/ui/kabar/baris_pengumuman.dart';
@@ -58,7 +58,7 @@ void main() {
     expect(find.text('20 Desember 2026, ada lampiran'), findsOneWidget);
   });
 
-  testWidgets('kartu utama di bawah blok hijau, kotak daftar tidak mepet', (
+  testWidgets('kartu utama di bawah bar hijau, kotak daftar tidak mepet', (
     tester,
   ) async {
     final data = isi();
@@ -67,7 +67,7 @@ void main() {
       pengumumanContoh(id: 8, judul: 'Libur'),
     ];
     await LayarUji.buka(tester, data);
-    final bawahHijau = tester.getBottomLeft(find.byType(PemilihAnak)).dy + 16;
+    final bawahHijau = tester.getBottomLeft(find.byType(BarHalaman)).dy;
     expect(
       tester.getTopLeft(find.byType(KartuUtama)).dy,
       greaterThanOrEqualTo(bawahHijau + 20),

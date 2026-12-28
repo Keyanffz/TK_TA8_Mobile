@@ -2,6 +2,13 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-28: Bar hijau setinggi 64 dp di semua halaman
+- Perubahan: tinggi bar (tanpa bagian jam) jadi 64 dp dan judulnya 20 di titik yang sama di semua halaman; logo di kiri bar halaman utama tab, di tempat tombol kembali; `PilBagian` dan kemajuan formulir pindah ke bawah bar; judul Beranda jadi "Beranda" dan sapaannya jadi baris pertama isi; huruf di bar membesar paling banyak 1,34 kali
+- Alasan: Key menilai bar dan judulnya melompat saat pindah halaman. Tingginya 80, 140, dan 60 dp, dan judulnya 28 atau 20. Dengan pil di dalam bar, bar Kelas, Guru, dan Kabar selalu lebih tinggi
+- Tidak dipakai: bar 64 tanpa logo dengan tab bergaris khas Material 3, karena judulnya bergeser ke samping saat tombol kembali muncul; bar dua baris 112 dp (Material 3 ukuran sedang), karena memakan layar kecil, baris atasnya hanya berisi logo di Akun dan Guru, dan judul panjangnya meluber saat huruf dua kali lipat; tempat logo dibiarkan kosong, karena judulnya terlihat menjorok tanpa sebab
+- Dampak: semua halaman di dalam menu untuk ketiga peran. Isi halaman Kelas, Guru, dan Kabar naik 16 dp. Halaman sebelum beranda tidak berubah
+- Status: aktif, belum dinilai Key
+
 ## 2026-12-28: Kotak terpisah, bagian jam bawaan HP, dan bahasa formal
 - Perubahan: satu kotak per baris (sudut 16, jarak 10, tinggi minimal 76, isi 18) menggantikan satu kotak bergaris; rincian tetap satu kotak tanpa garis; judul baris 18 dan kalimat 16 di semua halaman; jam dan baterai mengikuti tema HP; "Halo," jadi "Selamat datang," dan bahasanya baku
 - Alasan: sesudah mencoba 1.1.0 di HP, Key menilai baris yang menyatu mengganggu, hijaunya tidak ada batas dengan bagian jam, ukurannya belum seragam, dan bahasanya kurang formal. Key memilih gambar B dari tiga rancangan

@@ -29,16 +29,19 @@ class PemilihAnak extends ConsumerWidget {
         if (anak.id != aktif.id && menunggak.contains(anak.id))
           anak.namaPanggilan,
     ];
+    // Di huruf besar tempatnya untuk nama anak, bukan huruf awalnya.
+    final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 13;
     return TombolPilih(
       pilihan: semua,
       aktif: aktif,
       tampil: (anak, {required satuBaris}) => _Anak(
         anak,
         satuBaris: satuBaris,
+        denganInisial: !satuBaris || !hurufBesar,
         menunggak: !satuBaris && menunggak.contains(anak.id),
       ),
       tooltip: 'Ganti anak',
-      jarakKiri: 6,
+      jarakKiri: hurufBesar ? 18 : 6,
       penanda: lainnya.isEmpty
           ? null
           : 'Tagihan ${lainnya.join(', ')} terlambat',
@@ -63,10 +66,16 @@ class BelumAdaAnak extends StatelessWidget {
 }
 
 class _Anak extends StatelessWidget {
-  const _Anak(this.anak, {required this.satuBaris, required this.menunggak});
+  const _Anak(
+    this.anak, {
+    required this.satuBaris,
+    required this.denganInisial,
+    required this.menunggak,
+  });
 
   final Anak anak;
   final bool satuBaris;
+  final bool denganInisial;
   final bool menunggak;
 
   @override
@@ -77,10 +86,13 @@ class _Anak extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Bulatan.inisial(anak.namaPanggilan),
-        const SizedBox(width: 8),
+        if (denganInisial) ...[
+          Bulatan.inisial(anak.namaPanggilan),
+          const SizedBox(width: 8),
+        ],
         Flexible(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(

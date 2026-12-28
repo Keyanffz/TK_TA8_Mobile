@@ -2,6 +2,25 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-28: Tinggi bar hijau yang sama
+
+Permintaan Key: bar dan judulnya tidak boleh melompat saat pindah halaman. Rancangan yang dibandingkan dan alasannya ada di `DESIGN-LOG.md`.
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/halaman.dart` | ubah | `BarHalaman`: tinggi 64 dp dan letak judul yang sama, logo di tempat tombol kembali, judul panjang mengecil; `bawah` pindah ke bawah bar; `sapaan` dibuang |
+| `lib/ui/core/tema/ukuran.dart` | ubah | `tinggiBar` dan `awalJudul` |
+| `lib/ui/core/pil_bagian.dart` | ubah | jalur putih dengan pil hijau, karena sekarang di latar krem |
+| `lib/ui/beranda/sapaan.dart` | baru | "Selamat datang, <nama>" di baris pertama Beranda |
+| `lib/ui/beranda/beranda_screen.dart`, `lib/ui/staf/beranda_staf.dart` | ubah | judul "Beranda", sapaan lewat `kepala` |
+| `lib/ui/beranda/pemilih_anak.dart` | ubah | huruf awal nama disembunyikan di tombol saat huruf HP dibesarkan |
+| `lib/ui/akun/lengkapi_data_anak_screen.dart` | ubah | warna kemajuan formulir untuk latar krem |
+| `test/ui/core/bar_halaman_test.dart` | baru | semua alamat halaman ketiga peran di lima ukuran layar dan huruf: tinggi bar, letak dan ukuran judul, judul tidak terpotong, tombol muat; gagal juga kalau ada halaman yang belum terdaftar |
+| `test/ui/alur_masuk_test.dart`, `staf_test.dart`, `kabar_test.dart` | ubah | menyesuaikan sapaan yang jadi satu kalimat dan tepi bawah bar |
+| `DESIGN.md`, `DESIGN-LOG.md` | ubah | aturan bar, tabel ukuran, komponen baru |
+
+Tidak ada paket, izin Android, kontrak API, atau nomor versi yang berubah.
+
 ## 2026-12-28: Kotak terpisah, bagian jam, dan bahasa formal (1.1.1)
 
 Masukan Key sesudah mencoba 1.1.0 di HP. Rancangannya dipilih dari `anti-slop/gambar-pilihan-daftar/`, hasilnya di `anti-slop/gambar-rapi-1-1-1/`.

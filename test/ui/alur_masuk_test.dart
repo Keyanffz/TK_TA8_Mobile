@@ -62,7 +62,7 @@ void main() {
       expect(find.text('Menghubungkan ke server sekolah'), findsOneWidget);
 
       await tester.pumpAndSettle();
-      expect(find.text('Adiarja Astuti'), findsOneWidget);
+      expect(find.textContaining('Adiarja Astuti'), findsOneWidget);
     });
 
     testWidgets('koneksi putus tampil dalam dua detik dan bisa dicoba lagi', (
@@ -76,7 +76,7 @@ void main() {
 
       adaptor.balas = sudahMasuk();
       await ketuk(tester, 'Coba Lagi');
-      expect(find.text('Adiarja Astuti'), findsOneWidget);
+      expect(find.textContaining('Adiarja Astuti'), findsOneWidget);
     });
   });
 
@@ -132,7 +132,7 @@ void main() {
       expect(find.textContaining('NIS anak atau password salah'), findsNothing);
       await ketuk(tester, 'Masuk');
 
-      expect(find.text('Adiarja Astuti'), findsOneWidget);
+      expect(find.textContaining('Adiarja Astuti'), findsOneWidget);
       expect(simpanan.isi[KunciSimpan.token], 'token-baru');
     });
 
@@ -234,7 +234,7 @@ void main() {
       'pekerjaan': 'Guru',
       'nik': null,
     });
-    expect(find.text('Adiarja Astuti'), findsOneWidget);
+    expect(find.textContaining('Adiarja Astuti'), findsOneWidget);
   });
 
   testWidgets('HP kecil: isian salah pertama digulir ke layar', (tester) async {

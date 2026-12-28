@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,12 +11,11 @@ import 'tampilan_galat.dart';
 import 'tema/ukuran.dart';
 import 'tema/warna.dart';
 
-/// Kerangka halaman di dalam menu: judul di blok hijau yang diam, isi bergulir di bawahnya.
+/// Kerangka halaman di dalam menu: bar hijau yang diam, isi bergulir di bawahnya.
 class Halaman extends StatelessWidget {
   const Halaman({
     required this.judul,
     required this.isi,
-    this.sapaan,
     this.aksi,
     this.bawah,
     this.bisaKembali = false,
@@ -24,105 +25,101 @@ class Halaman extends StatelessWidget {
   final String judul;
   final Widget isi;
 
-  /// Baris kecil di atas judul.
-  final String? sapaan;
-
-  /// Di pojok kanan atas, atau di bawah judul kalau hurufnya besar dan tidak muat di sampingnya.
+  /// Di pojok kanan atas. Tingginya harus muat di [BarHalaman].
   final Widget? aksi;
 
-  /// Pilihan bagian di bawah judul, masih di blok hijau.
+  /// Tetap di atas isi saat digulir, di bawah bar hijau supaya tinggi barnya tidak berubah.
   final Widget? bawah;
   final bool bisaKembali;
 
   @override
-  Widget build(BuildContext context) {
-    final huruf = Theme.of(context).textTheme;
-    final sapaan = this.sapaan;
-    final aksi = this.aksi;
-    final ringkas = bisaKembali || sapaan != null;
-    final teksJudul = Semantics(
-      header: true,
-      child: Text(
-        judul,
-        style: (ringkas ? huruf.titleLarge : huruf.headlineMedium)?.copyWith(
-          color: Colors.white,
-        ),
-      ),
-    );
-    final kepala = sapaan == null
-        ? teksJudul
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                sapaan,
-                style: huruf.bodyLarge?.copyWith(
-                  color: Colors.white,
-                  height: 1.2,
-                ),
-              ),
-              teksJudul,
-            ],
-          );
-    final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 13;
-    return Scaffold(
-      backgroundColor: Warna.latarMenu,
-      body: BilahStatus(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ColoredBox(
-              color: Warna.hijau,
-              child: SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: bisaKembali
-                      ? const EdgeInsets.fromLTRB(4, 4, 20, 4)
-                      : const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                  child: aksi != null && hurufBesar
-                      ? Wrap(
-                          alignment: WrapAlignment.spaceBetween,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 12,
-                          runSpacing: 8,
-                          children: [kepala, aksi],
-                        )
-                      : ConstrainedBox(
-                          // Setinggi tombol anak, supaya judul tiap tab sebaris.
-                          constraints: const BoxConstraints(minHeight: 52),
-                          child: Row(
-                            children: [
-                              if (bisaKembali)
-                                const BackButton(color: Colors.white),
-                              Expanded(child: kepala),
-                              if (aksi != null) ...[
-                                const SizedBox(width: 12),
-                                ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    maxWidth:
-                                        MediaQuery.sizeOf(context).width * 0.5,
-                                  ),
-                                  child: aksi,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                ),
-              ),
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Warna.latarMenu,
+    body: BilahStatus(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          BarHalaman(judul: judul, aksi: aksi, bisaKembali: bisaKembali),
+          if (bawah != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              child: bawah,
             ),
-            if (bawah != null)
-              ColoredBox(
-                color: Warna.hijau,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: bawah,
-                  ),
+          Expanded(child: isi),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Bar hijau dengan tinggi dan letak judul yang sama di semua halaman. Tingginya hanya mengikuti ukuran huruf HP,
+/// tidak pernah isinya, supaya judulnya tidak melompat saat pindah halaman.
+class BarHalaman extends StatelessWidget {
+  const BarHalaman({
+    required this.judul,
+    this.aksi,
+    this.bisaKembali = false,
+    super.key,
+  });
+
+  final String judul;
+  final Widget? aksi;
+  final bool bisaKembali;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: Warna.hijau,
+    child: SafeArea(
+      bottom: false,
+      child: MediaQuery.withClampedTextScaling(
+        // Batas yang sama dengan judul `AppBar` bawaan Flutter.
+        maxScaleFactor: 1.34,
+        child: Builder(builder: _isi),
+      ),
+    ),
+  );
+
+  Widget _isi(BuildContext context) {
+    final aksi = this.aksi;
+    final judul = _Judul(this.judul);
+    final gaya = Theme.of(context).textTheme.titleLarge!;
+    final satuBaris =
+        MediaQuery.textScalerOf(context).scale(gaya.fontSize!) * gaya.height!;
+    return SizedBox(
+      height: max(Ukuran.tinggiBar, satuBaris * 2 + 16),
+      child: Padding(
+        padding: const EdgeInsets.only(right: 20),
+        child: Row(
+          children: [
+            // Logo mengisi tempat tombol kembali, supaya judulnya mulai di titik yang sama.
+            Container(
+              width: Ukuran.awalJudul,
+              padding: EdgeInsets.only(left: bisaKembali ? 8 : 20),
+              alignment: Alignment.centerLeft,
+              child: bisaKembali
+                  ? const BackButton(color: Colors.white)
+                  : Image.asset(
+                      'assets/gambar/logo-tk.png',
+                      width: 36,
+                      height: 36,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true,
+                    ),
+            ),
+            if (aksi == null)
+              Expanded(child: judul)
+            else ...[
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.4,
                 ),
+                child: judul,
               ),
-            Expanded(child: isi),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Align(alignment: Alignment.centerRight, child: aksi),
+              ),
+            ],
           ],
         ),
       ),
@@ -130,7 +127,44 @@ class Halaman extends StatelessWidget {
   }
 }
 
-/// Isi halaman yang bergulir di bawah blok hijau: kartu [utama] dulu, lalu [lainnya].
+/// Dua baris 20. Yang lebih panjang, misalnya nama tagihan dari sekolah, jadi tiga baris 16 supaya tidak terpotong.
+class _Judul extends StatelessWidget {
+  const _Judul(this.judul);
+
+  final String judul;
+
+  @override
+  Widget build(BuildContext context) {
+    final huruf = Theme.of(context).textTheme;
+    return Semantics(
+      header: true,
+      child: LayoutBuilder(
+        builder: (context, batas) {
+          final pengukur = TextPainter(
+            text: TextSpan(text: judul, style: huruf.titleLarge),
+            maxLines: 2,
+            textDirection: TextDirection.ltr,
+            textScaler: MediaQuery.textScalerOf(context),
+          )..layout(maxWidth: batas.maxWidth);
+          final panjang = pengukur.didExceedMaxLines;
+          pengukur.dispose();
+          return Text(
+            judul,
+            maxLines: panjang ? 3 : 2,
+            overflow: TextOverflow.ellipsis,
+            style:
+                (panjang
+                        ? huruf.labelLarge?.copyWith(height: 1.2)
+                        : huruf.titleLarge)
+                    ?.copyWith(color: Colors.white),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Isi halaman yang bergulir di bawah bar hijau: kartu [utama] dulu, lalu [lainnya].
 class GulirHalaman extends StatelessWidget {
   const GulirHalaman({
     this.kepala,
@@ -140,7 +174,8 @@ class GulirHalaman extends StatelessWidget {
     super.key,
   });
 
-  /// Pemilih bulan atau tanggal yang ikut bergulir, untuk layar yang terlalu pendek untuk menahannya di atas.
+  /// Di atas kartu utama dan ikut bergulir: sapaan, atau pemilih bulan dan tanggal kalau layarnya terlalu pendek untuk
+  /// menahannya di atas.
   final Widget? kepala;
   final Widget? utama;
   final List<Widget> lainnya;

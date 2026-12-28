@@ -9,6 +9,12 @@ abstract final class Ukuran {
   /// Tinggi minimal satu kotak, cukup untuk dua baris tulisan dan jempol guru yang sudah sepuh.
   static const tinggiBaris = 76.0;
 
+  /// Bar hijau di atas halaman, tanpa bagian jam. Hanya bertambah kalau huruf HP dibesarkan.
+  static const tinggiBar = 64.0;
+
+  /// Dari tepi kiri layar ke judul di bar, cukup untuk tombol kembali.
+  static const awalJudul = 64.0;
+
   static const antarKotak = 10.0;
   static const antarBagian = 20.0;
 
