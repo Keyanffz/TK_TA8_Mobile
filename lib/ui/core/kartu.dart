@@ -274,35 +274,42 @@ class KotakCatatan extends StatelessWidget {
   );
 }
 
-/// Lingkaran 40 di kiri baris atau kartu: ikon status, atau huruf awal nama.
+/// Lingkaran 40 di kiri baris atau kartu: ikon status, atau huruf awal nama. Yang `kecil` untuk tombol di bar hijau.
 class Bulatan extends StatelessWidget {
   const Bulatan({
     required this.warna,
     required this.latar,
     required this.child,
+    this.kecil = false,
     super.key,
   });
 
   /// Huruf awal nama. Tidak dibacakan karena namanya tertulis di sebelahnya.
-  factory Bulatan.inisial(String nama) => Bulatan(
+  factory Bulatan.inisial(String nama, {bool kecil = false}) => Bulatan(
     warna: Warna.hijauTua,
     latar: Warna.hijauLembut,
+    kecil: kecil,
     child: ExcludeSemantics(child: Text(nama.characters.first.toUpperCase())),
   );
 
   final Color warna;
   final Color latar;
   final Widget child;
+  final bool kecil;
 
   @override
   Widget build(BuildContext context) => CircleAvatar(
-    radius: 20,
+    radius: kecil ? 15 : 20,
     backgroundColor: latar,
     foregroundColor: warna,
     child: IconTheme.merge(
       data: IconThemeData(color: warna, size: 22),
       child: DefaultTextStyle.merge(
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(color: warna),
+        style:
+            (kecil
+                    ? Theme.of(context).textTheme.labelLarge
+                    : Theme.of(context).textTheme.titleLarge)
+                ?.copyWith(color: warna),
         child: child,
       ),
     ),

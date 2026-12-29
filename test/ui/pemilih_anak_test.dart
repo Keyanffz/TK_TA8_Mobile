@@ -64,7 +64,7 @@ void main() {
     expect(titik(), findsOneWidget);
     expect(find.text('Tagihan terlambat'), findsNothing);
     expect(
-      tester.getSemantics(find.text('Asman')).label,
+      tester.getSemantics(find.text('Asman')).getSemanticsData().label,
       contains('Tagihan Emin terlambat'),
     );
 

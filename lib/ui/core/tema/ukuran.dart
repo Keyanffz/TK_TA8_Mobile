@@ -15,6 +15,12 @@ abstract final class Ukuran {
   /// Dari tepi kiri layar ke judul di bar, cukup untuk tombol kembali.
   static const awalJudul = 64.0;
 
+  /// Tombol yang terlihat di bar hijau: anak, kelas, dan lonceng.
+  static const tombolBar = 40.0;
+
+  /// Jarak kosong di sekeliling [tombolBar], supaya area sentuhnya tetap 48.
+  static const tepiSentuh = 4.0;
+
   static const antarKotak = 10.0;
   static const antarBagian = 20.0;
 

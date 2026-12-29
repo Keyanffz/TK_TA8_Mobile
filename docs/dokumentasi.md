@@ -2,6 +2,22 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-29: Tombol di bar hijau diperkecil
+
+Permintaan Key: tombol nama anak di Beranda kebesaran. Key memilih gambar A dari tiga ukuran.
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/tema/ukuran.dart` | ubah | `tombolBar` 40 dan `tepiSentuh` 4 |
+| `lib/ui/core/tombol_pilih.dart` | ubah | pil 40 dp; jarak kosong di sekelilingnya ikut membuka menu, dan pembaca layar memakai area 48 |
+| `lib/ui/beranda/pemilih_anak.dart` | ubah | tombolnya hanya huruf awal dan nama; kelas tetap di menu |
+| `lib/ui/core/kartu.dart` | ubah | `Bulatan` punya ukuran `kecil` (30) |
+| `lib/ui/notifikasi/lonceng.dart` | ubah | 40 dp, area sentuh 48 |
+| `lib/ui/core/halaman.dart` | ubah | tepi kanan yang terlihat tetap 20 |
+| `test/ui/core/bar_halaman_test.dart` | ubah | tinggi dan tepi kanan tombol di semua halaman, dan menekan jarak kosongnya |
+| `test/ui/pemilih_anak_test.dart` | ubah | membaca label gabungan yang diterima pembaca layar |
+| `DESIGN.md`, `DESIGN-LOG.md` | ubah | aturan dan alasan ukuran tombol |
+
 ## 2026-12-28: Tinggi bar hijau yang sama
 
 Permintaan Key: bar dan judulnya tidak boleh melompat saat pindah halaman. Rancangan yang dibandingkan dan alasannya ada di `DESIGN-LOG.md`.

@@ -41,7 +41,7 @@ class PemilihAnak extends ConsumerWidget {
         menunggak: !satuBaris && menunggak.contains(anak.id),
       ),
       tooltip: 'Ganti anak',
-      jarakKiri: hurufBesar ? 18 : 6,
+      jarakKiri: hurufBesar ? 16 : 5,
       penanda: lainnya.isEmpty
           ? null
           : 'Tagihan ${lainnya.join(', ')} terlambat',
@@ -81,13 +81,11 @@ class _Anak extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final huruf = Theme.of(context).textTheme;
-    final baris = satuBaris ? 1 : null;
-    final potong = satuBaris ? TextOverflow.ellipsis : null;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (denganInisial) ...[
-          Bulatan.inisial(anak.namaPanggilan),
+          Bulatan.inisial(anak.namaPanggilan, kecil: satuBaris),
           const SizedBox(width: 8),
         ],
         Flexible(
@@ -97,22 +95,22 @@ class _Anak extends StatelessWidget {
             children: [
               Text(
                 anak.namaPanggilan,
-                maxLines: baris,
-                overflow: potong,
+                maxLines: satuBaris ? 1 : null,
+                overflow: satuBaris ? TextOverflow.ellipsis : null,
                 style: huruf.labelLarge?.copyWith(
                   color: Warna.teks,
                   height: 1.2,
                 ),
               ),
-              Text(
-                anak.keterangan,
-                maxLines: baris,
-                overflow: potong,
-                style: huruf.bodySmall?.copyWith(
-                  color: Warna.teksRedup,
-                  height: 1.2,
+              // Di tombolnya cukup nama, supaya barnya lega. Kelasnya ada di menu dan di halaman Akun.
+              if (!satuBaris)
+                Text(
+                  anak.keterangan,
+                  style: huruf.bodySmall?.copyWith(
+                    color: Warna.teksRedup,
+                    height: 1.2,
+                  ),
                 ),
-              ),
               if (menunggak) ...[
                 const SizedBox(height: 4),
                 Row(

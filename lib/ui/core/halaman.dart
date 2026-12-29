@@ -25,7 +25,7 @@ class Halaman extends StatelessWidget {
   final String judul;
   final Widget isi;
 
-  /// Di pojok kanan atas. Tingginya harus muat di [BarHalaman].
+  /// Di pojok kanan atas, setinggi [Ukuran.tombolBar] ditambah [Ukuran.tepiSentuh] di sekelilingnya.
   final Widget? aksi;
 
   /// Tetap di atas isi saat digulir, di bawah bar hijau supaya tinggi barnya tidak berubah.
@@ -88,7 +88,9 @@ class BarHalaman extends StatelessWidget {
     return SizedBox(
       height: max(Ukuran.tinggiBar, satuBaris * 2 + 16),
       child: Padding(
-        padding: const EdgeInsets.only(right: 20),
+        padding: EdgeInsets.only(
+          right: aksi == null ? 20 : 20 - Ukuran.tepiSentuh,
+        ),
         child: Row(
           children: [
             // Logo mengisi tempat tombol kembali, supaya judulnya mulai di titik yang sama.
@@ -115,7 +117,7 @@ class BarHalaman extends StatelessWidget {
                 ),
                 child: judul,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 12 - Ukuran.tepiSentuh),
               Expanded(
                 child: Align(alignment: Alignment.centerRight, child: aksi),
               ),

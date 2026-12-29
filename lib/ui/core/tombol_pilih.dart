@@ -1,18 +1,19 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'tema/ukuran.dart';
 import 'tema/warna.dart';
 import 'titik_penanda.dart';
 
 /// Yang datanya sedang ditampilkan, di pojok kanan atas halaman. Menunya hanya ada kalau pilihannya lebih dari satu.
-class TombolPilih<T extends Object> extends StatelessWidget {
+class TombolPilih<T extends Object> extends StatefulWidget {
   const TombolPilih({
     required this.pilihan,
     required this.aktif,
     required this.tampil,
     required this.tooltip,
     required this.saatPilih,
-    this.jarakKiri = 18,
+    this.jarakKiri = 16,
     this.penanda,
     super.key,
   });
@@ -30,24 +31,39 @@ class TombolPilih<T extends Object> extends StatelessWidget {
   final String? penanda;
 
   @override
+  State<TombolPilih<T>> createState() => _TombolPilihState<T>();
+}
+
+class _TombolPilihState<T extends Object> extends State<TombolPilih<T>> {
+  final _menu = GlobalKey<PopupMenuButtonState<T>>();
+
+  @override
   Widget build(BuildContext context) {
+    final TombolPilih(:pilihan, :aktif, :tampil) = widget;
     final bisaGanti = pilihan.length > 1;
     final isi = Padding(
-      padding: EdgeInsets.fromLTRB(jarakKiri, 6, bisaGanti ? 10 : 18, 6),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 40),
+      padding: EdgeInsets.only(
+        left: widget.jarakKiri,
+        right: bisaGanti ? 8 : 16,
+      ),
+      child: SizedBox(
+        height: Ukuran.tombolBar,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(child: tampil(aktif, satuBaris: true)),
             if (bisaGanti) ...[
-              const SizedBox(width: 4),
+              const SizedBox(width: 2),
               TitikPenanda(
-                penanda,
+                widget.penanda,
                 // Tanpa jarak ini titiknya menutupi panahnya.
                 child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 6),
-                  child: Icon(Icons.expand_more_rounded, color: Warna.hijauTua),
+                  padding: EdgeInsets.symmetric(vertical: 3),
+                  child: Icon(
+                    Icons.expand_more_rounded,
+                    size: 22,
+                    color: Warna.hijauTua,
+                  ),
                 ),
               ),
             ],
@@ -55,22 +71,22 @@ class TombolPilih<T extends Object> extends StatelessWidget {
         ),
       ),
     );
-    return Material(
-      color: Warna.kartu,
-      borderRadius: BorderRadius.circular(28),
-      clipBehavior: Clip.antiAlias,
-      child: bisaGanti
-          ? Semantics(
-              container: true,
-              button: true,
-              child: PopupMenuButton<T>(
-                tooltip: tooltip,
+    final tombol = Padding(
+      padding: const EdgeInsets.all(Ukuran.tepiSentuh),
+      child: Material(
+        color: Warna.kartu,
+        borderRadius: BorderRadius.circular(Ukuran.tombolBar / 2),
+        clipBehavior: Clip.antiAlias,
+        child: bisaGanti
+            ? PopupMenuButton<T>(
+                key: _menu,
+                tooltip: widget.tooltip,
                 position: PopupMenuPosition.under,
                 offset: const Offset(0, 8),
                 constraints: const BoxConstraints(minWidth: 220, maxWidth: 320),
                 onSelected: (satu) {
                   HapticFeedback.selectionClick();
-                  saatPilih(satu);
+                  widget.saatPilih(satu);
                 },
                 itemBuilder: (_) => [
                   for (final satu in pilihan)
@@ -96,9 +112,23 @@ class TombolPilih<T extends Object> extends StatelessWidget {
                     ),
                 ],
                 child: isi,
+              )
+            : isi,
+      ),
+    );
+    // Digabung supaya pembaca layar juga memakai area sentuh yang 48, bukan pilnya.
+    return MergeSemantics(
+      child: bisaGanti
+          ? Semantics(
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTap: () => _menu.currentState?.showButtonMenu(),
+                child: tombol,
               ),
             )
-          : MergeSemantics(child: isi),
+          : tombol,
     );
   }
 }

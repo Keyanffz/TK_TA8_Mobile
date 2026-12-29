@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../routing/rute.dart';
+import '../core/tema/ukuran.dart';
 import '../core/tema/warna.dart';
 import 'notifikasi_view_model.dart';
 
@@ -19,7 +20,8 @@ class Lonceng extends ConsumerWidget {
       style: IconButton.styleFrom(
         backgroundColor: Warna.kartu,
         foregroundColor: Warna.hijauTua,
-        fixedSize: const Size.square(52),
+        // Area sentuhnya tetap 48 dari bawaan `IconButton`.
+        fixedSize: const Size.square(Ukuran.tombolBar),
       ),
       icon: LencanaJumlah(
         jumlah,

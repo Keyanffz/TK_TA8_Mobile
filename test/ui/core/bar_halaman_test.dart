@@ -154,14 +154,21 @@ void main() {
     );
   }
 
-  /// Yang tampil di pojok kanan atas.
+  /// Yang terlihat di pojok kanan atas, tanpa area sentuh kosong di sekelilingnya.
   Iterable<Rect> tombol(WidgetTester tester) => [
     for (final jenis in [
       find.byWidgetPredicate((w) => w is TombolPilih),
       find.byType(Lonceng),
     ])
       for (final e in find.descendant(of: bar, matching: jenis).evaluate())
-        tester.getRect(find.byElementPredicate((lain) => lain == e)),
+        tester.getRect(
+          find
+              .descendant(
+                of: find.byElementPredicate((lain) => lain == e),
+                matching: find.byType(Material),
+              )
+              .first,
+        ),
   ];
 
   /// Alamat semua halaman di router, kecuali yang sebelum Beranda.
@@ -236,6 +243,8 @@ void main() {
             }
             for (final t in tombol(tester)) {
               expect(t.left, greaterThan(kotak.right), reason: halaman);
+              expect(t.height, Ukuran.tombolBar, reason: halaman);
+              expect(t.right, lebar - 20, reason: halaman);
             }
           }
         }
@@ -264,6 +273,25 @@ void main() {
     await LayarUji.buka(tester, peran['wali']!.$1);
     expect(tester.getSize(bar).height, Ukuran.tinggiBar);
     expect(Ukuran.tinggiBar, 64);
+  });
+
+  testWidgets('tombol di bar kecil, tetapi tepinya yang kosong ikut menekan', (
+    tester,
+  ) async {
+    await LayarUji.buka(tester, peran['wali']!.$1);
+    final terlihat = tombol(tester).single;
+    expect(terlihat.height, 40);
+
+    for (final tepi in [
+      terlihat.topCenter.translate(0, -3),
+      terlihat.bottomCenter.translate(0, 3),
+    ]) {
+      await tester.tapAt(tepi);
+      await tester.pumpAndSettle();
+      expect(find.text('TK A1'), findsOneWidget);
+      await ketuk(tester, 'Asman');
+      expect(find.text('TK A1'), findsNothing);
+    }
   });
 
   testWidgets('pilihan bagian tepat di bawah bar dan cukup besar ditekan', (
