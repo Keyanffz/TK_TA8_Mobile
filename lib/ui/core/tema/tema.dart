@@ -55,6 +55,12 @@ final temaTk = ThemeData(
       letterSpacing: 0,
       fontWeight: FontWeight.w800,
     ),
+    headlineSmall: TextStyle(
+      fontSize: 22,
+      height: 1.2,
+      letterSpacing: 0,
+      fontWeight: FontWeight.w700,
+    ),
     titleLarge: TextStyle(
       fontSize: 20,
       height: 1.2,

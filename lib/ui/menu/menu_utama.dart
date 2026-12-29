@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/repositories/pembaruan_repository.dart';
 import '../../data/services/kamera_hp.dart';
 import '../../data/services/push_hp.dart';
 import '../../routing/rute.dart';
@@ -80,6 +81,11 @@ class _MenuUtamaState extends ConsumerState<MenuUtama> {
       }
       tawarkanPush(context, ref);
     });
+    // Gagal menghapus tidak mengganggu apa pun, dan dicoba lagi saat app dibuka berikutnya.
+    ref
+        .read(pembaruanRepositoryProvider)
+        .buangTerpasang(ref.read(versiTerpasangProvider).kode)
+        .ignore();
     if (ref.read(sesiProvider).value is StafMasuk) {
       ref
           .read(kameraHpProvider)

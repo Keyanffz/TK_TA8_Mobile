@@ -128,7 +128,8 @@ Alamat foto bertanda tangan dan berganti di setiap balasan. `GudangFoto` menyimp
 
 - `versiTerbaruProvider` membaca `WEB_URL/aplikasi/versi.json` saat menu utama tampil dan saat app dibuka kembali. `adaUpdateProvider` membandingkan `kode`-nya dengan `appBuildNumber` bawaan Flutter, untuk titik di tab Akun dan di baris Versi Aplikasi. Gagal memeriksa dianggap tidak ada update.
 - Kemajuan unduhan ada di `updateProvider`, bukan di halamannya, supaya tetap jalan saat wali membuka halaman lain.
-- `PembaruanRepository.unduh` menyimpan APK di folder yang sama dengan kwitansi. APK yang sudah utuh tidak diunduh lagi, karena wali bisa kembali dari layar izin Android tanpa memasangnya.
+- `PembaruanRepository.unduh` menyimpan APK di folder yang sama dengan kwitansi. APK yang sudah utuh tidak diunduh lagi, karena wali bisa kembali dari layar izin Android tanpa memasangnya. Menu utama memanggil `buangTerpasang` saat app dibuka, jadi APK versi yang sudah terpasang tidak tertinggal.
+- Tombol "Buka" di pemasang Android membuat tugas baru, sedangkan kartu versi sebelumnya tertinggal di daftar aplikasi terakhir. `MainActivity.kt` menutup kartu lain milik app ini setiap app dimulai dari awal.
 - `PembukaBerkas.pasang` meminta `MainActivity.kt` memeriksa nama paket dan tanda tangan APK, baru membuka layar pembaruan Android. Alasannya di `docs/decisions/0004-update-app-lewat-github-releases.md`.
 - Kedua file di atas dialihkan situs ke GitHub Releases. Cara menerbitkannya di `docs/rilis.md`.
 

@@ -2,6 +2,30 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
+## 2026-12-29: Bar hijau 72 dp dan kartu app yang tertinggal
+
+Permintaan Key sesudah memakai 1.1.2: bar hijaunya dibesarkan sedikit (gambar A), dan sesudah update dari dalam app, kartu versi lama tidak hilang dari daftar aplikasi terakhir.
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/ui/core/tema/ukuran.dart`, `tema.dart` | ubah | bar 72, judul di titik 70, tombol 44; huruf 22 untuk judul bar |
+| `lib/ui/core/halaman.dart`, `tombol_pilih.dart`, `kartu.dart` | ubah | memakai ukuran baru |
+| `lib/ui/beranda/pemilih_anak.dart` | ubah | huruf awal nama disembunyikan menurut lebar layar dan ukuran huruf, supaya nama terbaca utuh di 320 dp |
+| `android/app/src/main/kotlin/.../MainActivity.kt` | ubah | menutup kartu versi sebelumnya saat app dimulai dari awal |
+| `test/ui/core/bar_halaman_test.dart` | ubah | ukuran baru, ditambah huruf 1,15 dan 1,3 di 320 dp |
+| `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md` | ubah | ukuran bar dan alur sesudah update |
+
+## 2026-12-29: File update dihapus setelah terpasang
+
+Permintaan Key: file APK sekitar 40 MB tidak tertinggal di HP sesudah update.
+
+| File | Jenis | Ringkasan |
+|---|---|---|
+| `lib/data/repositories/pembaruan_repository.dart` | ubah | `buangTerpasang` menghapus APK versi yang sudah terpasang |
+| `lib/ui/menu/menu_utama.dart` | ubah | memanggilnya setiap app dibuka dalam keadaan masuk |
+| `test/data/pembaruan_repository_test.dart`, `test/ui/versi_test.dart` | ubah | yang terpasang dihapus, yang lebih baru tetap, dan dipanggil saat app dibuka |
+| `test/ui/guru/guru_screen_test.dart` | ubah | mengabaikan penghapusan file update itu |
+
 ## 2026-12-29: Tombol di bar hijau diperkecil (1.1.2)
 
 Permintaan Key: tombol nama anak di Beranda kebesaran. Key memilih gambar A dari tiga ukuran.

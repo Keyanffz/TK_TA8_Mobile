@@ -68,6 +68,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('file update versi yang terpasang dibuang saat app dibuka', (
+    tester,
+  ) async {
+    final layar = await LayarUji.buka(tester, data);
+    expect(layar.pembuka.dihapus, ['tk-ta8-1.apk']);
+  });
+
   testWidgets('titik penanda di tab dan menu hanya saat ada update', (
     tester,
   ) async {

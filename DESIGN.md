@@ -32,13 +32,14 @@ Gabarito untuk seluruh app: dibuat untuk platform belajar, ramah tanpa terlihat 
 
 Berbeda dari web (Baloo 2 dan Andika) atas keputusan Key 2026-12-25.
 
-Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan menulis `fontSize` di halaman.
+Tujuh ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan menulis `fontSize` di halaman.
 
 | Ukuran | Dipakai untuk |
 |---|---|
 | 36 | nominal di kartu utama, tidak di tempat lain |
 | 28 | judul halaman sebelum beranda, judul isi pengumuman dan kegiatan, nomor versi |
-| 20 | judul di bar hijau semua halaman, judul bagian, judul kartu utama |
+| 22 | hanya judul di bar hijau, di semua halaman |
+| 20 | judul bagian, judul kartu utama |
 | 18 tebal | judul baris di semua daftar: kelas, murid, guru, tagihan, pengumuman, agenda, notifikasi, menu |
 | 16 | semua kalimat dan keterangan di bawah judul |
 | 14 | hanya label pendek: lencana, petak tanggal, waktu, menu bawah, dan keterangan di bawah isian |
@@ -58,9 +59,9 @@ Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan men
 | antarkotak dalam satu daftar | 10 |
 | judul bagian, kalimat, atau tombol ke daftarnya | 12 |
 | antarbagian, dan dari bar hijau ke isi | 20 |
-| tinggi bar hijau, tanpa bagian jam | 64 |
-| tepi kiri layar ke judul di bar | 64 |
-| tombol yang terlihat di bar (anak, kelas, lonceng) | 40, area sentuhnya 48 |
+| tinggi bar hijau, tanpa bagian jam | 72 |
+| tepi kiri layar ke judul di bar | 70 |
+| tombol yang terlihat di bar (anak, kelas, lonceng) | 44, area sentuhnya 48 |
 
 - Satu kotak per baris untuk yang berdiri sendiri atau bisa ditekan: kelas, murid, guru, menu, tindakan (pilihan Key 2026-12-28, gambar B). Jangan menyatukannya lagi jadi satu kotak bergaris.
 - Rincian satu benda (label dan nilai, jumlah tiap status) satu kotak tanpa garis, dipisahkan jarak 16. Yang bisa ditekan tidak ikut di dalamnya.
@@ -71,12 +72,12 @@ Enam ukuran di `tema.dart`, semuanya tanpa jarak antarhuruf tambahan. Jangan men
 - Bagian jam dan baterai mengikuti tema HP, bukan warna app: putih dengan ikon gelap, atau hitam dengan ikon putih saat HP memakai mode gelap (permintaan Key 2026-12-28). Blok hijau mulai tepat di bawahnya. `BilahStatus` yang menggambarnya, di `Halaman` dan `KerangkaLembar`. Foto selayar penuh tetap hitam.
 - Halaman di dalam menu memakai `Halaman`: judul di bar hijau yang diam, isi bergulir di bawahnya. Semua kartu berada di bawah bar dan tidak menumpang di tepinya (permintaan Key 2026-12-25). Kartu terpenting (`KartuUtama`) paling atas, satu per halaman.
 - Tinggi bar dan letak judulnya sama persis di semua halaman semua peran, supaya tidak melompat saat pindah halaman (permintaan Key 2026-12-28). Isi bar hanya logo atau tombol kembali, judul, dan `aksi`. Jangan menaruh apa pun yang menambah tingginya. `test/ui/core/bar_halaman_test.dart` membuka setiap alamat halaman dan gagal kalau ada yang berbeda.
-- Logo 36 di kiri bar halaman utama tab mengisi tempat tombol kembali di halaman turunan. Tanpa itu judulnya bergeser ke samping saat tombol kembali muncul.
+- Logo 40 di kiri bar halaman utama tab mengisi tempat tombol kembali di halaman turunan. Tanpa itu judulnya bergeser ke samping saat tombol kembali muncul.
 - Judul tab sama dengan nama tabnya, kecuali tab Kelas untuk guru dengan satu kelas, yang memakai nama kelasnya. Sapaan ada di baris pertama isi Beranda (`Sapaan`), sehingga nama yang panjang tetap utuh.
 - Judul paling banyak dua baris. Yang lebih panjang otomatis jadi 16, tiga baris, dengan tinggi bar yang sama.
-- Huruf di bar membesar paling banyak 1,34 kali, sama dengan `AppBar` bawaan Flutter, dan tinggi bar ikut naik sampai sekitar 80 di semua halaman. Isi halamannya tetap mengikuti ukuran huruf HP sepenuhnya.
+- Huruf di bar membesar paling banyak 1,34 kali, sama dengan `AppBar` bawaan Flutter, dan tinggi bar ikut naik sampai sekitar 87 di semua halaman. Isi halamannya tetap mengikuti ukuran huruf HP sepenuhnya.
 - Menu bawah berbeda tiap peran, paling banyak empat tab. Tab kedua berisi yang diurus peran itu (Tagihan untuk wali, Kelas untuk guru, Guru untuk Kepala Sekolah), tiga lainnya tetap di tempatnya.
-- Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir dan selalu di samping judul. Tombolnya hanya berisi huruf awal, nama, dan panah, supaya barnya lega dan tagihan di bawahnya yang paling menonjol (pilihan Key 2026-12-29, gambar A). Kelas anak ada di menunya dan di halaman Akun. Kalau huruf HP dibesarkan, huruf awal namanya disembunyikan supaya namanya muat. Nama yang tetap tidak muat terpotong di tombol dan utuh di menunya.
+- Pojok kanan atas milik tombol anak (`aksi`), tetap di tempat saat halaman digulir dan selalu di samping judul. Tombolnya hanya berisi huruf awal, nama, dan panah, supaya barnya lega dan tagihan di bawahnya yang paling menonjol (pilihan Key 2026-12-29, gambar A). Kelas anak ada di menunya dan di halaman Akun. Kalau layarnya sempit atau huruf HP dibesarkan, huruf awal namanya disembunyikan supaya namanya muat. Nama yang tetap tidak muat terpotong di tombol dan utuh di menunya.
 - Bagian yang sejajar (Kegiatan, Pengumuman, Agenda; Absensi, Murid, Rekap; Absensi, Rekap) dipilih lewat `PilBagian` tepat di bawah bar hijau, di parameter `bawah`: jalur putih dengan pil hijau di bagian yang terbuka, dan tidak ikut bergulir. Yang paling sering dipakai paling kiri. Lebar pil mengikuti tulisannya, supaya semuanya terbaca utuh di layar 320 dp.
 - Halaman yang hanya berisi daftar tidak memakai kartu utama.
 - Daftar orang untuk guru dan Kepala Sekolah memakai `BarisTautan.orang`, dengan huruf awal nama dan status di bawah nama. Sebagian guru sudah sepuh, jadi barisnya jangan dikecilkan demi memuat lebih banyak (permintaan Key 2026-12-28).
@@ -210,7 +211,7 @@ Makin penting makin bulat: kartu utama dan lembar 24; semua kotak lain, foto, to
 | `RincianAnak` | `lib/ui/akun/rincian_anak.dart` | data diri anak untuk wali dan gurunya | kontak wali |
 | `SegmentedButton` | temanya di `tema.dart` | satu dari beberapa status pendek di dalam baris daftar; tegak saat huruf dibesarkan | pilihan wajib di form (pakai `PilihanRadio`) |
 | `BerandaStaf`, `KartuAbsen`, `TautanSusulan` | `lib/ui/staf/beranda_staf.dart`, `lib/ui/absensi/kartu_absen.dart` | beranda guru dan Kepala Sekolah | beranda wali |
-| `Bulatan` | `lib/ui/core/kartu.dart` | ikon atau huruf awal nama di kiri baris; yang `kecil` (30) di tombol anak | hiasan di judul bagian |
+| `Bulatan` | `lib/ui/core/kartu.dart` | ikon atau huruf awal nama di kiri baris; yang `kecil` (34) di tombol anak | hiasan di judul bagian |
 | `PetakTanggal` | `lib/ui/core/petak_tanggal.dart` | agenda dan riwayat, yang dicari berdasarkan tanggal | tanggal yang tahunnya tidak jelas dari sekitarnya |
 | `LencanaStatus`, `IkonStatus` | `lib/ui/core/lencana_status.dart` | status tagihan, pembayaran, absensi guru, dan absensi murid dari backend; ikon wajib didampingi teks | hiasan, atau label yang bukan status |
 | `KartuKegiatan` | `lib/ui/kabar/kartu_kegiatan.dart` | satu kegiatan dengan foto pertamanya | pengumuman (pakai `BarisPengumuman`) |

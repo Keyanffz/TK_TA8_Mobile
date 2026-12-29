@@ -40,7 +40,7 @@ class PembaruanRepository {
     VersiApp versi, {
     required void Function(double bagian) saatMaju,
   }) async {
-    final apk = await _berkas.tempat('tk-ta8-${versi.kode}.apk');
+    final apk = await _berkas.tempat(_nama(versi.kode));
     bool utuh() => apk.existsSync() && apk.lengthSync() == versi.ukuran;
     if (utuh()) return apk;
 
@@ -54,4 +54,9 @@ class PembaruanRepository {
     if (!utuh()) throw const GalatApi.jaringan();
     return apk;
   }
+
+  /// APK versi yang sudah terpasang tidak dipakai lagi, dan ukurannya puluhan MB.
+  Future<void> buangTerpasang(int kode) => _berkas.hapus(_nama(kode));
+
+  static String _nama(int kode) => 'tk-ta8-$kode.apk';
 }

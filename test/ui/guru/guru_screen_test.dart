@@ -401,6 +401,8 @@ void main() {
         find.text('Siti Aminah, 28 Desember 2026 pukul 12.00'),
         findsOneWidget,
       );
+      // Isinya file update yang dibuang saat app dibuka.
+      layar.pembuka.dihapus.clear();
       await ketuk(tester, 'Buka PDF');
       expect(layar.pembuka.dibuka.single, 'lampiran-absensi-41.pdf');
       expect(layar.pembuka.dihapus, isEmpty);

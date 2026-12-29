@@ -2,12 +2,19 @@
 
 Riwayat perubahan pola desain beserta alasan. Terbaru di atas. Hanya konteks; yang mengikat adalah DESIGN.md.
 
+## 2026-12-29: Bar hijau 72 dp
+- Perubahan: tinggi bar 72 dp (tadinya 64), judulnya 22 (tadinya 20), logo 40, tombol anak, kelas, dan lonceng 44 dengan area sentuh tetap 48
+- Alasan: sesudah memakai 1.1.2 di HP, Key menilai barnya agak kekecilan. 72 ada di antara bar 1.1.1 (78) dan 1.1.2 (64)
+- Tidak dipakai: membesarkan menu bawah (88 dp, tulisan 16), karena yang dimaksud Key bar atas
+- Dampak: semua halaman di dalam menu. Ukuran 22 ditambahkan ke daftar huruf, hanya untuk judul bar
+- Status: aktif, dipilih Key (gambar A)
+
 ## 2026-12-29: Tombol di bar hijau jadi 40 dp
 - Perubahan: tombol anak, tombol kelas, dan lonceng 40 dp (tadinya 52) dengan area sentuh tetap 48; tombol anak hanya huruf awal dan nama, tanpa kelas
 - Alasan: Key menilai tombol anak kebesaran. Di bar 64 dp sisa jaraknya hanya 6 dp, dan tombol putih itu lebih menarik mata daripada tagihan di bawahnya
 - Tidak dipakai: 44 dp dengan kelas tetap tampil, karena dua barisnya rapat; hijau tua dengan huruf putih, karena titik merah tagihan terlambat sulit terlihat di atasnya
 - Dampak: Beranda dan Tagihan (wali), Kelas (guru dengan beberapa kelas), Kabar (semua peran)
-- Status: aktif, dipilih Key
+- Status: bentuknya aktif, ukurannya diganti jadi 44 dp di hari yang sama
 
 ## 2026-12-28: Bar hijau setinggi 64 dp di semua halaman
 - Perubahan: tinggi bar (tanpa bagian jam) jadi 64 dp dan judulnya 20 di titik yang sama di semua halaman; logo di kiri bar halaman utama tab, di tempat tombol kembali; `PilBagian` dan kemajuan formulir pindah ke bawah bar; judul Beranda jadi "Beranda" dan sapaannya jadi baris pertama isi; huruf di bar membesar paling banyak 1,34 kali

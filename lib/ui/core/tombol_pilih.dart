@@ -59,11 +59,7 @@ class _TombolPilihState<T extends Object> extends State<TombolPilih<T>> {
                 // Tanpa jarak ini titiknya menutupi panahnya.
                 child: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 3),
-                  child: Icon(
-                    Icons.expand_more_rounded,
-                    size: 22,
-                    color: Warna.hijauTua,
-                  ),
+                  child: Icon(Icons.expand_more_rounded, color: Warna.hijauTua),
                 ),
               ),
             ],

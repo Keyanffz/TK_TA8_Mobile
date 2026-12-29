@@ -200,6 +200,7 @@ void main() {
   for (final (lebar, huruf) in [
     (360.0, 1.0),
     (320.0, 1.0),
+    (320.0, 1.15),
     (411.0, 1.3),
     (360.0, 2.0),
     (320.0, 2.0),
@@ -243,8 +244,12 @@ void main() {
             }
             for (final t in tombol(tester)) {
               expect(t.left, greaterThan(kotak.right), reason: halaman);
-              expect(t.height, Ukuran.tombolBar, reason: halaman);
-              expect(t.right, lebar - 20, reason: halaman);
+              expect(
+                t.height,
+                moreOrLessEquals(Ukuran.tombolBar),
+                reason: halaman,
+              );
+              expect(t.right, moreOrLessEquals(lebar - 20), reason: halaman);
             }
           }
         }
@@ -269,10 +274,10 @@ void main() {
     );
   }
 
-  testWidgets('tingginya 64 dp di ukuran huruf biasa', (tester) async {
+  testWidgets('tingginya 72 dp di ukuran huruf biasa', (tester) async {
     await LayarUji.buka(tester, peran['wali']!.$1);
     expect(tester.getSize(bar).height, Ukuran.tinggiBar);
-    expect(Ukuran.tinggiBar, 64);
+    expect(Ukuran.tinggiBar, 72);
   });
 
   testWidgets('tombol di bar kecil, tetapi tepinya yang kosong ikut menekan', (
@@ -280,11 +285,11 @@ void main() {
   ) async {
     await LayarUji.buka(tester, peran['wali']!.$1);
     final terlihat = tombol(tester).single;
-    expect(terlihat.height, 40);
+    expect(terlihat.height, 44);
 
     for (final tepi in [
-      terlihat.topCenter.translate(0, -3),
-      terlihat.bottomCenter.translate(0, 3),
+      terlihat.topCenter.translate(0, -1),
+      terlihat.bottomCenter.translate(0, 1),
     ]) {
       await tester.tapAt(tepi);
       await tester.pumpAndSettle();
@@ -323,7 +328,7 @@ void main() {
     }
   });
 
-  for (final huruf in [1.0, 2.0]) {
+  for (final huruf in [1.0, 1.15, 1.3, 2.0]) {
     testWidgets(
       'nama panjang di HP kecil, huruf $huruf: tombolnya memendek, menunya menyebut lengkap',
       (tester) async {

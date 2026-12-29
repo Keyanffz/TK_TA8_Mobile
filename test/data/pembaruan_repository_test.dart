@@ -74,6 +74,18 @@ void main() {
     expect(adaptor.permintaan, hasLength(1));
   });
 
+  test('APK yang sudah terpasang dibuang, yang lebih baru tetap', () async {
+    final folder = Directory('${sementara.path}/berkas')..createSync();
+    final terpasang = File('${folder.path}/tk-ta8-3.apk')..createSync();
+    final baru = File('${folder.path}/tk-ta8-4.apk')..createSync();
+
+    await repo(apk).buangTerpasang(3);
+    expect(terpasang.existsSync(), isFalse);
+    expect(baru.existsSync(), isTrue);
+
+    await repo(apk).buangTerpasang(3);
+  });
+
   test('APK yang ukurannya salah ditolak dan diunduh ulang', () async {
     final r = repo((_) => ResponseBody.fromString('<html></html>', 200));
     await expectLater(

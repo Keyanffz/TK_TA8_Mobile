@@ -299,7 +299,7 @@ class Bulatan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CircleAvatar(
-    radius: kecil ? 15 : 20,
+    radius: kecil ? 17 : 20,
     backgroundColor: latar,
     foregroundColor: warna,
     child: IconTheme.merge(

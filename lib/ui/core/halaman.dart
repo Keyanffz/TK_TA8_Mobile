@@ -82,7 +82,7 @@ class BarHalaman extends StatelessWidget {
   Widget _isi(BuildContext context) {
     final aksi = this.aksi;
     final judul = _Judul(this.judul);
-    final gaya = Theme.of(context).textTheme.titleLarge!;
+    final gaya = Theme.of(context).textTheme.headlineSmall!;
     final satuBaris =
         MediaQuery.textScalerOf(context).scale(gaya.fontSize!) * gaya.height!;
     return SizedBox(
@@ -102,8 +102,8 @@ class BarHalaman extends StatelessWidget {
                   ? const BackButton(color: Colors.white)
                   : Image.asset(
                       'assets/gambar/logo-tk.png',
-                      width: 36,
-                      height: 36,
+                      width: 40,
+                      height: 40,
                       filterQuality: FilterQuality.medium,
                       excludeFromSemantics: true,
                     ),
@@ -129,7 +129,7 @@ class BarHalaman extends StatelessWidget {
   }
 }
 
-/// Dua baris 20. Yang lebih panjang, misalnya nama tagihan dari sekolah, jadi tiga baris 16 supaya tidak terpotong.
+/// Dua baris 22. Yang lebih panjang, misalnya nama tagihan dari sekolah, jadi tiga baris 16 supaya tidak terpotong.
 class _Judul extends StatelessWidget {
   const _Judul(this.judul);
 
@@ -143,7 +143,7 @@ class _Judul extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, batas) {
           final pengukur = TextPainter(
-            text: TextSpan(text: judul, style: huruf.titleLarge),
+            text: TextSpan(text: judul, style: huruf.headlineSmall),
             maxLines: 2,
             textDirection: TextDirection.ltr,
             textScaler: MediaQuery.textScalerOf(context),
@@ -157,7 +157,7 @@ class _Judul extends StatelessWidget {
             style:
                 (panjang
                         ? huruf.labelLarge?.copyWith(height: 1.2)
-                        : huruf.titleLarge)
+                        : huruf.headlineSmall)
                     ?.copyWith(color: Colors.white),
           );
         },

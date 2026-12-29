@@ -29,19 +29,21 @@ class PemilihAnak extends ConsumerWidget {
         if (anak.id != aktif.id && menunggak.contains(anak.id))
           anak.namaPanggilan,
     ];
-    // Di huruf besar tempatnya untuk nama anak, bukan huruf awalnya.
-    final hurufBesar = MediaQuery.textScalerOf(context).scale(10) > 13;
+    // Di layar sempit atau huruf besar, tempatnya untuk nama anak, bukan huruf awalnya.
+    final sempit =
+        MediaQuery.sizeOf(context).width <
+        MediaQuery.textScalerOf(context).scale(300);
     return TombolPilih(
       pilihan: semua,
       aktif: aktif,
       tampil: (anak, {required satuBaris}) => _Anak(
         anak,
         satuBaris: satuBaris,
-        denganInisial: !satuBaris || !hurufBesar,
+        denganInisial: !satuBaris || !sempit,
         menunggak: !satuBaris && menunggak.contains(anak.id),
       ),
       tooltip: 'Ganti anak',
-      jarakKiri: hurufBesar ? 16 : 5,
+      jarakKiri: sempit ? 14 : 5,
       penanda: lainnya.isEmpty
           ? null
           : 'Tagihan ${lainnya.join(', ')} terlambat',
