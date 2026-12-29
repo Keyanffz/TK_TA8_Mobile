@@ -2,7 +2,7 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
-## 2026-12-29: Bar hijau 72 dp dan kartu app yang tertinggal
+## 2026-12-29: Bar hijau 72 dp dan kartu app yang tertinggal (1.1.3)
 
 Permintaan Key sesudah memakai 1.1.2: bar hijaunya dibesarkan sedikit (gambar A), dan sesudah update dari dalam app, kartu versi lama tidak hilang dari daftar aplikasi terakhir.
 
@@ -14,8 +14,10 @@ Permintaan Key sesudah memakai 1.1.2: bar hijaunya dibesarkan sedikit (gambar A)
 | `android/app/src/main/kotlin/.../MainActivity.kt` | ubah | menutup kartu versi sebelumnya saat app dimulai dari awal |
 | `test/ui/core/bar_halaman_test.dart` | ubah | ukuran baru, ditambah huruf 1,15 dan 1,3 di 320 dp |
 | `DESIGN.md`, `DESIGN-LOG.md`, `docs/ARCHITECTURE.md` | ubah | ukuran bar dan alur sesudah update |
+| `pubspec.yaml` | ubah | versi 1.1.3+7 |
+| `docs/rilis.md` | ubah | perintah dan catatan rilis 1.1.3, uji update dari 1.1.2 |
 
-## 2026-12-29: File update dihapus setelah terpasang
+## 2026-12-29: File update dihapus setelah terpasang (1.1.3)
 
 Permintaan Key: file APK sekitar 40 MB tidak tertinggal di HP sesudah update.
 

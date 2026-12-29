@@ -29,7 +29,7 @@ Sebelum mulai:
 - Daftarkan aplikasinya di Google (`docs/google.md`). Tanpa itu guru tidak bisa masuk.
 - APK rilis tersambung ke situs asli, jadi semua yang disimpan adalah data sungguhan. Isi dengan yang sebenarnya, dan hapus kegiatan yang dibuat hanya untuk mencoba.
 - Nomor 7 sampai 9 butuh akun wali, yang baru ada sesudah sekolah mengisi NIS seorang murid.
-- Kalau HP-nya masih memakai 1.1.1, kerjakan nomor 9 dulu. Sesudah 1.1.2 terpasang, HP tidak bisa kembali ke 1.1.1 tanpa menghapus aplikasinya.
+- Kalau HP-nya masih memakai 1.1.2, kerjakan nomor 9 dulu. Sesudah 1.1.3 terpasang, HP tidak bisa kembali ke 1.1.2 tanpa menghapus aplikasinya.
 
 Daftar uji, dari yang paling penting:
 
@@ -49,8 +49,8 @@ Daftar uji, dari yang paling penting:
    Benar: bagian berikutnya terbuka, dan bagian yang sudah disimpan tidak ditanyakan lagi saat formulirnya dibuka ulang.
 8. **Titik merah untuk wali dengan dua anak.** Pilih anak yang tagihannya tidak terlambat, sementara tagihan anak satunya terlambat.
    Benar: ada titik merah di tombol nama anak, dan "Tagihan terlambat" di bawah nama anak satunya. Kalau tidak ada wali dengan keadaan ini, lewati. Jangan membuat tagihan palsu.
-9. **Update dari 1.1.1.** Di HP yang sudah masuk ke 1.1.1, pasang APK 1.1.2 tanpa menghapus yang lama. Kalau 1.1.1 belum terpasang, pakai [APK 1.1.1](https://github.com/Keyanffz/TK_TA8_Mobile/releases/download/v1.1.1/tk-ta8.apk).
-   Benar: Beranda langsung terbuka tanpa masuk lagi, Versi Aplikasi di menu Akun menyebut 1.1.2, dan pengumuman baru dari sekolah tetap sampai sebagai notifikasi. Tombol Update Aplikasi baru bisa dicoba sesudah rilisnya terbit (bagian 5).
+9. **Update dari 1.1.2.** Di HP yang sudah masuk ke 1.1.2, pasang APK 1.1.3 tanpa menghapus yang lama. Kalau 1.1.2 belum terpasang, pakai [APK 1.1.2](https://github.com/Keyanffz/TK_TA8_Mobile/releases/download/v1.1.2/tk-ta8.apk).
+   Benar: Beranda langsung terbuka tanpa masuk lagi, Versi Aplikasi di menu Akun menyebut 1.1.3, dan pengumuman baru dari sekolah tetap sampai sebagai notifikasi. Tombol Update Aplikasi baru bisa dicoba sesudah rilisnya terbit (bagian 5).
 10. **Bagian jam dan baterai.** Buka aplikasinya, lalu nyalakan dan matikan mode gelap HP dari panel cepat.
    Benar: latar jamnya hitam saat HP gelap dan putih saat HP terang, jam dan baterainya selalu terbaca, dan blok hijau mulai tepat di bawahnya. Coba juga di HP dengan Android di bawah 15 kalau ada.
 
@@ -92,20 +92,20 @@ Yang perlu dicatat: berapa guru dan wali yang berhasil masuk tanpa dibantu, di l
 Langkah ini yang membuat tombol unduh di web dan tombol Update Aplikasi di app menemukan versi baru. `scripts/build-rilis.sh` sudah menyiapkan dua filenya di `build/rilis/`. Untuk versi berikutnya, ganti nomor versi dan catatannya:
 
 ```bash
-gh release create v1.1.2 build/rilis/tk-ta8.apk build/rilis/versi.json --title "Versi 1.1.2" --notes 'Perubahan di versi ini:
-- Bagian hijau di atas layar sama tinggi di semua halaman, dan judulnya selalu di tempat yang sama.
-- Pilihan seperti Absensi, Murid, dan Rekap berada tepat di bawahnya.
-- Tombol nama anak lebih ringkas. Kelasnya ada di halaman Akun.
+gh release create v1.1.3 build/rilis/tk-ta8.apk build/rilis/versi.json --title "Versi 1.1.3" --notes 'Perubahan di versi ini:
+- Bagian hijau di atas layar sedikit lebih besar, sehingga judul dan tombolnya lebih mudah dibaca dan ditekan.
+- Setelah update, versi lama tidak lagi tertinggal di daftar aplikasi terakhir.
+- File update dihapus otomatis setelah terpasang, sehingga tidak memenuhi penyimpanan HP.
 
 Sudah memiliki aplikasinya? Buka Akun, pilih Versi Aplikasi, lalu tekan Update Aplikasi. Anda tidak perlu masuk kembali.
 Belum memilikinya? Unduh tk-ta8.apk di bawah ini dengan HP Android.'
 ```
 
-- Push commit versinya dulu, karena tag `v1.1.2` dibuat dari `main` yang ada di GitHub.
+- Push commit versinya dulu, karena tag `v1.1.3` dibuat dari `main` yang ada di GitHub.
 - Kedua file wajib ikut dan namanya tidak boleh diganti. Jangan ditandai sebagai pre-release, karena yang dibaca hanya rilis terbaru yang biasa.
 - Lakukan setelah APK yang sama lolos dicoba di HP sendiri (bagian 3). Begitu terbit, semua pengguna ditawari versi itu.
 - Kalau ternyata rusak, terbitkan perbaikannya dengan angka setelah `+` yang lebih besar. Menghapus rilisnya hanya menolong yang belum update, karena Android tidak bisa mundur ke versi lama.
-- Sesudah terbit, coba tombolnya di satu HP yang masih memakai 1.1.1: Akun, Versi Aplikasi, Update Aplikasi. Benar kalau 1.1.2 terpasang dan akunnya tetap masuk.
+- Sesudah terbit, coba tombolnya di satu HP yang masih memakai 1.1.2: Akun, Versi Aplikasi, Update Aplikasi. Benar kalau 1.1.3 terpasang dan akunnya tetap masuk.
 - Wali yang memakai 1.0.1 atau sebelumnya belum punya tombol update, jadi harus memasang versi terbaru sekali secara manual. Yang lama tidak perlu dihapus.
 
 ## 6. Jalur rilis
