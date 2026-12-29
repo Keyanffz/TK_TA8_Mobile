@@ -2,7 +2,7 @@
 
 Catatan semua perubahan file (baru dan lama), terbaru di atas. Dipakai sebagai acuan saat menyusun prompt berikutnya.
 
-## 2026-12-29: Tombol di bar hijau diperkecil
+## 2026-12-29: Tombol di bar hijau diperkecil (1.1.2)
 
 Permintaan Key: tombol nama anak di Beranda kebesaran. Key memilih gambar A dari tiga ukuran.
 
@@ -17,6 +17,8 @@ Permintaan Key: tombol nama anak di Beranda kebesaran. Key memilih gambar A dari
 | `test/ui/core/bar_halaman_test.dart` | ubah | tinggi dan tepi kanan tombol di semua halaman, dan menekan jarak kosongnya |
 | `test/ui/pemilih_anak_test.dart` | ubah | membaca label gabungan yang diterima pembaca layar |
 | `DESIGN.md`, `DESIGN-LOG.md` | ubah | aturan dan alasan ukuran tombol |
+| `pubspec.yaml` | ubah | versi 1.1.2+6 |
+| `docs/rilis.md` | ubah | perintah dan catatan rilis 1.1.2, uji update dari 1.1.1 |
 
 ## 2026-12-28: Tinggi bar hijau yang sama
 
